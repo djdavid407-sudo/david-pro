@@ -9,6 +9,7 @@
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
   <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800;900&family=Rubik:wght@500;700;800;900&display=swap" rel="stylesheet" />
   <style>
     html {
@@ -220,8 +221,74 @@
   <!-- Main Mobile Container -->
   <main class="max-w-md mx-auto px-4 pt-4">
 
+    <!-- TAB 0: HOME DASHBOARD -->
+    <section id="view-home" class="space-y-4">
+      <!-- 5-Day Quick Grid -->
+      <div class="cyber-card rounded-2xl border border-sky-200/80 p-4 space-y-3">
+        <div class="flex items-center justify-between">
+          <h2 class="text-base font-black text-slate-900">האימונים השבוע</h2>
+          <i data-lucide="dumbbell" class="w-4 h-4 text-emerald-600"></i>
+        </div>
+        <div id="homeDaysGrid" class="grid grid-cols-5 gap-2"></div>
+      </div>
+
+      <!-- Nutrition Summary Card -->
+      <div class="cyber-card rounded-2xl border border-sky-200/80 p-4 space-y-2.5 cursor-pointer" id="homeNutritionCard">
+        <div class="flex items-center justify-between">
+          <span class="text-sm font-black text-slate-900">תזונה יומית</span>
+          <span id="homeCalSummary" class="text-sm font-black text-sky-600 tabular-nums">0 / 2,000 קק״ל</span>
+        </div>
+        <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
+          <div id="homeCalBar" class="h-full bg-gradient-to-l from-emerald-400 to-sky-500 transition-all duration-500" style="width: 0%"></div>
+        </div>
+        <div class="flex justify-between text-[11px] text-slate-500 font-semibold">
+          <span id="homeProtSummary">חלבון: 0 גר׳</span>
+          <span id="homeWaterSummary">מים: 0 מ״ל</span>
+        </div>
+      </div>
+
+      <!-- Body Weight Summary Card -->
+      <div class="cyber-card rounded-2xl border border-sky-200/80 p-4 flex items-center justify-between cursor-pointer" id="homeWeightCard">
+        <div>
+          <div class="text-sm font-black text-slate-900">מעקב מדדים</div>
+          <div id="homeWeightTrend" class="text-xs text-slate-500 mt-0.5">הזן משקל ראשון במדדים</div>
+        </div>
+        <div class="text-left">
+          <div id="homeCurrentWeight" class="text-2xl font-black text-emerald-600 tabular-nums">-- ק״ג</div>
+        </div>
+      </div>
+
+      <!-- Steps & Sleep Cards -->
+      <div class="grid grid-cols-2 gap-3">
+        <div class="cyber-card rounded-2xl border border-sky-200/80 p-3.5 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-black text-slate-900">צעדים</span>
+            <i data-lucide="footprints" class="w-4 h-4 text-sky-500"></i>
+          </div>
+          <div id="homeStepsVal" class="text-xl font-black text-slate-900 tabular-nums">0</div>
+          <div class="text-[11px] text-slate-500">יעד: 8,000</div>
+          <div class="flex gap-1.5">
+            <button id="addStepsBtn" class="flex-1 py-1.5 rounded-lg bg-sky-50 border border-sky-200 text-xs font-bold text-sky-700">+1,000</button>
+            <button id="editStepsBtn" class="px-2.5 py-1.5 rounded-lg bg-slate-100 text-xs font-bold text-slate-600">אפס</button>
+          </div>
+        </div>
+        <div class="cyber-card rounded-2xl border border-sky-200/80 p-3.5 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-black text-slate-900">שינה</span>
+            <i data-lucide="moon" class="w-4 h-4 text-indigo-500"></i>
+          </div>
+          <div id="homeSleepVal" class="text-xl font-black text-slate-900 tabular-nums">0 ש׳</div>
+          <div class="text-[11px] text-slate-500">יעד: 8 שע׳</div>
+          <div class="flex gap-1.5">
+            <button id="addSleepBtn" class="flex-1 py-1.5 rounded-lg bg-indigo-50 border border-indigo-200 text-xs font-bold text-indigo-700">+0.5 ש׳</button>
+            <button id="resetSleepBtn" class="px-2.5 py-1.5 rounded-lg bg-slate-100 text-xs font-bold text-slate-600">אפס</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- TAB 1: WORKOUT VIEW -->
-    <section id="view-workout" class="space-y-4">
+    <section id="view-workout" class="hidden space-y-4">
       <!-- 5-Day Selector Strip -->
       <div class="flex gap-2 overflow-x-auto no-scrollbar pb-1" id="daySelector"></div>
 
@@ -229,13 +296,20 @@
       <div id="dayHeroCard" class="cyber-card rounded-2xl border border-cyan-500/30 p-4 shadow-xl">
         <div class="flex items-start justify-between gap-2">
           <div>
-            <span id="dayBadge" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 mb-1.5">יום 1 מתוך 5</span>
-            <h2 id="dayTitle" class="text-xl font-black text-slate-900">חזה ויד אחורית</h2>
-            <p id="daySubtitle" class="text-xs text-slate-500 mt-0.5">6 תרגילי כוח (מכשירים + משקולות) + הליכון</p>
+            <div class="flex items-center gap-1.5 mb-1.5">
+              <span id="dayBadge" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">יום 1 מתוך 5</span>
+              <span id="streakBadge" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-50 text-amber-700 border border-amber-200">
+                <i data-lucide="flame" class="w-3 h-3 text-amber-500"></i>
+                <span id="streakCountText">0 אימונים</span>
+              </span>
+            </div>
+            <h2 id="dayTitle" class="text-xl font-black text-slate-900">חזה וטרייספס</h2>
+            <p id="daySubtitle" class="text-xs text-slate-500 mt-0.5">6 תרגילי כוח + הליכון</p>
           </div>
           <div class="text-left">
-            <div id="dayProgressText" class="text-lg font-black text-emerald-600">0/6</div>
-            <div class="text-[10px] text-slate-500 font-medium">תרגילים הושלמו</div>
+            <div id="dayProgressText" class="text-lg font-black text-emerald-600 tabular-nums">0/6</div>
+            <div class="text-[11px] text-slate-500 font-medium">הושלמו</div>
+            <div id="todayVolumeLive" class="text-[11px] font-extrabold text-sky-600 mt-0.5 tabular-nums">0 ק״ג היום</div>
           </div>
         </div>
         <div class="mt-3 w-full h-2 bg-slate-200 rounded-full overflow-hidden">
@@ -261,6 +335,12 @@
         <p class="text-[13px] text-amber-900 leading-snug font-medium">
           <strong class="text-amber-800 font-bold">מנוע התקדמות אוטומטי:</strong> הזן משקל וחזרות בכל סט — האפליקציה תחשב את היעד לאימון הבא.
         </p>
+      </div>
+
+      <!-- Warmup Tip -->
+      <div class="rounded-2xl bg-sky-50/80 border border-sky-200 px-3.5 py-2.5 flex items-center gap-2.5">
+        <i data-lucide="flame" class="w-4 h-4 text-sky-600 shrink-0"></i>
+        <p class="text-xs text-slate-700 leading-snug">לפני התחלת כל תרגיל, מומלץ לבצע סט חימום ייעודי עם משקל קל ובטווח תנועה מלא.</p>
       </div>
 
       <!-- Exercises List -->
@@ -371,6 +451,31 @@
 
     <!-- TAB 3: PROGRESS & ANALYTICS VIEW -->
     <section id="view-progress" class="hidden space-y-4">
+      <!-- Body Weight & Circumferences Logger -->
+      <div class="cyber-card rounded-2xl border border-sky-200 p-4 space-y-3">
+        <div class="flex items-center justify-between">
+          <h3 class="text-sm font-black text-slate-900">שקילה יומית והיקפים</h3>
+          <span id="weightGoalBadge" class="text-[11px] font-bold text-emerald-600 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">מעקב מדדים</span>
+        </div>
+        <div class="grid grid-cols-3 gap-2">
+          <div>
+            <label class="block text-[11px] text-slate-500 mb-1">משקל (ק״ג)</label>
+            <input id="bodyWeightInput" type="number" step="0.1" placeholder="75.4" class="w-full bg-white border border-slate-300 rounded-xl px-2.5 py-2 text-base font-bold text-center text-slate-900" />
+          </div>
+          <div>
+            <label class="block text-[11px] text-slate-500 mb-1">מותן (ס״מ)</label>
+            <input id="waistInput" type="number" step="0.5" placeholder="82" class="w-full bg-white border border-slate-300 rounded-xl px-2.5 py-2 text-base font-bold text-center text-slate-900" />
+          </div>
+          <div>
+            <label class="block text-[11px] text-slate-500 mb-1">זרוע (ס״מ)</label>
+            <input id="armInput" type="number" step="0.5" placeholder="38" class="w-full bg-white border border-slate-300 rounded-xl px-2.5 py-2 text-base font-bold text-center text-slate-900" />
+          </div>
+        </div>
+        <button id="saveBodyMetricsBtn" class="w-full py-2.5 rounded-xl bg-sky-500 text-white font-bold text-xs active:scale-95 transition">שמור מדידה להיום</button>
+        <div class="relative h-44 w-full pt-1">
+          <canvas id="bodyWeightChart"></canvas>
+        </div>
+      </div>
       <div class="grid grid-cols-3 gap-2.5">
         <div class="rounded-2xl cyber-card border border-sky-200/70 p-3 text-center">
           <div class="text-[11px] text-slate-500">אימונים שבוצעו</div>
@@ -408,13 +513,86 @@
       <div class="rounded-2xl cyber-card border border-sky-200/70 p-4 space-y-3">
         <div class="flex items-center justify-between">
           <h3 class="text-sm font-bold text-slate-900">יומן אימונים</h3>
-          <button id="clearHistoryBtn" class="text-[11px] text-rose-400 hover:text-rose-700 font-semibold">איפוס נתונים</button>
+          <div class="flex items-center gap-3">
+            <button id="exportDataBtn" class="text-xs text-sky-600 font-bold hover:underline">גיבוי נתונים</button>
+            <button id="clearHistoryBtn" class="text-xs text-rose-500 hover:text-rose-700 font-semibold">איפוס</button>
+          </div>
         </div>
         <div id="workoutHistoryList" class="space-y-2 text-xs text-slate-500"></div>
       </div>
     </section>
 
     <!-- TAB 4: WEEKLY SPLIT OVERVIEW -->
+        <!-- TAB 4: NUTRITION & HYDRATION TRACKER -->
+    <section id="view-nutrition" class="hidden space-y-4">
+      <div class="cyber-card rounded-2xl border border-sky-200 p-4 space-y-3.5">
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 class="text-lg font-black text-slate-900">תפריט תזונה יומי</h2>
+            <p class="text-xs text-slate-500">מעקב קלוריות, חלבון ושתייה</p>
+          </div>
+          <div class="text-left">
+            <div id="nutCalRemain" class="text-xl font-black text-emerald-600 tabular-nums">2,000</div>
+            <div class="text-[11px] text-slate-500">קלוריות נותרו</div>
+          </div>
+        </div>
+
+        <!-- Macro Bars -->
+        <div class="space-y-2">
+          <div>
+            <div class="flex justify-between text-xs font-bold text-slate-700 mb-1">
+              <span>חלבון</span>
+              <span id="nutProtText" class="tabular-nums">0 / 180 גר׳</span>
+            </div>
+            <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden"><div id="nutProtBar" class="h-full bg-emerald-500" style="width:0%"></div></div>
+          </div>
+          <div>
+            <div class="flex justify-between text-xs font-bold text-slate-700 mb-1">
+              <span>פחמימות</span>
+              <span id="nutCarbText" class="tabular-nums">0 / 200 גר׳</span>
+            </div>
+            <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden"><div id="nutCarbBar" class="h-full bg-sky-500" style="width:0%"></div></div>
+          </div>
+          <div>
+            <div class="flex justify-between text-xs font-bold text-slate-700 mb-1">
+              <span>שומן</span>
+              <span id="nutFatText" class="tabular-nums">0 / 60 גר׳</span>
+            </div>
+            <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden"><div id="nutFatBar" class="h-full bg-amber-500" style="width:0%"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Water Tracker -->
+      <div class="cyber-card rounded-2xl border border-sky-200 p-4 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-sky-100 text-sky-600 flex items-center justify-center">
+            <i data-lucide="droplet" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <div class="text-sm font-black text-slate-900">מעקב מים</div>
+            <div id="nutWaterVal" class="text-xs font-bold text-sky-600 tabular-nums">0 מ״ל היום</div>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="addWaterBtn" class="px-3.5 py-2 rounded-xl bg-sky-500 text-white font-bold text-xs active:scale-95 transition">+250 מ״ל</button>
+          <button id="resetWaterBtn" class="px-2.5 py-2 rounded-xl bg-slate-100 text-slate-600 font-bold text-xs">אפס</button>
+        </div>
+      </div>
+
+      <!-- Quick Add Meal -->
+      <div class="cyber-card rounded-2xl border border-sky-200 p-4 space-y-3">
+        <h3 class="text-sm font-black text-slate-900">הוספת ארוחה ליומן</h3>
+        <div class="grid grid-cols-2 gap-2">
+          <input id="mealNameInput" type="text" placeholder="שם הארוחה (למשל: חזה עוף ואורז)" class="col-span-2 bg-white border border-slate-300 rounded-xl px-3 py-2 text-base text-slate-900" />
+          <input id="mealCalInput" type="number" placeholder="קלוריות" class="bg-white border border-slate-300 rounded-xl px-3 py-2 text-base text-center text-slate-900" />
+          <input id="mealProtInput" type="number" placeholder="חלבון (גר׳)" class="bg-white border border-slate-300 rounded-xl px-3 py-2 text-base text-center text-slate-900" />
+        </div>
+        <button id="addMealBtn" class="w-full py-2.5 rounded-xl bg-emerald-500 text-white font-bold text-xs active:scale-95 transition">הוסף ארוחה</button>
+        <div id="mealsList" class="space-y-1.5 text-xs"></div>
+      </div>
+    </section>
+
     <section id="view-plan" class="hidden space-y-3.5">
       <div class="rounded-2xl cyber-card border border-sky-200/70 p-4">
         <h2 class="text-lg font-black text-slate-900">תוכנית אימונים שבועית — 5 ימים</h2>
@@ -427,22 +605,26 @@
 
   <!-- Bottom Mobile Navigation Bar -->
   <nav class="mobile-nav fixed bottom-0 inset-x-0 z-30 bg-white/90 backdrop-blur-xl border-t border-sky-200/80 shadow-lg">
-    <div class="max-w-md mx-auto grid grid-cols-4 h-[68px]">
-      <button data-tab="workout" class="nav-btn flex flex-col items-center justify-center gap-1 text-emerald-600 font-bold">
-        <i data-lucide="dumbbell" class="w-6 h-6"></i>
-        <span class="text-xs">אימון</span>
+    <div class="max-w-md mx-auto grid grid-cols-5 h-[68px]">
+      <button data-tab="home" class="nav-btn flex flex-col items-center justify-center gap-1 text-emerald-600 font-bold">
+        <i data-lucide="home" class="w-5 h-5"></i>
+        <span class="text-[11px]">בית</span>
       </button>
-      <button data-tab="treadmill" class="nav-btn flex flex-col items-center justify-center gap-1 text-slate-500 font-medium">
-        <i data-lucide="footprints" class="w-6 h-6"></i>
-        <span class="text-xs">הליכון</span>
+      <button data-tab="workout" class="nav-btn flex flex-col items-center justify-center gap-1 text-slate-500 font-medium">
+        <i data-lucide="dumbbell" class="w-5 h-5"></i>
+        <span class="text-[11px]">אימונים</span>
       </button>
       <button data-tab="progress" class="nav-btn flex flex-col items-center justify-center gap-1 text-slate-500 font-medium">
-        <i data-lucide="trending-up" class="w-6 h-6"></i>
-        <span class="text-xs">התקדמות</span>
+        <i data-lucide="activity" class="w-5 h-5"></i>
+        <span class="text-[11px]">מדדים</span>
       </button>
-      <button data-tab="plan" class="nav-btn flex flex-col items-center justify-center gap-1 text-slate-500 font-medium">
-        <i data-lucide="calendar-days" class="w-6 h-6"></i>
-        <span class="text-xs">תוכנית</span>
+      <button data-tab="nutrition" class="nav-btn flex flex-col items-center justify-center gap-1 text-slate-500 font-medium">
+        <i data-lucide="utensils" class="w-5 h-5"></i>
+        <span class="text-[11px]">תזונה</span>
+      </button>
+      <button data-tab="treadmill" class="nav-btn flex flex-col items-center justify-center gap-1 text-slate-500 font-medium">
+        <i data-lucide="footprints" class="w-5 h-5"></i>
+        <span class="text-[11px]">הליכון</span>
       </button>
     </div>
   </nav>
@@ -496,9 +678,12 @@
 
         <!-- Sets Logging -->
         <div class="space-y-2.5">
-          <div class="flex items-center justify-between">
+          <div class="flex items-center justify-between gap-2">
             <h4 class="text-sm font-bold text-slate-900">רישום סטים (משקל וחזרות)</h4>
-            <span id="modalTargetRange" class="text-xs font-bold text-emerald-600">יעד: 4 × 8-12</span>
+            <div class="flex items-center gap-2">
+              <span id="modalEst1RM" class="text-[11px] font-extrabold px-2 py-0.5 rounded-md bg-sky-50 text-sky-700 border border-sky-200 hidden">1RM: 0 ק״ג</span>
+              <span id="modalTargetRange" class="text-xs font-bold text-emerald-600">יעד: 3 × 10-12</span>
+            </div>
           </div>
           <div id="modalSetsContainer" class="space-y-2"></div>
         </div>
@@ -592,6 +777,40 @@
       <div class="flex gap-2 pt-1">
         <button id="restStopBtn" class="flex-1 py-2.5 rounded-xl bg-rose-500/20 text-rose-700 font-bold text-xs">עצור</button>
         <button id="restCloseBtn" class="flex-1 py-2.5 rounded-xl bg-slate-100 text-slate-700 font-bold text-xs">סגור</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Workout Victory & Share Modal -->
+  <div id="victoryModal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-sm bg-white border border-sky-200 rounded-3xl p-6 text-center space-y-4 shadow-2xl">
+      <div class="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br from-emerald-500 to-sky-500 flex items-center justify-center text-white shadow-lg shadow-emerald-500/30">
+        <i data-lucide="trophy" class="w-8 h-8"></i>
+      </div>
+      <div>
+        <span class="text-xs font-extrabold text-emerald-600 uppercase tracking-wider">DAVID PRO • סיכום אימון</span>
+        <h3 id="victoryTitle" class="text-xl font-black text-slate-900 mt-1">כל הכבוד! האימון הושלם</h3>
+      </div>
+      <div class="grid grid-cols-3 gap-2">
+        <div class="bg-sky-50 border border-sky-200 rounded-2xl p-2.5">
+          <div class="text-[11px] text-slate-500">נפח כולל</div>
+          <div id="victoryVol" class="text-base font-black text-sky-700 tabular-nums mt-0.5">0 ק״ג</div>
+        </div>
+        <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-2.5">
+          <div class="text-[11px] text-slate-500">סטים</div>
+          <div id="victorySets" class="text-base font-black text-emerald-700 tabular-nums mt-0.5">0</div>
+        </div>
+        <div class="bg-amber-50 border border-amber-200 rounded-2xl p-2.5">
+          <div class="text-[11px] text-slate-500">שיאים חדשים</div>
+          <div id="victoryPRs" class="text-base font-black text-amber-700 tabular-nums mt-0.5">0</div>
+        </div>
+      </div>
+      <div class="flex gap-2 pt-1">
+        <button id="copyVictoryBtn" class="flex-1 py-3 rounded-xl bg-sky-500 text-white font-bold text-xs flex items-center justify-center gap-1.5 active:scale-95 transition">
+          <i data-lucide="share-2" class="w-4 h-4"></i>
+          <span>העתק סיכום לוואטסאפ</span>
+        </button>
+        <button id="closeVictoryBtn" class="px-5 py-3 rounded-xl bg-slate-100 text-slate-700 font-bold text-xs">סגור</button>
       </div>
     </div>
   </div>
@@ -725,12 +944,14 @@
     const STORAGE_KEY = "fitpro_5day_v1";
     let state = {
       activeDay: 1,
-      activeTab: "workout",
+      activeTab: "home",
       theme: "light",
       draftSets: {},
       planOverrides: {},
       history: [],
-      treadmillHistory: []
+      treadmillHistory: [],
+      bodyMetrics: [],
+      dailyHealth: { steps: 0, sleep: 0, water: 0, meals: [] }
     };
     let isEditMode = false;
 
@@ -1032,7 +1253,7 @@
 
     function switchTab(tabName) {
       state.activeTab = tabName;
-      ["workout", "treadmill", "progress", "plan"].forEach(t => {
+      ["home", "workout", "treadmill", "progress", "nutrition", "plan"].forEach(t => {
         document.getElementById(`view-${t}`).classList.toggle("hidden", t !== tabName);
       });
       document.querySelectorAll(".nav-btn").forEach(btn => {
@@ -1042,9 +1263,12 @@
         btn.classList.toggle("text-slate-500", !active);
         btn.classList.toggle("font-medium", !active);
       });
+      if (tabName === "home") renderHomeTab();
       if (tabName === "treadmill") renderTreadmillTab();
       if (tabName === "progress") renderProgressTab();
+      if (tabName === "nutrition") renderNutritionTab();
       if (tabName === "plan") renderPlanTab();
+      if (window.lucide) lucide.createIcons();
     }
 
     function renderDaySelector() {
@@ -1085,8 +1309,18 @@
       dayExercises.forEach(ex => { if (isExerciseLoggedToday(ex.id)) completedCount++; });
 
       const totalEx = Math.max(1, dayExercises.length);
+      let todayVol = 0;
+      dayExercises.forEach(ex => {
+        (state.draftSets[ex.id] || []).forEach(st => {
+          const w = parseFloat(st.weight) || 0;
+          const r = parseInt(st.reps) || 0;
+          if (w > 0 && r > 0) todayVol += w * r;
+        });
+      });
       document.getElementById("dayProgressText").textContent = `${completedCount}/${dayExercises.length}`;
       document.getElementById("dayProgressBar").style.width = `${Math.round((completedCount / totalEx) * 100)}%`;
+      document.getElementById("todayVolumeLive").textContent = `${Math.round(todayVol).toLocaleString("he-IL")} ק״ג היום`;
+      document.getElementById("streakCountText").textContent = `${state.history.length} אימונים`;
 
       document.getElementById("editExercisesBtnLabel").textContent = isEditMode ? "סיום עריכה" : "עריכת תרגילים";
       document.getElementById("openAddExerciseBtn").classList.toggle("hidden", !isEditMode);
@@ -1317,26 +1551,51 @@
       const container = document.getElementById("modalSetsContainer");
       const sets = state.draftSets[currentModalEx.id] || [];
       container.innerHTML = sets.map((s, i) => `
-        <div class="grid grid-cols-12 gap-2 items-center bg-slate-50 border border-sky-200/80 rounded-xl p-2">
-          <div class="col-span-2 text-center text-xs font-black text-slate-500">סט ${i + 1}</div>
-          <div class="col-span-5 flex items-center gap-1">
-            <button data-idx="${i}" data-field="weight" data-delta="-2.5" class="step-btn w-7 h-8 rounded-lg bg-slate-100 text-slate-700 font-bold text-sm">-</button>
-            <input data-idx="${i}" data-field="weight" type="number" step="0.5" placeholder="ק״ג" value="${s.weight}" class="set-input w-full bg-white border border-slate-300 rounded-lg py-1.5 text-center text-xs font-bold text-slate-900 focus:outline-none focus:border-emerald-500" />
-            <button data-idx="${i}" data-field="weight" data-delta="2.5" class="step-btn w-7 h-8 rounded-lg bg-slate-100 text-slate-700 font-bold text-sm">+</button>
+        <div class="grid grid-cols-12 gap-1.5 items-center bg-slate-50 border border-sky-200/80 rounded-xl p-2">
+          <div class="col-span-1 text-center text-xs font-black text-slate-500">${i + 1}</div>
+          <div class="col-span-4 flex items-center gap-0.5">
+            <button data-idx="${i}" data-field="weight" data-delta="-2.5" class="step-btn w-6 h-8 rounded-lg bg-slate-100 text-slate-700 font-bold text-sm">-</button>
+            <input data-idx="${i}" data-field="weight" type="number" step="0.5" placeholder="ק״ג" value="${s.weight}" class="set-input w-full bg-white border border-slate-300 rounded-lg py-1.5 text-center text-xs font-bold text-slate-900" />
+            <button data-idx="${i}" data-field="weight" data-delta="2.5" class="step-btn w-6 h-8 rounded-lg bg-slate-100 text-slate-700 font-bold text-sm">+</button>
           </div>
-          <div class="col-span-5 flex items-center gap-1">
-            <button data-idx="${i}" data-field="reps" data-delta="-1" class="step-btn w-7 h-8 rounded-lg bg-slate-100 text-slate-700 font-bold text-sm">-</button>
-            <input data-idx="${i}" data-field="reps" type="number" step="1" placeholder="חזרות" value="${s.reps}" class="set-input w-full bg-white border border-slate-300 rounded-lg py-1.5 text-center text-xs font-bold text-slate-900 focus:outline-none focus:border-emerald-500" />
-            <button data-idx="${i}" data-field="reps" data-delta="1" class="step-btn w-7 h-8 rounded-lg bg-slate-100 text-slate-700 font-bold text-sm">+</button>
+          <div class="col-span-4 flex items-center gap-0.5">
+            <button data-idx="${i}" data-field="reps" data-delta="-1" class="step-btn w-6 h-8 rounded-lg bg-slate-100 text-slate-700 font-bold text-sm">-</button>
+            <input data-idx="${i}" data-field="reps" type="number" step="1" placeholder="חזרות" value="${s.reps}" class="set-input w-full bg-white border border-slate-300 rounded-lg py-1.5 text-center text-xs font-bold text-slate-900" />
+            <button data-idx="${i}" data-field="reps" data-delta="1" class="step-btn w-6 h-8 rounded-lg bg-slate-100 text-slate-700 font-bold text-sm">+</button>
+          </div>
+          <div class="col-span-3">
+            <input data-idx="${i}" data-field="rir" type="number" min="0" max="5" placeholder="RIR" value="${s.rir ?? ''}" class="set-input w-full bg-white border border-slate-300 rounded-lg py-1.5 text-center text-xs font-bold text-sky-700" />
           </div>
         </div>
       `).join("");
+
+      function updateModal1RM() {
+        const curSets = state.draftSets[currentModalEx.id] || [];
+        let best1RM = 0;
+        curSets.forEach(st => {
+          const w = parseFloat(st.weight) || 0;
+          const r = parseInt(st.reps) || 0;
+          if (w > 0 && r > 0) {
+            const est = r === 1 ? w : Math.round(w * (1 + r / 30));
+            if (est > best1RM) best1RM = est;
+          }
+        });
+        const badge1RM = document.getElementById("modalEst1RM");
+        if (best1RM > 0) {
+          badge1RM.textContent = `1RM משוער: ${best1RM} ק״ג`;
+          badge1RM.classList.remove("hidden");
+        } else {
+          badge1RM.classList.add("hidden");
+        }
+      }
+      updateModal1RM();
 
       container.querySelectorAll(".set-input").forEach(inp => {
         inp.addEventListener("input", e => {
           const idx = parseInt(e.target.dataset.idx);
           const field = e.target.dataset.field;
           state.draftSets[currentModalEx.id][idx][field] = e.target.value;
+          updateModal1RM();
         });
       });
 
@@ -1374,10 +1633,24 @@
     });
 
     document.getElementById("saveExerciseSetsBtn").addEventListener("click", () => {
+      const prevPR = getExercisePR(currentModalEx.id);
+      const sets = state.draftSets[currentModalEx.id] || [];
+      let sessionMax = 0;
+      sets.forEach(st => {
+        const w = parseFloat(st.weight) || 0;
+        const r = parseInt(st.reps) || 0;
+        if (w > sessionMax && r > 0) sessionMax = w;
+      });
       saveState();
       document.getElementById("exerciseModal").classList.add("hidden");
       renderWorkoutTab();
-      showToast("נתוני התרגיל נשמרו!");
+      if (prevPR > 0 && sessionMax > prevPR) {
+        if (window.confetti) confetti({ particleCount: 55, spread: 60, origin: { y: 0.7 } });
+        playBeep();
+        showToast(`🏆 שיא אישי חדש! ${sessionMax} ק״ג ב${currentModalEx.name}`);
+      } else {
+        showToast("נתוני התרגיל נשמרו!");
+      }
     });
 
     // Finish Full Workout
@@ -1402,6 +1675,16 @@
         return;
       }
 
+      let newPRs = 0;
+      let totalSetsDone = 0;
+      Object.keys(loggedExercises).forEach(exId => {
+        const prevPR = getExercisePR(exId);
+        const sets = loggedExercises[exId];
+        totalSetsDone += sets.length;
+        const maxToday = Math.max(...sets.map(st => st.weight));
+        if (prevPR > 0 && maxToday > prevPR) newPRs++;
+      });
+
       const todayStr = new Date().toLocaleDateString("he-IL");
       state.history.push({
         date: todayStr,
@@ -1412,7 +1695,57 @@
       });
       saveState();
       renderWorkoutTab();
-      showToast(`האימון נשמר! נפח כולל: ${Math.round(totalVol)} ק״ג`);
+
+      document.getElementById("victoryTitle").textContent = `יום ${dayObj.day}: ${dayObj.title}`;
+      document.getElementById("victoryVol").textContent = `${Math.round(totalVol).toLocaleString("he-IL")} ק״ג`;
+      document.getElementById("victorySets").textContent = totalSetsDone;
+      document.getElementById("victoryPRs").textContent = newPRs;
+      document.getElementById("victoryModal").classList.remove("hidden");
+      if (window.lucide) lucide.createIcons();
+      if (window.confetti) confetti({ particleCount: 90, spread: 75, origin: { y: 0.65 } });
+      playBeep();
+    });
+
+    document.getElementById("closeVictoryBtn").addEventListener("click", () => {
+      document.getElementById("victoryModal").classList.add("hidden");
+    });
+
+    document.getElementById("copyVictoryBtn").addEventListener("click", () => {
+      const title = document.getElementById("victoryTitle").textContent;
+      const vol = document.getElementById("victoryVol").textContent;
+      const sets = document.getElementById("victorySets").textContent;
+      const prs = document.getElementById("victoryPRs").textContent;
+      const text = `💪 DAVID PRO | סיימתי אימון!\n📅 ${title}\n🏋️ נפח כולל: ${vol} (${sets} סטים)\n🏆 שיאים חדשים: ${prs}`;
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text);
+        } else {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          document.body.removeChild(ta);
+        }
+        showToast("סיכום האימון הועתק לשיתוף!");
+      } catch (e) {
+        showToast("לא ניתן להעתיק במכשיר זה");
+      }
+    });
+
+    document.getElementById("exportDataBtn").addEventListener("click", () => {
+      try {
+        const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `david_pro_backup_${new Date().toISOString().slice(0,10)}.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast("קובץ הגיבוי הורד בהצלחה!");
+      } catch (e) {
+        showToast("שגיאה ביצירת הגיבוי");
+      }
     });
 
     // ==========================================
@@ -1584,6 +1917,7 @@
       selectEl.value = currentVal;
 
       renderChartForExercise(selectEl.value);
+      renderBodyWeightChart();
 
       document.getElementById("recommendationsList").innerHTML = getDayExercises(state.activeDay).map(ex => {
         const rec = computeSmartRecommendation(ex);
@@ -1724,6 +2058,207 @@
       if (state.activeTab === "progress") renderProgressTab();
     });
 
+    // ==========================================
+    // 11. HOME DASHBOARD, NUTRITION & BODY METRICS
+    // ==========================================
+    let bodyWeightChartInstance = null;
+
+    function getNutritionTotals() {
+      const meals = state.dailyHealth?.meals || [];
+      return meals.reduce((acc, m) => ({
+        cal: acc.cal + (m.cal || 0),
+        prot: acc.prot + (m.prot || 0)
+      }), { cal: 0, prot: 0 });
+    }
+
+    function renderHomeTab() {
+      const daysGrid = document.getElementById("homeDaysGrid");
+      const doneDays = new Set(state.history.map(h => h.day));
+      daysGrid.innerHTML = WORKOUT_PLAN.map(d => {
+        const isDone = doneDays.has(d.day);
+        return `<button data-homeday="${d.day}" class="home-day-btn rounded-2xl p-2.5 border text-center transition active:scale-95 ${
+          isDone ? "bg-emerald-50 border-emerald-300 text-emerald-700" : "bg-sky-50/70 border-sky-200 text-slate-700"
+        }">
+          <div class="text-sm font-black">${d.day}</div>
+          <div class="text-[10px] font-bold truncate mt-0.5">${d.title.split(" ")[0]}</div>
+        </button>`;
+      }).join("");
+
+      daysGrid.querySelectorAll(".home-day-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.activeDay = parseInt(btn.dataset.homeday);
+          saveState();
+          switchTab("workout");
+          renderWorkoutTab();
+        });
+      });
+
+      const tot = getNutritionTotals();
+      const calPct = Math.min(100, Math.round((tot.cal / 2000) * 100));
+      document.getElementById("homeCalSummary").textContent = `${tot.cal.toLocaleString("he-IL")} / 2,000 קק״ל`;
+      document.getElementById("homeCalBar").style.width = `${calPct}%`;
+      document.getElementById("homeProtSummary").textContent = `חלבון: ${tot.prot} גר׳`;
+      document.getElementById("homeWaterSummary").textContent = `מים: ${state.dailyHealth?.water || 0} מ״ל`;
+
+      const bm = state.bodyMetrics || [];
+      if (bm.length > 0) {
+        const latest = bm[bm.length - 1];
+        document.getElementById("homeCurrentWeight").textContent = `${latest.weight} ק״ג`;
+        document.getElementById("homeWeightTrend").textContent = `עודכן ב-${latest.date}`;
+      }
+
+      document.getElementById("homeStepsVal").textContent = (state.dailyHealth?.steps || 0).toLocaleString("he-IL");
+      document.getElementById("homeSleepVal").textContent = `${state.dailyHealth?.sleep || 0} ש׳`;
+    }
+
+    function renderNutritionTab() {
+      const tot = getNutritionTotals();
+      const remain = Math.max(0, 2000 - tot.cal);
+      document.getElementById("nutCalRemain").textContent = remain.toLocaleString("he-IL");
+      document.getElementById("nutProtText").textContent = `${tot.prot} / 180 גר׳`;
+      document.getElementById("nutProtBar").style.width = `${Math.min(100, Math.round((tot.prot / 180) * 100))}%`;
+      const estCarb = Math.round((tot.cal * 0.4) / 4);
+      const estFat = Math.round((tot.cal * 0.25) / 9);
+      document.getElementById("nutCarbText").textContent = `${estCarb} / 200 גר׳`;
+      document.getElementById("nutCarbBar").style.width = `${Math.min(100, Math.round((estCarb / 200) * 100))}%`;
+      document.getElementById("nutFatText").textContent = `${estFat} / 60 גר׳`;
+      document.getElementById("nutFatBar").style.width = `${Math.min(100, Math.round((estFat / 60) * 100))}%`;
+      document.getElementById("nutWaterVal").textContent = `${state.dailyHealth?.water || 0} מ״ל היום`;
+
+      const meals = state.dailyHealth?.meals || [];
+      const listEl = document.getElementById("mealsList");
+      if (meals.length === 0) {
+        listEl.innerHTML = `<p class="text-slate-500">עדיין לא נוספו ארוחות היום.</p>`;
+      } else {
+        listEl.innerHTML = meals.map((m, idx) => `
+          <div class="flex items-center justify-between bg-sky-50/60 border border-sky-200/80 rounded-xl px-3 py-2">
+            <span class="font-bold text-slate-800">${m.name}</span>
+            <div class="flex items-center gap-2">
+              <span class="text-emerald-600 font-bold">${m.cal} קק״ל • ${m.prot}ג׳ חלבון</span>
+              <button data-mealidx="${idx}" class="del-meal-btn text-rose-500 font-bold">✕</button>
+            </div>
+          </div>
+        `).join("");
+        listEl.querySelectorAll(".del-meal-btn").forEach(b => {
+          b.addEventListener("click", () => {
+            state.dailyHealth.meals.splice(parseInt(b.dataset.mealidx), 1);
+            saveState();
+            renderNutritionTab();
+          });
+        });
+      }
+    }
+
+    function renderBodyWeightChart() {
+      const bm = state.bodyMetrics || [];
+      const ctx = document.getElementById("bodyWeightChart").getContext("2d");
+      if (bodyWeightChartInstance) bodyWeightChartInstance.destroy();
+      bodyWeightChartInstance = new Chart(ctx, {
+        type: "line",
+        data: {
+          labels: bm.length ? bm.map(x => x.date) : ["היום"],
+          datasets: [{
+            label: "משקל גוף (ק״ג)",
+            data: bm.length ? bm.map(x => x.weight) : [0],
+            borderColor: "#0284c7",
+            backgroundColor: "rgba(2, 132, 199, 0.12)",
+            borderWidth: 3,
+            tension: 0.3,
+            fill: true,
+            pointRadius: 4
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: {
+            x: { ticks: { color: state.theme === "dark" ? "#94a3b8" : "#475569", font: { size: 10 } }, grid: { color: state.theme === "dark" ? "#1e293b" : "#e2e8f0" } },
+            y: { ticks: { color: state.theme === "dark" ? "#94a3b8" : "#475569", font: { size: 10 } }, grid: { color: state.theme === "dark" ? "#1e293b" : "#e2e8f0" } }
+          }
+        }
+      });
+    }
+
+    document.getElementById("homeNutritionCard").addEventListener("click", () => switchTab("nutrition"));
+    document.getElementById("homeWeightCard").addEventListener("click", () => switchTab("progress"));
+
+    document.getElementById("addStepsBtn").addEventListener("click", () => {
+      if (!state.dailyHealth) state.dailyHealth = { steps: 0, sleep: 0, water: 0, meals: [] };
+      state.dailyHealth.steps = (state.dailyHealth.steps || 0) + 1000;
+      saveState();
+      renderHomeTab();
+    });
+    document.getElementById("editStepsBtn").addEventListener("click", () => {
+      if (!state.dailyHealth) state.dailyHealth = { steps: 0, sleep: 0, water: 0, meals: [] };
+      state.dailyHealth.steps = 0;
+      saveState();
+      renderHomeTab();
+      showToast("מונה הצעדים אופס");
+    });
+    document.getElementById("addSleepBtn").addEventListener("click", () => {
+      if (!state.dailyHealth) state.dailyHealth = { steps: 0, sleep: 0, water: 0, meals: [] };
+      state.dailyHealth.sleep = Math.round(((state.dailyHealth.sleep || 0) + 0.5) * 10) / 10;
+      saveState();
+      renderHomeTab();
+    });
+    document.getElementById("resetSleepBtn").addEventListener("click", () => {
+      if (!state.dailyHealth) state.dailyHealth = { steps: 0, sleep: 0, water: 0, meals: [] };
+      state.dailyHealth.sleep = 0;
+      saveState();
+      renderHomeTab();
+    });
+
+    document.getElementById("addWaterBtn").addEventListener("click", () => {
+      if (!state.dailyHealth) state.dailyHealth = { steps: 0, sleep: 0, water: 0, meals: [] };
+      state.dailyHealth.water = (state.dailyHealth.water || 0) + 250;
+      saveState();
+      renderNutritionTab();
+      showToast("+250 מ״ל מים נוספו!");
+    });
+    document.getElementById("resetWaterBtn").addEventListener("click", () => {
+      if (!state.dailyHealth) state.dailyHealth = { steps: 0, sleep: 0, water: 0, meals: [] };
+      state.dailyHealth.water = 0;
+      saveState();
+      renderNutritionTab();
+    });
+    document.getElementById("addMealBtn").addEventListener("click", () => {
+      const name = document.getElementById("mealNameInput").value.trim();
+      const cal = parseInt(document.getElementById("mealCalInput").value) || 0;
+      const prot = parseInt(document.getElementById("mealProtInput").value) || 0;
+      if (!name || cal <= 0) {
+        showToast("הזן שם ארוחה וקלוריות");
+        return;
+      }
+      if (!state.dailyHealth) state.dailyHealth = { steps: 0, sleep: 0, water: 0, meals: [] };
+      if (!state.dailyHealth.meals) state.dailyHealth.meals = [];
+      state.dailyHealth.meals.push({ name, cal, prot });
+      document.getElementById("mealNameInput").value = "";
+      document.getElementById("mealCalInput").value = "";
+      document.getElementById("mealProtInput").value = "";
+      saveState();
+      renderNutritionTab();
+      showToast("הארוחה נוספה ליומן!");
+    });
+
+    document.getElementById("saveBodyMetricsBtn").addEventListener("click", () => {
+      const weight = parseFloat(document.getElementById("bodyWeightInput").value);
+      if (!weight || weight <= 0) {
+        showToast("הזן משקל גוף תקין");
+        return;
+      }
+      const waist = parseFloat(document.getElementById("waistInput").value) || null;
+      const arm = parseFloat(document.getElementById("armInput").value) || null;
+      if (!state.bodyMetrics) state.bodyMetrics = [];
+      state.bodyMetrics.push({
+        date: new Date().toLocaleDateString("he-IL"),
+        weight, waist, arm
+      });
+      saveState();
+      renderBodyWeightChart();
+      showToast("המדידה נשמרה בהצלחה!");
+    });
+
     document.getElementById("toggleEditExercisesBtn").addEventListener("click", () => {
       isEditMode = !isEditMode;
       renderWorkoutTab();
@@ -1776,6 +2311,7 @@
 
     loadState();
     applyTheme();
+    renderHomeTab();
     renderWorkoutTab();
     if (window.lucide) lucide.createIcons();
   </script>
