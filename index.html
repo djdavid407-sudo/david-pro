@@ -201,7 +201,11 @@
         </div>
       </div>
 
-      <div class="flex items-center gap-2">
+      <div class="flex items-center gap-1.5">
+        <button id="wakeLockBtn" title="מנע כיבוי מסך" class="flex items-center gap-1 px-2.5 py-2 rounded-full bg-sky-50 border border-sky-200 text-xs font-bold text-slate-700 hover:border-emerald-400 active:scale-95 transition min-h-[38px] whitespace-nowrap shrink-0">
+          <i data-lucide="smartphone" class="w-4 h-4 text-slate-500"></i>
+          <span class="hidden sm:inline" id="wakeLockLabel">מסך ער</span>
+        </button>
         <!-- Light/Dark Theme Toggle -->
         <button id="themeToggleBtn" aria-label="שנה תצוגה" class="flex items-center gap-1.5 px-3 py-2 rounded-full bg-sky-50 border border-sky-200 text-xs font-bold text-slate-700 hover:border-sky-400 active:scale-95 transition min-h-[38px]">
           <span id="themeIcon" class="inline-flex items-center"><i data-lucide="moon" class="w-4 h-4 text-sky-600"></i></span>
@@ -284,6 +288,20 @@
             <button id="resetSleepBtn" class="px-2.5 py-1.5 rounded-lg bg-slate-100 text-xs font-bold text-slate-600">אפס</button>
           </div>
         </div>
+      </div>
+
+      <!-- Apple Health (iPhone Shortcuts) Sync Card -->
+      <div class="cyber-card rounded-2xl border border-rose-200/80 p-3.5 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-9 h-9 rounded-xl bg-rose-50 border border-rose-200 text-rose-600 flex items-center justify-center shrink-0">
+            <i data-lucide="heart-pulse" class="w-5 h-5"></i>
+          </div>
+          <div class="min-w-0">
+            <div class="text-xs font-black text-slate-900 truncate">סנכרון Apple Health (אייפון)</div>
+            <div class="text-[11px] text-slate-500 truncate">שידור אימון ישירות לבריאות דרך Shortcuts</div>
+          </div>
+        </div>
+        <button id="openAppleHealthBtn" class="px-3 py-1.5 rounded-xl bg-rose-500 text-white text-xs font-bold shrink-0 active:scale-95 transition">הגדר / סנכרן</button>
       </div>
     </section>
 
@@ -491,6 +509,15 @@
         </div>
       </div>
 
+      <!-- Weekly Muscle Volume Card -->
+      <div class="rounded-2xl cyber-card border border-sky-200/70 p-4 space-y-3">
+        <div class="flex items-center justify-between">
+          <h3 class="text-sm font-bold text-slate-900">נפח שבועי לקבוצת שריר (7 ימים)</h3>
+          <span class="text-[11px] font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">יעד: 12-20 סטים</span>
+        </div>
+        <div id="weeklyVolumeBars" class="space-y-2.5 text-xs"></div>
+      </div>
+
       <!-- Exercise Progress Chart -->
       <div class="rounded-2xl cyber-card border border-sky-200/70 p-4 space-y-3">
         <div class="flex items-center justify-between gap-2">
@@ -513,8 +540,10 @@
       <div class="rounded-2xl cyber-card border border-sky-200/70 p-4 space-y-3">
         <div class="flex items-center justify-between">
           <h3 class="text-sm font-bold text-slate-900">יומן אימונים</h3>
-          <div class="flex items-center gap-3">
+          <div class="flex items-center gap-2.5">
             <button id="exportDataBtn" class="text-xs text-sky-600 font-bold hover:underline">גיבוי נתונים</button>
+            <button id="importDataBtn" class="text-xs text-emerald-600 font-bold hover:underline">שחזור גיבוי</button>
+            <input id="importDataInput" type="file" accept=".json,application/json" class="hidden" />
             <button id="clearHistoryBtn" class="text-xs text-rose-500 hover:text-rose-700 font-semibold">איפוס</button>
           </div>
         </div>
@@ -526,7 +555,7 @@
         <!-- TAB 4: NUTRITION & HYDRATION TRACKER -->
     <section id="view-nutrition" class="hidden space-y-4">
       <div class="cyber-card rounded-2xl border border-sky-200 p-4 space-y-3.5">
-        <div class="flex items-center justify-between">
+        <div class="flex items-center justify-between gap-2">
           <div>
             <h2 class="text-lg font-black text-slate-900">תפריט תזונה יומי</h2>
             <p class="text-xs text-slate-500">מעקב קלוריות, חלבון ושתייה</p>
@@ -535,6 +564,10 @@
             <div id="nutCalRemain" class="text-xl font-black text-emerald-600 tabular-nums">2,000</div>
             <div class="text-[11px] text-slate-500">קלוריות נותרו</div>
           </div>
+        </div>
+        <div class="grid grid-cols-2 gap-2 p-1 rounded-xl bg-slate-100 border border-slate-200">
+          <button id="goalCutBtn" class="py-1.5 rounded-lg text-xs font-black transition bg-emerald-500 text-white">🔥 חיטוב (2,000)</button>
+          <button id="goalBulkBtn" class="py-1.5 rounded-lg text-xs font-bold transition text-slate-600">💪 מסה (2,700)</button>
         </div>
 
         <!-- Macro Bars -->
@@ -641,11 +674,17 @@
           </div>
           <h3 id="modalTitle" class="text-lg font-black text-slate-900 mt-1">לחיצת חזה במכונה</h3>
         </div>
-        <button id="closeModalBtn" class="w-9 h-9 rounded-full bg-slate-100 text-slate-700 flex items-center justify-center hover:bg-slate-700">
+        <div class="flex items-center gap-1.5">
+          <button id="openSwapModalBtn" title="החלף תרגיל" class="px-2.5 py-1.5 rounded-full bg-sky-50 border border-sky-200 text-sky-700 text-xs font-bold flex items-center gap-1 hover:bg-sky-100">
+            <i data-lucide="repeat" class="w-3.5 h-3.5"></i>
+            <span>החלף</span>
+          </button>
+          <button id="closeModalBtn" class="w-9 h-9 rounded-full bg-slate-100 text-slate-700 flex items-center justify-center hover:bg-slate-700">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
           </svg>
         </button>
+        </div>
       </div>
 
       <!-- Modal Scrollable Content -->
@@ -678,12 +717,21 @@
 
         <!-- Sets Logging -->
         <div class="space-y-2.5">
-          <div class="flex items-center justify-between gap-2">
-            <h4 class="text-sm font-bold text-slate-900">רישום סטים (משקל וחזרות)</h4>
-            <div class="flex items-center gap-2">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <h4 class="text-sm font-bold text-slate-900">רישום סטים (משקל, חזרות, RIR)</h4>
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <button id="togglePlateCalcBtn" type="button" class="text-[11px] font-extrabold px-2 py-0.5 rounded-md bg-indigo-50 text-indigo-700 border border-indigo-200 hover:bg-indigo-100">פלטות וחימום</button>
               <span id="modalEst1RM" class="text-[11px] font-extrabold px-2 py-0.5 rounded-md bg-sky-50 text-sky-700 border border-sky-200 hidden">1RM: 0 ק״ג</span>
               <span id="modalTargetRange" class="text-xs font-bold text-emerald-600">יעד: 3 × 10-12</span>
             </div>
+          </div>
+          <div id="plateWarmupPanel" class="hidden rounded-xl bg-indigo-50/70 border border-indigo-200 p-3 space-y-2.5 text-xs">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-bold text-indigo-900">משקל עבודה לחישוב (ק״ג):</span>
+              <input id="plateCalcWeightInput" type="number" step="2.5" min="20" value="60" class="w-20 bg-white border border-indigo-300 rounded-lg py-1 text-center text-base font-bold text-slate-900" />
+            </div>
+            <div id="warmupCalcOutput" class="text-indigo-800 font-semibold"></div>
+            <div id="plateCalcOutput" class="flex flex-wrap items-center gap-1.5"></div>
           </div>
           <div id="modalSetsContainer" class="space-y-2"></div>
         </div>
@@ -770,9 +818,13 @@
       <h3 class="text-base font-black text-slate-900">טיימר מנוחה בין סטים</h3>
       <div id="restBigTime" class="text-5xl font-black text-emerald-600 tabular-nums">01:30</div>
       <div class="grid grid-cols-3 gap-2">
-        <button data-rest="60" class="rest-preset py-2 rounded-xl bg-slate-800 text-xs font-bold text-slate-800 hover:bg-slate-700">60 שנ׳</button>
-        <button data-rest="90" class="rest-preset py-2 rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-xs font-bold text-emerald-300">90 שנ׳</button>
-        <button data-rest="120" class="rest-preset py-2 rounded-xl bg-slate-800 text-xs font-bold text-slate-800 hover:bg-slate-700">120 שנ׳</button>
+        <button data-rest="60" class="rest-preset py-2 rounded-xl bg-slate-100 border border-slate-200 text-xs font-bold text-slate-800 hover:bg-slate-200">60 שנ׳</button>
+        <button data-rest="90" class="rest-preset py-2 rounded-xl bg-emerald-50 border border-emerald-300 text-xs font-bold text-emerald-700">90 שנ׳</button>
+        <button data-rest="120" class="rest-preset py-2 rounded-xl bg-slate-100 border border-slate-200 text-xs font-bold text-slate-800 hover:bg-slate-200">120 שנ׳</button>
+      </div>
+      <div class="grid grid-cols-2 gap-2">
+        <button id="restMinus15Btn" class="py-2 rounded-xl bg-sky-50 border border-sky-200 text-xs font-extrabold text-sky-700">-15 שנ׳</button>
+        <button id="restPlus15Btn" class="py-2 rounded-xl bg-sky-50 border border-sky-200 text-xs font-extrabold text-sky-700">+15 שנ׳</button>
       </div>
       <div class="flex gap-2 pt-1">
         <button id="restStopBtn" class="flex-1 py-2.5 rounded-xl bg-rose-500/20 text-rose-700 font-bold text-xs">עצור</button>
@@ -805,12 +857,84 @@
           <div id="victoryPRs" class="text-base font-black text-amber-700 tabular-nums mt-0.5">0</div>
         </div>
       </div>
-      <div class="flex gap-2 pt-1">
-        <button id="copyVictoryBtn" class="flex-1 py-3 rounded-xl bg-sky-500 text-white font-bold text-xs flex items-center justify-center gap-1.5 active:scale-95 transition">
-          <i data-lucide="share-2" class="w-4 h-4"></i>
-          <span>העתק סיכום לוואטסאפ</span>
+      <div class="space-y-2 pt-1">
+        <button id="syncVictoryHealthBtn" class="w-full py-3 rounded-xl bg-rose-500 text-white font-black text-xs flex items-center justify-center gap-1.5 active:scale-95 transition">
+          <i data-lucide="heart-pulse" class="w-4 h-4"></i>
+          <span>רשום אימון ב-Apple Health (אייפון)</span>
         </button>
-        <button id="closeVictoryBtn" class="px-5 py-3 rounded-xl bg-slate-100 text-slate-700 font-bold text-xs">סגור</button>
+        <div class="flex gap-2">
+          <button id="copyVictoryBtn" class="flex-1 py-2.5 rounded-xl bg-sky-500 text-white font-bold text-xs flex items-center justify-center gap-1.5 active:scale-95 transition">
+            <i data-lucide="share-2" class="w-4 h-4"></i>
+            <span>העתק סיכום לוואטסאפ</span>
+          </button>
+          <button id="closeVictoryBtn" class="px-5 py-2.5 rounded-xl bg-slate-100 text-slate-700 font-bold text-xs">סגור</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quick Swap Exercise Modal -->
+  <div id="swapModal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-end sm:items-center justify-center">
+    <div class="w-full max-w-md bg-white border-t sm:border border-sky-200 rounded-t-3xl sm:rounded-3xl max-h-[85vh] flex flex-col overflow-hidden shadow-2xl">
+      <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between">
+        <div>
+          <h3 class="text-base font-black text-slate-900">החלפת תרגיל במקום</h3>
+          <p id="swapModalSub" class="text-xs text-slate-500 mt-0.5">בחר חלופה מאותה קבוצת שריר</p>
+        </div>
+        <button id="closeSwapModalBtn" class="w-9 h-9 rounded-full bg-slate-100 text-slate-700 flex items-center justify-center">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div id="swapOptionsList" class="p-4 overflow-y-auto space-y-2.5"></div>
+    </div>
+  </div>
+
+  <!-- Apple Health Shortcuts Integration Modal -->
+  <div id="appleHealthModal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-end sm:items-center justify-center">
+    <div class="w-full max-w-md bg-white border-t sm:border border-rose-200 rounded-t-3xl sm:rounded-3xl max-h-[90vh] flex flex-col overflow-hidden shadow-2xl">
+      <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <div class="w-8 h-8 rounded-xl bg-rose-50 border border-rose-200 text-rose-600 flex items-center justify-center">
+            <i data-lucide="heart-pulse" class="w-4 h-4"></i>
+          </div>
+          <div>
+            <h3 class="text-base font-black text-slate-900">חיבור ל-Apple Health</h3>
+            <p class="text-[11px] text-slate-500">סנכרון אימונים בלחיצה דרך קיצורי דרך (Shortcuts)</p>
+          </div>
+        </div>
+        <button id="closeAppleHealthBtn" class="w-9 h-9 rounded-full bg-slate-100 text-slate-700 flex items-center justify-center">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div class="p-5 overflow-y-auto space-y-3.5 text-xs">
+        <div class="rounded-xl bg-rose-50/70 border border-rose-200 p-3 text-slate-700 leading-relaxed">
+          דפדפן Safari חוסם גישה ישירה ל-HealthKit מאתרי אינטרנט, ולכן האפליקציה מפעילה את קיצור הדרך שלך באייפון עם נתוני האימון המדויקים (משך וקלוריות) לסגירת הטבעות ב-Apple Fitness.
+        </div>
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">שם הקיצור באייפון</label>
+            <input id="ahShortcutNameInput" type="text" value="DAVID PRO" class="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 text-base font-bold text-slate-900" />
+          </div>
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">משך אימון (דקות)</label>
+            <input id="ahDurationInput" type="number" min="10" max="240" value="60" class="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 text-base font-bold text-center text-slate-900" />
+          </div>
+        </div>
+        <div>
+          <label class="block font-bold text-slate-700 mb-1">אנרגיה פעילה משוערת (קק״ל)</label>
+          <input id="ahCaloriesInput" type="number" min="50" max="1500" value="320" class="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 text-base font-bold text-center text-slate-900" />
+        </div>
+        <button id="triggerAppleHealthShortcutBtn" class="w-full py-3 rounded-xl bg-rose-500 text-white font-black text-sm active:scale-95 transition flex items-center justify-center gap-2">
+          <i data-lucide="external-link" class="w-4 h-4"></i>
+          <span>שדר אימון עכשיו ל-Apple Health</span>
+        </button>
+        <div class="rounded-xl bg-sky-50/70 border border-sky-200 p-3 space-y-1.5 text-slate-700">
+          <div class="font-black text-slate-900">הגדרה חד-פעמית באייפון (Shortcuts):</div>
+          <div>1. פתח את אפליקציית <strong>קיצורי דרך (Shortcuts)</strong> ← לחץ <strong>+</strong> וקרא לו <strong>DAVID PRO</strong>.</div>
+          <div>2. הוסף פעולה: <strong>בריאות (Health) ← רישום אימון (Log Workout)</strong>.</div>
+          <div>3. בחר סוג: <strong>אימון כוח מסורתי</strong>, משך זמן: <strong>קלט קיצור דרך (Shortcut Input)</strong> או 60 דק׳, וקלוריות: 320 קק״ל.</div>
+          <div>4. בסיום כל אימון לחץ כאן על <strong>שדר אימון עכשיו</strong> — והטבעות יתעדכנו אוטומטית.</div>
+        </div>
       </div>
     </div>
   </div>
@@ -951,6 +1075,8 @@
       history: [],
       treadmillHistory: [],
       bodyMetrics: [],
+      goalMode: "cut",
+      appleHealth: { shortcutName: "DAVID PRO", duration: 60 },
       dailyHealth: { steps: 0, sleep: 0, water: 0, meals: [] }
     };
     let isEditMode = false;
@@ -1028,22 +1154,41 @@
       const avgWeight = Math.round((validSets.reduce((acc, s) => acc + parseFloat(s.weight), 0) / validSets.length) * 2) / 2;
       const minAchievedReps = Math.min(...validSets.map(s => parseInt(s.reps)));
       const avgReps = Math.round(validSets.reduce((acc, s) => acc + parseInt(s.reps), 0) / validSets.length);
-      const isLowerBodyCompound = ex.id === "d3_leg_press" || ex.id === "d3_hack_squat";
+      const rirVals = validSets.map(s => s.rir).filter(v => v !== null && v !== undefined && !isNaN(v));
+      const avgRir = rirVals.length ? Math.round((rirVals.reduce((a, b) => a + b, 0) / rirVals.length) * 10) / 10 : null;
+      const isLowerBodyCompound = ex.id === "d3_leg_press" || ex.id === "d3_hack_squat" || ex.svg === "squat" || ex.svg === "leg_press";
       const step = isLowerBodyCompound ? 5 : 2.5;
 
       if (minAchievedReps >= ex.maxReps) {
+        if (avgRir !== null && avgRir === 0) {
+          return {
+            badge: `🎯 ייצב ${avgWeight} ק״ג (RIR 0)`,
+            color: "text-amber-800 bg-amber-50 border-amber-300",
+            text: `הגעת ל-${ex.maxReps} חזרות אבל בכשל מלא (RIR 0). שמור על ${avgWeight} ק״ג לעוד אימון כדי לבסס טכניקה ושליטה לפני העלאה.`,
+            suggestedWeight: avgWeight
+          };
+        }
         const nextW = avgWeight + step;
         return {
           badge: `⬆️ העלה ל-${nextW} ק״ג`,
-          color: "text-emerald-300 bg-emerald-50 border-emerald-300",
-          text: `הגעת ל-${ex.maxReps}+ חזרות בכל הסטים ב-${avgWeight} ק״ג! היום העלה ל-${nextW} ק״ג וכוון ל-${ex.minReps} חזרות נקיות.`,
+          color: "text-emerald-700 bg-emerald-50 border-emerald-300",
+          text: `הגעת ל-${ex.maxReps}+ חזרות בכל הסטים ב-${avgWeight} ק״ג${avgRir !== null ? ` (RIR ${avgRir})` : ""}! היום העלה ל-${nextW} ק״ג וכוון ל-${ex.minReps} חזרות נקיות.`,
           suggestedWeight: nextW
         };
       } else if (minAchievedReps >= ex.minReps) {
+        if (avgRir !== null && avgRir >= 3) {
+          const nextW = avgWeight + step;
+          return {
+            badge: `⬆️ העלה ל-${nextW} ק״ג (RIR ${avgRir})`,
+            color: "text-emerald-700 bg-emerald-50 border-emerald-300",
+            text: `נשארו לך בממוצע ${avgRir} חזרות במאגר ב-${avgWeight} ק״ג. אפשר להעלות ל-${nextW} ק״ג כבר היום!`,
+            suggestedWeight: nextW
+          };
+        }
         return {
           badge: `🎯 ${avgWeight} ק״ג • +חזרה`,
           color: "text-amber-800 bg-amber-50 border-amber-300",
-          text: `באימון הקודם עשית ממוצע ${avgReps} חזרות עם ${avgWeight} ק״ג. השאר ${avgWeight} ק״ג ונסה להוסיף לפחות חזרה אחת בכל סט.`,
+          text: `באימון הקודם עשית ממוצע ${avgReps} חזרות עם ${avgWeight} ק״ג${avgRir !== null ? ` (RIR ${avgRir})` : ""}. השאר ${avgWeight} ק״ג ונסה להוסיף לפחות חזרה אחת בכל סט.`,
           suggestedWeight: avgWeight
         };
       } else {
@@ -1339,10 +1484,19 @@
             ? state.draftSets[ex.id].filter(s => s.weight && s.reps).map(s => `${s.weight}×${s.reps}`).join(" • ")
             : `יעד: ${ex.sets} סטים × ${ex.minReps}-${ex.maxReps} חזרות`;
 
+          const supersetBadge = ex.supersetWithNext
+            ? `<span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-300">⚡ סופר-סט</span>`
+            : "";
+
           const actionIcon = isEditMode
-            ? `<button type="button" class="delete-ex-btn w-9 h-9 rounded-full bg-rose-50 border border-rose-200 text-rose-600 flex items-center justify-center hover:bg-rose-100" data-delid="${ex.id}" aria-label="הסר תרגיל">
-                <i data-lucide="trash-2" class="w-4 h-4"></i>
-               </button>`
+            ? `<div class="flex flex-col gap-1.5">
+                <button type="button" class="superset-ex-btn w-8 h-8 rounded-full border flex items-center justify-center ${ex.supersetWithNext ? "bg-amber-100 border-amber-300 text-amber-700" : "bg-slate-50 border-slate-200 text-slate-500"}" data-ssid="${ex.id}" title="חבר לסופר-סט">
+                  <i data-lucide="zap" class="w-3.5 h-3.5"></i>
+                </button>
+                <button type="button" class="delete-ex-btn w-8 h-8 rounded-full bg-rose-50 border border-rose-200 text-rose-600 flex items-center justify-center hover:bg-rose-100" data-delid="${ex.id}" aria-label="הסר תרגיל">
+                  <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                </button>
+               </div>`
             : `<div class="w-8 h-8 rounded-full flex items-center justify-center ${logged ? "bg-emerald-500 text-white" : "bg-slate-100 text-slate-500"}">
                 ${logged
                   ? `<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>`
@@ -1354,9 +1508,10 @@
               ${renderExerciseSVG(ex.svg, true)}
             </div>
             <div class="flex-1 min-w-0">
-              <div class="flex items-center gap-1.5 mb-1">
+              <div class="flex items-center gap-1.5 mb-1 flex-wrap">
                 <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full border ${typeColor}">${ex.type}</span>
                 <span class="text-[11px] font-semibold text-slate-500 truncate">${ex.muscle}</span>
+                ${supersetBadge}
               </div>
               <h3 class="text-[15px] font-extrabold text-slate-900 truncate">${idx + 1}. ${ex.name}</h3>
               <p class="text-xs ${logged ? "text-emerald-600 font-bold" : "text-slate-500"} mt-0.5 truncate">${setsSummary}</p>
@@ -1375,6 +1530,21 @@
         });
       });
 
+      listEl.querySelectorAll(".superset-ex-btn").forEach(btn => {
+        btn.addEventListener("click", e => {
+          e.stopPropagation();
+          const ssId = btn.dataset.ssid;
+          const current = getDayExercises(state.activeDay).map(x =>
+            x.id === ssId ? { ...x, supersetWithNext: !x.supersetWithNext } : x
+          );
+          if (!state.planOverrides) state.planOverrides = {};
+          state.planOverrides[state.activeDay] = current;
+          saveState();
+          renderWorkoutTab();
+          showToast("סטטוס סופר-סט עודכן");
+        });
+      });
+
       listEl.querySelectorAll(".delete-ex-btn").forEach(btn => {
         btn.addEventListener("click", e => {
           e.stopPropagation();
@@ -1389,8 +1559,11 @@
       });
 
       if (dayObj.nutrition) {
-        document.getElementById("nutritionGoalText").textContent = dayObj.nutrition.goal;
-        document.getElementById("nutritionOptionsList").innerHTML = dayObj.nutrition.options
+        const isBulk = state.goalMode === "bulk";
+        document.getElementById("nutritionGoalText").textContent = `${isBulk ? "💪 מצב מסה" : "🔥 מצב חיטוב"} • ${dayObj.nutrition.goal}`;
+        const opts = [...dayObj.nutrition.options];
+        if (isBulk) opts.push("תוספת למסה: הוסף 150 גר׳ אורז/פסטה מבושלים או בננה וכף חמאת בוטנים להתאוששות מוגברת.");
+        document.getElementById("nutritionOptionsList").innerHTML = opts
           .map(opt => `<li class="flex items-start gap-2 bg-sky-50/70 border border-sky-200/80 rounded-xl px-3 py-2">
             <span class="text-emerald-600 font-bold mt-0.5">•</span>
             <span>${opt}</span>
@@ -1663,7 +1836,11 @@
       getDayExercises(dayObj.day).forEach(ex => {
         const sets = (state.draftSets[ex.id] || []).filter(s => parseFloat(s.weight) > 0 && parseInt(s.reps) > 0);
         if (sets.length > 0) {
-          loggedExercises[ex.id] = sets.map(s => ({ weight: parseFloat(s.weight), reps: parseInt(s.reps) }));
+          loggedExercises[ex.id] = sets.map(s => ({
+            weight: parseFloat(s.weight),
+            reps: parseInt(s.reps),
+            rir: s.rir !== "" && s.rir !== undefined && s.rir !== null ? parseInt(s.rir) : null
+          }));
           sets.forEach(s => { totalVol += parseFloat(s.weight) * parseInt(s.reps); });
           countEx++;
           delete state.draftSets[ex.id];
@@ -1688,6 +1865,7 @@
       const todayStr = new Date().toLocaleDateString("he-IL");
       state.history.push({
         date: todayStr,
+        timestamp: Date.now(),
         day: dayObj.day,
         title: dayObj.title,
         volume: Math.round(totalVol),
@@ -1793,6 +1971,7 @@
           clearInterval(restInterval);
           restInterval = null;
           playBeep();
+          try { if (navigator.vibrate) navigator.vibrate([200, 100, 200]); } catch (e) {}
           showToast("המנוחה הסתיימה — קדימה לסט הבא!");
         }
         updateTimerUI();
@@ -1813,6 +1992,14 @@
     });
     document.querySelectorAll(".rest-preset").forEach(btn => {
       btn.addEventListener("click", () => startRestTimer(parseInt(btn.dataset.rest)));
+    });
+    document.getElementById("restMinus15Btn").addEventListener("click", () => {
+      restSecondsLeft = Math.max(5, restSecondsLeft - 15);
+      updateTimerUI();
+    });
+    document.getElementById("restPlus15Btn").addEventListener("click", () => {
+      restSecondsLeft = Math.min(600, restSecondsLeft + 15);
+      updateTimerUI();
     });
     document.getElementById("startRestAfterSetBtn").addEventListener("click", () => {
       startRestTimer(90);
@@ -1916,6 +2103,7 @@
       selectEl.innerHTML = allExercises.map(ex => `<option value="${ex.id}">${ex.name}</option>`).join("");
       selectEl.value = currentVal;
 
+      renderWeeklyVolume();
       renderChartForExercise(selectEl.value);
       renderBodyWeightChart();
 
@@ -2094,8 +2282,9 @@
       });
 
       const tot = getNutritionTotals();
-      const calPct = Math.min(100, Math.round((tot.cal / 2000) * 100));
-      document.getElementById("homeCalSummary").textContent = `${tot.cal.toLocaleString("he-IL")} / 2,000 קק״ל`;
+      const targets = getGoalTargets();
+      const calPct = Math.min(100, Math.round((tot.cal / targets.cal) * 100));
+      document.getElementById("homeCalSummary").textContent = `${tot.cal.toLocaleString("he-IL")} / ${targets.cal.toLocaleString("he-IL")} קק״ל`;
       document.getElementById("homeCalBar").style.width = `${calPct}%`;
       document.getElementById("homeProtSummary").textContent = `חלבון: ${tot.prot} גר׳`;
       document.getElementById("homeWaterSummary").textContent = `מים: ${state.dailyHealth?.water || 0} מ״ל`;
@@ -2111,18 +2300,32 @@
       document.getElementById("homeSleepVal").textContent = `${state.dailyHealth?.sleep || 0} ש׳`;
     }
 
+    function getGoalTargets() {
+      return state.goalMode === "bulk"
+        ? { cal: 2700, prot: 180, carb: 330, fat: 75, label: "מסה" }
+        : { cal: 2000, prot: 180, carb: 180, fat: 60, label: "חיטוב" };
+    }
+
     function renderNutritionTab() {
+      const targets = getGoalTargets();
+      const isBulk = state.goalMode === "bulk";
+      const cutBtn = document.getElementById("goalCutBtn");
+      const bulkBtn = document.getElementById("goalBulkBtn");
+      if (cutBtn && bulkBtn) {
+        cutBtn.className = `py-1.5 rounded-lg text-xs transition ${!isBulk ? "bg-emerald-500 text-white font-black" : "text-slate-600 font-bold"}`;
+        bulkBtn.className = `py-1.5 rounded-lg text-xs transition ${isBulk ? "bg-sky-500 text-white font-black" : "text-slate-600 font-bold"}`;
+      }
       const tot = getNutritionTotals();
-      const remain = Math.max(0, 2000 - tot.cal);
+      const remain = Math.max(0, targets.cal - tot.cal);
       document.getElementById("nutCalRemain").textContent = remain.toLocaleString("he-IL");
-      document.getElementById("nutProtText").textContent = `${tot.prot} / 180 גר׳`;
-      document.getElementById("nutProtBar").style.width = `${Math.min(100, Math.round((tot.prot / 180) * 100))}%`;
+      document.getElementById("nutProtText").textContent = `${tot.prot} / ${targets.prot} גר׳`;
+      document.getElementById("nutProtBar").style.width = `${Math.min(100, Math.round((tot.prot / targets.prot) * 100))}%`;
       const estCarb = Math.round((tot.cal * 0.4) / 4);
       const estFat = Math.round((tot.cal * 0.25) / 9);
-      document.getElementById("nutCarbText").textContent = `${estCarb} / 200 גר׳`;
-      document.getElementById("nutCarbBar").style.width = `${Math.min(100, Math.round((estCarb / 200) * 100))}%`;
-      document.getElementById("nutFatText").textContent = `${estFat} / 60 גר׳`;
-      document.getElementById("nutFatBar").style.width = `${Math.min(100, Math.round((estFat / 60) * 100))}%`;
+      document.getElementById("nutCarbText").textContent = `${estCarb} / ${targets.carb} גר׳`;
+      document.getElementById("nutCarbBar").style.width = `${Math.min(100, Math.round((estCarb / targets.carb) * 100))}%`;
+      document.getElementById("nutFatText").textContent = `${estFat} / ${targets.fat} גר׳`;
+      document.getElementById("nutFatBar").style.width = `${Math.min(100, Math.round((estFat / targets.fat) * 100))}%`;
       document.getElementById("nutWaterVal").textContent = `${state.dailyHealth?.water || 0} מ״ל היום`;
 
       const meals = state.dailyHealth?.meals || [];
@@ -2151,22 +2354,40 @@
 
     function renderBodyWeightChart() {
       const bm = state.bodyMetrics || [];
+      const movingAvg = bm.map((_, idx) => {
+        const start = Math.max(0, idx - 6);
+        const slice = bm.slice(start, idx + 1);
+        const avg = slice.reduce((s, item) => s + (parseFloat(item.weight) || 0), 0) / slice.length;
+        return Math.round(avg * 10) / 10;
+      });
       const ctx = document.getElementById("bodyWeightChart").getContext("2d");
       if (bodyWeightChartInstance) bodyWeightChartInstance.destroy();
       bodyWeightChartInstance = new Chart(ctx, {
         type: "line",
         data: {
           labels: bm.length ? bm.map(x => x.date) : ["היום"],
-          datasets: [{
-            label: "משקל גוף (ק״ג)",
-            data: bm.length ? bm.map(x => x.weight) : [0],
-            borderColor: "#0284c7",
-            backgroundColor: "rgba(2, 132, 199, 0.12)",
-            borderWidth: 3,
-            tension: 0.3,
-            fill: true,
-            pointRadius: 4
-          }]
+          datasets: [
+            {
+              label: "משקל יומי (ק״ג)",
+              data: bm.length ? bm.map(x => x.weight) : [0],
+              borderColor: "#0284c7",
+              backgroundColor: "rgba(2, 132, 199, 0.12)",
+              borderWidth: 2.5,
+              tension: 0.3,
+              fill: true,
+              pointRadius: 3.5
+            },
+            {
+              label: "ממוצע נע (7)",
+              data: bm.length ? movingAvg : [0],
+              borderColor: "#10b981",
+              borderDash: [5, 5],
+              borderWidth: 2.5,
+              tension: 0.3,
+              fill: false,
+              pointRadius: 0
+            }
+          ]
         },
         options: {
           responsive: true,
@@ -2307,6 +2528,347 @@
       document.getElementById("addExerciseModal").classList.add("hidden");
       renderWorkoutTab();
       showToast("התרגיל נוסף בהצלחה!");
+    });
+
+    // ==========================================
+    // 12. WAKE LOCK, PLATE CALC, QUICK SWAP, VOLUME, IMPORT & OFFLINE
+    // ==========================================
+    let wakeLockSentinel = null;
+    let isWakeLockActive = false;
+
+    async function toggleWakeLock() {
+      const btn = document.getElementById("wakeLockBtn");
+      if (!("wakeLock" in navigator)) {
+        showToast("דפדפן זה אינו תומך בנעילת מסך ערה");
+        return;
+      }
+      try {
+        if (!isWakeLockActive) {
+          wakeLockSentinel = await navigator.wakeLock.request("screen");
+          isWakeLockActive = true;
+          btn.classList.add("bg-emerald-50", "border-emerald-400", "text-emerald-700");
+          showToast("מצב מסך ער הופעל לאימון");
+        } else {
+          if (wakeLockSentinel) await wakeLockSentinel.release();
+          wakeLockSentinel = null;
+          isWakeLockActive = false;
+          btn.classList.remove("bg-emerald-50", "border-emerald-400", "text-emerald-700");
+          showToast("מצב מסך ער כובה");
+        }
+      } catch (e) {
+        showToast("לא ניתן להפעיל מסך ער בתצוגה זו");
+      }
+    }
+
+    document.getElementById("wakeLockBtn").addEventListener("click", toggleWakeLock);
+    document.addEventListener("visibilitychange", async () => {
+      if (isWakeLockActive && document.visibilityState === "visible" && "wakeLock" in navigator) {
+        try { wakeLockSentinel = await navigator.wakeLock.request("screen"); } catch (e) {}
+      }
+    });
+
+    // Plate Calculator & Warmup Sets
+    function updatePlateAndWarmupCalc() {
+      const w = parseFloat(document.getElementById("plateCalcWeightInput").value) || 0;
+      const w50 = Math.max(20, Math.round((w * 0.5) / 2.5) * 2.5);
+      const w75 = Math.max(20, Math.round((w * 0.75) / 2.5) * 2.5);
+      document.getElementById("warmupCalcOutput").textContent = `חימום מומלץ: סט 1: ${w50} ק״ג × 8 • סט 2: ${w75} ק״ג × 4`;
+
+      const outEl = document.getElementById("plateCalcOutput");
+      if (w <= 20) {
+        outEl.innerHTML = `<span class="text-indigo-700 font-bold">מוט אולימפי ריק (20 ק״ג) — ללא פלטות</span>`;
+        return;
+      }
+      let perSide = (w - 20) / 2;
+      const plates = [20, 15, 10, 5, 2.5, 1.25];
+      const used = [];
+      plates.forEach(p => {
+        while (perSide >= p - 0.01) {
+          used.push(p);
+          perSide -= p;
+        }
+      });
+      outEl.innerHTML = `<span class="font-bold text-indigo-900">לכל צד במוט:</span>` +
+        (used.length
+          ? used.map(p => `<span class="px-2 py-0.5 rounded-md bg-white border border-indigo-300 font-extrabold text-indigo-800">${p} ק״ג</span>`).join("")
+          : `<span class="text-indigo-700">משקל נמוך מ-22.5 ק״ג</span>`);
+    }
+
+    document.getElementById("togglePlateCalcBtn").addEventListener("click", () => {
+      const panel = document.getElementById("plateWarmupPanel");
+      const willOpen = panel.classList.contains("hidden");
+      panel.classList.toggle("hidden");
+      if (willOpen && currentModalEx) {
+        const firstSetW = parseFloat((state.draftSets[currentModalEx.id]?.[0] || {}).weight) || 60;
+        document.getElementById("plateCalcWeightInput").value = Math.max(20, firstSetW);
+        updatePlateAndWarmupCalc();
+      }
+    });
+    document.getElementById("plateCalcWeightInput").addEventListener("input", updatePlateAndWarmupCalc);
+
+    // Quick Swap Exercise Library
+    const SWAP_LIBRARY = {
+      chest_press: [
+        { id: "sw_chest_db", name: "לחיצת חזה עם משקולות", en: "Dumbbell Bench Press", type: "משקולות", muscle: "חזה", svg: "chest_press", cue: "הורד מרפקים בזווית 45 מעלות ולחץ בצורה מבוקרת." },
+        { id: "sw_chest_cable", name: "פרפר בכבלים (Cable Crossover)", en: "Cable Crossover", type: "מכשיר", muscle: "חזה", svg: "chest_press", cue: "שמור על כיפוף קל במרפקים וכווץ חזה במרכז." },
+        { id: "sw_chest_dips", name: "מקבילים לחזה", en: "Chest Dips", type: "משקל גוף", muscle: "חזה תחתון", svg: "chest_press", cue: "הטה גו מעט קדימה ורד בשליטה." }
+      ],
+      lat_pulldown: [
+        { id: "sw_pullups", name: "מתח באחיזה רחבה / מכונת עזר", en: "Pullups", type: "מכשיר", muscle: "גב רחב", svg: "lat_pulldown", cue: "משוך שכמות מטה והרם חזה לכיוון המוט." },
+        { id: "sw_straight_arm", name: "פול-אובר בכבל ישר", en: "Straight-Arm Pulldown", type: "מכשיר", muscle: "גב רחב", svg: "lat_pulldown", cue: "ידיים כמעט ישרות, משוך דרך הרחב-גבי עד הירך." }
+      ],
+      seated_row: [
+        { id: "sw_tbar_row", name: "חתירת T-Bar במכשיר", en: "T-Bar Row", type: "מכשיר", muscle: "גב אמצעי", svg: "seated_row", cue: "שמור על גב ישר ומשוך מרפקים לאחור." },
+        { id: "sw_one_arm_row", name: "חתירה ביד אחת עם משקולת", en: "One-Arm Dumbbell Row", type: "משקולות", muscle: "גב אמצעי", svg: "seated_row", cue: "משוך את המשקולת לכיוון האגן ללא סיבוב גו." }
+      ],
+      shoulder_press: [
+        { id: "sw_machine_sp", name: "לחיצת כתפיים במכונה", en: "Machine Shoulder Press", type: "מכשיר", muscle: "כתף קדמית/אמצעית", svg: "shoulder_press", cue: "שמור על גב צמוד למשענת ואל תנעל מרפקים." },
+        { id: "sw_cable_lat", name: "הרחקה צידית בכבל", en: "Cable Lateral Raise", type: "מכשיר", muscle: "כתף צידית", svg: "shoulder_press", cue: "הובל מהמרפק בעלייה מבוקרת לגובה הכתף." }
+      ],
+      bicep_curl: [
+        { id: "sw_cable_curl", name: "כפיפת מרפקים בכבל", en: "Cable Bicep Curl", type: "מכשיר", muscle: "יד קדמית", svg: "bicep_curl", cue: "הצמד מרפקים לצלעות וכווץ בשיא." },
+        { id: "sw_conc_curl", name: "כפיפת ריכוז בישיבה", en: "Concentration Curl", type: "משקולות", muscle: "יד קדמית", svg: "bicep_curl", cue: "השען את גב הזרוע על הירך והרם ללא תנופה." }
+      ],
+      tricep_pushdown: [
+        { id: "sw_vbar_push", name: "פשיטת מרפקים במוט V", en: "V-Bar Triceps Pushdown", type: "מכשיר", muscle: "יד אחורית", svg: "tricep_pushdown", cue: "מרפקים קבועים לצד הגוף, פשיטה מלאה מטה." },
+        { id: "sw_kickback", name: "קיקבק ליד אחורית בכבל/משקולת", en: "Tricep Kickback", type: "משקולות", muscle: "יד אחורית", svg: "tricep_pushdown", cue: "יישר זרוע לאחור והחזק שנייה בשיא הכיווץ." }
+      ],
+      squat: [
+        { id: "sw_goblet_sq", name: "גובלט סקוואט עם משקולת", en: "Goblet Squat", type: "משקולות", muscle: "ארבע-ראשי", svg: "squat", cue: "רד עמוק עם חזה זקוף וברכיים בקו בהונות." },
+        { id: "sw_bulgarian", name: "סקוואט בולגרי", en: "Bulgarian Split Squat", type: "משקולות", muscle: "רגליים וישבן", svg: "squat", cue: "שמור על שיווי משקל ורד בשליטה מלאה." }
+      ],
+      leg_press: [
+        { id: "sw_rdl", name: "דדליפט רומני עם משקולות", en: "Romanian Deadlift", type: "משקולות", muscle: "המסטרינגס", svg: "leg_press", cue: "דחוף אגן לאחור עם ברכיים כפופות קלות." },
+        { id: "sw_calf_raise", name: "הרמת תאומים בלחיצת רגליים", en: "Calf Raise", type: "מכשיר", muscle: "תאומים", svg: "leg_press", cue: "דחיפה מלאה מהבהונות ועצירה למתיחה למטה." }
+      ],
+      crunch: [
+        { id: "sw_plank", name: "פלאנק סטטי / כפיפות בטן במכונה", en: "Machine Crunch", type: "מכשיר", muscle: "בטן וליבה", svg: "crunch", cue: "גייס ליבה והימנע מקימור בגב התחתון." }
+      ]
+    };
+
+    document.getElementById("openSwapModalBtn").addEventListener("click", () => {
+      if (!currentModalEx) return;
+      const alts = SWAP_LIBRARY[currentModalEx.svg] || SWAP_LIBRARY.chest_press;
+      document.getElementById("swapModalSub").textContent = `חלופות עבור: ${currentModalEx.name}`;
+      const listEl = document.getElementById("swapOptionsList");
+      listEl.innerHTML = alts.map((alt, i) => `
+        <button data-swapidx="${i}" class="swap-choice-btn w-full text-right rounded-2xl bg-sky-50/70 border border-sky-200 p-3.5 hover:border-emerald-400 active:scale-[0.99] transition flex items-center justify-between gap-3">
+          <div>
+            <div class="text-sm font-black text-slate-900">${alt.name}</div>
+            <div class="text-xs text-slate-500 mt-0.5">${alt.type} • ${alt.muscle}</div>
+          </div>
+          <span class="px-2.5 py-1 rounded-lg bg-emerald-500 text-white text-xs font-bold shrink-0">בחר</span>
+        </button>
+      `).join("");
+
+      listEl.querySelectorAll(".swap-choice-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const alt = alts[parseInt(btn.dataset.swapidx)];
+          const updatedEx = {
+            ...currentModalEx,
+            id: alt.id + "_" + state.activeDay,
+            name: alt.name,
+            en: alt.en,
+            type: alt.type,
+            muscle: alt.muscle,
+            svg: alt.svg,
+            cue: alt.cue
+          };
+          if (!state.planOverrides) state.planOverrides = {};
+          const dayList = [...getDayExercises(state.activeDay)];
+          const idx = dayList.findIndex(x => x.id === currentModalEx.id);
+          if (idx >= 0) {
+            dayList[idx] = updatedEx;
+            state.planOverrides[state.activeDay] = dayList;
+            saveState();
+            document.getElementById("swapModal").classList.add("hidden");
+            document.getElementById("exerciseModal").classList.add("hidden");
+            renderWorkoutTab();
+            openExerciseModal(updatedEx.id);
+            showToast(`הוחלף ל-${alt.name}`);
+          }
+        });
+      });
+      document.getElementById("swapModal").classList.remove("hidden");
+    });
+
+    document.getElementById("closeSwapModalBtn").addEventListener("click", () => {
+      document.getElementById("swapModal").classList.add("hidden");
+    });
+
+    // Weekly Muscle Volume Tracker
+    function parseHeDate(str) {
+      if (!str) return 0;
+      const parts = String(str).split(".");
+      if (parts.length === 3) {
+        const d = new Date(parseInt(parts[2]), parseInt(parts[1]) - 1, parseInt(parts[0]));
+        return isNaN(d.getTime()) ? 0 : d.getTime();
+      }
+      return 0;
+    }
+
+    function mapMuscleCategory(ex) {
+      const m = (ex?.muscle || "") + " " + (ex?.svg || "");
+      if (m.includes("חזה") || m.includes("chest")) return "חזה";
+      if (m.includes("גב") || m.includes("lat") || m.includes("row")) return "גב";
+      if (m.includes("רגל") || m.includes("ירך") || m.includes("תאומ") || m.includes("squat") || m.includes("leg")) return "רגליים";
+      if (m.includes("כתף") || m.includes("כתפ") || m.includes("shoulder")) return "כתפיים";
+      return "ידיים וליבה";
+    }
+
+    function renderWeeklyVolume() {
+      const el = document.getElementById("weeklyVolumeBars");
+      if (!el) return;
+      const weekAgo = Date.now() - 7 * 24 * 60 * 60 * 1000;
+      const counts = { "חזה": 0, "גב": 0, "רגליים": 0, "כתפיים": 0, "ידיים וליבה": 0 };
+      const allKnown = [...WORKOUT_PLAN.flatMap(d => getDayExercises(d.day))];
+
+      (state.history || []).forEach(h => {
+        const ts = h.timestamp || parseHeDate(h.date);
+        if (ts >= weekAgo) {
+          Object.keys(h.exercises || {}).forEach(exId => {
+            const exObj = allKnown.find(x => x.id === exId) || { muscle: h.title || "", svg: "" };
+            const cat = mapMuscleCategory(exObj);
+            counts[cat] = (counts[cat] || 0) + (h.exercises[exId]?.length || 0);
+          });
+        }
+      });
+
+      el.innerHTML = Object.entries(counts).map(([cat, setsCount]) => {
+        const pct = Math.min(100, Math.round((setsCount / 16) * 100));
+        const barColor = setsCount >= 12 ? "bg-emerald-500" : setsCount >= 6 ? "bg-sky-500" : "bg-amber-400";
+        return `<div>
+          <div class="flex justify-between font-bold text-slate-700 mb-1">
+            <span>${cat}</span>
+            <span class="tabular-nums">${setsCount} / 16 סטים</span>
+          </div>
+          <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
+            <div class="h-full ${barColor} transition-all duration-500" style="width:${pct}%"></div>
+          </div>
+        </div>`;
+      }).join("");
+    }
+
+    // Import JSON Backup
+    document.getElementById("importDataBtn").addEventListener("click", () => {
+      document.getElementById("importDataInput").click();
+    });
+    document.getElementById("importDataInput").addEventListener("change", e => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        try {
+          const imported = JSON.parse(ev.target.result);
+          if (!imported || typeof imported !== "object") throw new Error("Invalid JSON");
+          state = { ...state, ...imported };
+          saveState();
+          applyTheme();
+          renderHomeTab();
+          renderWorkoutTab();
+          renderProgressTab();
+          renderNutritionTab();
+          showToast("הגיבוי שוחזר בהצלחה!");
+        } catch (err) {
+          showToast("קובץ גיבוי לא תקין");
+        }
+      };
+      reader.readAsText(file);
+      e.target.value = "";
+    });
+
+    // Cut / Bulk Goal Toggle
+    document.getElementById("goalCutBtn").addEventListener("click", () => {
+      state.goalMode = "cut";
+      saveState();
+      renderNutritionTab();
+      renderHomeTab();
+      renderWorkoutTab();
+      showToast("עברת למצב חיטוב (2,000 קק״ל)");
+    });
+    document.getElementById("goalBulkBtn").addEventListener("click", () => {
+      state.goalMode = "bulk";
+      saveState();
+      renderNutritionTab();
+      renderHomeTab();
+      renderWorkoutTab();
+      showToast("עברת למצב מסה (2,700 קק״ל)");
+    });
+
+    // Offline Service Worker for GitHub Pages (HTTPS only)
+    try {
+      if (location.protocol === "https:" && "serviceWorker" in navigator) {
+        const swCode = `
+          const CACHE_NAME = "david-pro-v2";
+          self.addEventListener("install", e => {
+            e.waitUntil(caches.open(CACHE_NAME).then(c => c.addAll(["./"]).catch(() => {})));
+          });
+          self.addEventListener("fetch", e => {
+            if (e.request.method !== "GET") return;
+            e.respondWith(
+              fetch(e.request).then(res => {
+                const clone = res.clone();
+                caches.open(CACHE_NAME).then(c => c.put(e.request, clone)).catch(() => {});
+                return res;
+              }).catch(() => caches.match(e.request))
+            );
+          });
+        `;
+        const blob = new Blob([swCode], { type: "application/javascript" });
+        navigator.serviceWorker.register(URL.createObjectURL(blob)).catch(() => {});
+      }
+    } catch (e) {}
+
+    // Apple Health (iOS Shortcuts) Integration
+    let lastWorkoutCalories = 320;
+
+    function openAppleHealthModal(estCals) {
+      const cfg = state.appleHealth || { shortcutName: "DAVID PRO", duration: 60 };
+      document.getElementById("ahShortcutNameInput").value = cfg.shortcutName || "DAVID PRO";
+      document.getElementById("ahDurationInput").value = cfg.duration || 60;
+      document.getElementById("ahCaloriesInput").value = estCals || lastWorkoutCalories || 320;
+      document.getElementById("appleHealthModal").classList.remove("hidden");
+      if (window.lucide) lucide.createIcons();
+    }
+
+    document.getElementById("openAppleHealthBtn").addEventListener("click", () => {
+      const latest = state.history?.[state.history.length - 1];
+      const est = latest ? Math.min(650, Math.max(200, Math.round(200 + (latest.volume || 0) * 0.03))) : 320;
+      openAppleHealthModal(est);
+    });
+
+    document.getElementById("syncVictoryHealthBtn").addEventListener("click", () => {
+      const latest = state.history?.[state.history.length - 1];
+      const est = latest ? Math.min(650, Math.max(200, Math.round(200 + (latest.volume || 0) * 0.03))) : 320;
+      document.getElementById("victoryModal").classList.add("hidden");
+      openAppleHealthModal(est);
+    });
+
+    document.getElementById("closeAppleHealthBtn").addEventListener("click", () => {
+      document.getElementById("appleHealthModal").classList.add("hidden");
+    });
+
+    document.getElementById("triggerAppleHealthShortcutBtn").addEventListener("click", () => {
+      const name = document.getElementById("ahShortcutNameInput").value.trim() || "DAVID PRO";
+      const duration = Math.max(10, parseInt(document.getElementById("ahDurationInput").value) || 60);
+      const calories = Math.max(50, parseInt(document.getElementById("ahCaloriesInput").value) || 320);
+      state.appleHealth = { shortcutName: name, duration };
+      saveState();
+
+      const payloadText = `${duration}`;
+      const shortcutUrl = `shortcuts://run-shortcut?name=${encodeURIComponent(name)}&input=text&text=${encodeURIComponent(payloadText)}`;
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(`DAVID PRO | ${duration} דק׳ | ${calories} קק״ל`).catch(() => {});
+        }
+      } catch (e) {}
+
+      try {
+        window.location.href = shortcutUrl;
+        showToast(`מפעיל קיצור דרך "${name}" באייפון...`);
+      } catch (e) {
+        showToast("פתח באייפון Safari כדי להפעיל את קיצור הדרך");
+      }
     });
 
     loadState();
