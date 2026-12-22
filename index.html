@@ -313,7 +313,29 @@
         <button id="openOnboardingBtn" type="button" class="px-3 py-1.5 rounded-xl bg-sky-500 text-white text-xs font-bold shrink-0 active:scale-95 transition">שנה יעד</button>
       </div>
 
-      <!-- 5-Day Quick Grid -->
+      <!-- Library 240+ Workouts & Share Plan Row -->
+      <div class="grid grid-cols-2 gap-2">
+        <button id="openWorkoutLibraryBtn" type="button" class="cyber-card rounded-2xl border border-violet-200/90 bg-gradient-to-l from-violet-50 to-sky-50 p-3 flex items-center gap-2.5 text-right active:scale-[0.98] transition">
+          <div class="w-9 h-9 rounded-xl bg-violet-600 text-white flex items-center justify-center shrink-0">
+            <i data-lucide="library" class="w-4 h-4"></i>
+          </div>
+          <div class="min-w-0">
+            <div class="text-xs font-black text-slate-900 truncate">ספריית 240+ אימונים</div>
+            <div class="text-[10px] text-slate-600 truncate">גבר/אישה · מתחיל-מתקדם</div>
+          </div>
+        </button>
+        <button id="sharePlanWhatsappBtn" type="button" class="cyber-card rounded-2xl border border-emerald-200/90 bg-gradient-to-l from-emerald-50 to-teal-50 p-3 flex items-center gap-2.5 text-right active:scale-[0.98] transition">
+          <div class="w-9 h-9 rounded-xl bg-emerald-600 text-white flex items-center justify-center shrink-0">
+            <i data-lucide="share-2" class="w-4 h-4"></i>
+          </div>
+          <div class="min-w-0">
+            <div class="text-xs font-black text-slate-900 truncate">שתף תוכנית ב-WhatsApp</div>
+            <div class="text-[10px] text-slate-600 truncate">שלח את התוכנית לחבר</div>
+          </div>
+        </button>
+      </div>
+
+            <!-- 5-Day Quick Grid -->
       <div class="cyber-card rounded-2xl border border-sky-200/80 p-4 space-y-3">
         <div class="flex items-center justify-between">
           <h2 class="text-base font-black text-slate-900">האימונים השבוע</h2>
@@ -473,6 +495,14 @@
               <i data-lucide="disc" class="w-3.5 h-3.5"></i>
               <span>מחשבון צלחות</span>
             </button>
+            <button id="expressModeBtn" type="button" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-amber-50 border border-amber-200 text-xs font-bold text-amber-800 hover:border-amber-400 active:scale-95 transition">
+              <i data-lucide="zap" class="w-3.5 h-3.5"></i>
+              <span>אימון 30׳</span>
+            </button>
+            <button id="openWorkoutLibraryWorkoutBtn" type="button" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-violet-50 border border-violet-200 text-xs font-bold text-violet-700 hover:border-violet-400 active:scale-95 transition">
+              <i data-lucide="library" class="w-3.5 h-3.5"></i>
+              <span>240+ אימונים</span>
+            </button>
             <button id="resetDayExercisesBtn" class="hidden inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-slate-100 border border-slate-200 text-xs font-bold text-slate-600 hover:text-slate-900 transition">
               <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
               <span>שחזר ברירת מחדל</span>
@@ -541,7 +571,13 @@
         </div>
       </div>
 
-      <!-- Exercises List -->
+      <!-- Express 30m Superset Banner -->
+      <div id="expressModeBanner" class="hidden rounded-2xl bg-amber-50 border border-amber-300 px-3.5 py-2.5 text-xs text-amber-900 space-y-1">
+        <div class="font-black flex items-center gap-1.5">⚡ מצב אימון מהיר (30 דק׳) פעיל</div>
+        <p class="text-[11px] leading-snug">בצע 2 סטים לכל תרגיל בזוגות (סופר-סטים: 1+2, 3+4, 5+6) עם מנוחה של <strong>45 שניות</strong> בלבד בין זוגות.</p>
+      </div>
+
+            <!-- Exercises List -->
       <div id="exercisesList" class="space-y-3.5"></div>
 
       <!-- Add Exercise Button (visible in edit mode) -->
@@ -767,7 +803,80 @@
         <div id="achievementsGrid" class="grid grid-cols-2 gap-2 text-xs"></div>
       </div>
 
-      <!-- Weekly Volume Load Comparison Card -->
+      <!-- 35-Day Streak Calendar -->
+      <div class="rounded-2xl cyber-card border border-emerald-200/80 p-4 space-y-3" id="streakCalendarCard">
+        <div class="flex items-center justify-between gap-2">
+          <h3 class="text-sm font-bold text-slate-900 flex items-center gap-1.5">
+            <i data-lucide="calendar-days" class="w-4 h-4 text-emerald-600"></i>
+            <span>לוח רצף אימונים (35 יום)</span>
+          </h3>
+          <span id="streakCalendarBadge" class="text-[11px] font-black px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">0 אימונים</span>
+        </div>
+        <div id="streakCalendarGrid" class="grid grid-cols-7 gap-1.5"></div>
+        <div class="flex items-center justify-between text-[10px] text-slate-500">
+          <span id="streakSummaryText">שמור אימון כדי להתחיל לצבוע את הרצף שלך</span>
+          <div class="flex items-center gap-1">
+            <span>פחות</span>
+            <span class="w-2.5 h-2.5 rounded-sm bg-slate-200 inline-block"></span>
+            <span class="w-2.5 h-2.5 rounded-sm bg-emerald-300 inline-block"></span>
+            <span class="w-2.5 h-2.5 rounded-sm bg-emerald-500 inline-block"></span>
+            <span class="w-2.5 h-2.5 rounded-sm bg-emerald-700 inline-block"></span>
+            <span>יותר</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Body Measurements & Private Before/After Photos -->
+      <div class="rounded-2xl cyber-card border border-sky-200/80 p-4 space-y-3" id="bodyMeasurementsCard">
+        <div class="flex items-center justify-between gap-2">
+          <h3 class="text-sm font-bold text-slate-900 flex items-center gap-1.5">
+            <i data-lucide="ruler" class="w-4 h-4 text-sky-600"></i>
+            <span>מדידות גוף והשוואה פרטית</span>
+          </h3>
+          <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 border border-slate-200">נשמר במכשיר בלבד</span>
+        </div>
+        <div class="grid grid-cols-4 gap-1.5 text-center">
+          <div>
+            <label class="text-[10px] font-bold text-slate-500 block mb-0.5">משקל (ק״ג)</label>
+            <input id="measWeight" type="number" step="0.1" placeholder="80" class="w-full rounded-xl border border-slate-200 bg-white py-1.5 text-xs font-black text-center tabular-nums" />
+          </div>
+          <div>
+            <label class="text-[10px] font-bold text-slate-500 block mb-0.5">מותן (ס״מ)</label>
+            <input id="measWaist" type="number" step="0.5" placeholder="85" class="w-full rounded-xl border border-slate-200 bg-white py-1.5 text-xs font-black text-center tabular-nums" />
+          </div>
+          <div>
+            <label class="text-[10px] font-bold text-slate-500 block mb-0.5">חזה (ס״מ)</label>
+            <input id="measChest" type="number" step="0.5" placeholder="100" class="w-full rounded-xl border border-slate-200 bg-white py-1.5 text-xs font-black text-center tabular-nums" />
+          </div>
+          <div>
+            <label class="text-[10px] font-bold text-slate-500 block mb-0.5">יד (ס״מ)</label>
+            <input id="measArm" type="number" step="0.5" placeholder="36" class="w-full rounded-xl border border-slate-200 bg-white py-1.5 text-xs font-black text-center tabular-nums" />
+          </div>
+        </div>
+        <button id="saveMeasurementsBtn" type="button" class="w-full py-2 rounded-xl bg-sky-600 text-white text-xs font-black active:scale-[0.99] transition">שמור מדידה נוכחית</button>
+        <div id="measurementsHistorySummary" class="text-[11px] text-slate-600 text-center"></div>
+
+        <div class="pt-2 border-t border-sky-100 grid grid-cols-2 gap-2.5">
+          <div class="space-y-1.5">
+            <div class="text-[11px] font-black text-slate-700 text-center">תמונת לפני</div>
+            <label class="block aspect-[3/4] rounded-2xl border-2 border-dashed border-sky-300 bg-sky-50/50 overflow-hidden cursor-pointer relative flex items-center justify-center">
+              <img id="progressPhotoBeforeImg" alt="תמונת לפני" class="hidden w-full h-full object-cover" />
+              <span id="progressPhotoBeforeHint" class="text-[11px] font-bold text-sky-700 text-center px-2">+ העלה תמונה</span>
+              <input id="progressPhotoBeforeInput" type="file" accept="image/*" class="hidden" />
+            </label>
+          </div>
+          <div class="space-y-1.5">
+            <div class="text-[11px] font-black text-slate-700 text-center">תמונת אחרי</div>
+            <label class="block aspect-[3/4] rounded-2xl border-2 border-dashed border-emerald-300 bg-emerald-50/50 overflow-hidden cursor-pointer relative flex items-center justify-center">
+              <img id="progressPhotoAfterImg" alt="תמונת אחרי" class="hidden w-full h-full object-cover" />
+              <span id="progressPhotoAfterHint" class="text-[11px] font-bold text-emerald-700 text-center px-2">+ העלה תמונה</span>
+              <input id="progressPhotoAfterInput" type="file" accept="image/*" class="hidden" />
+            </label>
+          </div>
+        </div>
+      </div>
+
+            <!-- Weekly Volume Load Comparison Card -->
       <div class="rounded-2xl cyber-card border border-sky-200/80 p-4 space-y-2.5" id="weeklyVolumeCard">
         <div class="flex items-center justify-between gap-2">
           <h3 class="text-sm font-bold text-slate-900 flex items-center gap-1.5">
@@ -981,8 +1090,9 @@
         <div class="rounded-2xl bg-sky-50/70 border border-sky-200/80 p-3 relative">
           <div class="flex items-center justify-between gap-2 mb-2">
             <div class="flex items-center gap-1 bg-slate-200/80 p-0.5 rounded-lg border border-slate-300">
-              <button id="modeRealBtn" class="text-[11px] font-bold px-2.5 py-1 rounded-md bg-emerald-500 text-white transition">הדגמה אמיתית</button>
-              <button id="modeSvgBtn" class="text-[11px] font-bold px-2.5 py-1 rounded-md text-slate-500 hover:text-slate-900 transition">תרשים שרירים</button>
+              <button id="modeRealBtn" class="text-[11px] font-bold px-2 py-1 rounded-md bg-emerald-500 text-white transition">הדגמה</button>
+              <button id="modeMuscleMapBtn" type="button" class="text-[11px] font-bold px-2 py-1 rounded-md text-slate-500 hover:text-slate-900 transition">מפת שרירים</button>
+              <button id="modeSvgBtn" class="text-[11px] font-bold px-2 py-1 rounded-md text-slate-500 hover:text-slate-900 transition">אנימציה</button>
             </div>
             <button id="toggleAnimBtn" class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-emerald-500/15 text-emerald-600 border border-emerald-500/25">השהה תנועה</button>
           </div>
@@ -991,9 +1101,17 @@
             <img id="modalRealImg1" alt="שלב שיא" class="absolute inset-0 w-full h-full object-contain transition-opacity duration-300 opacity-0" />
             <span id="modalPhaseBadge" class="absolute bottom-2 right-2 px-2 py-0.5 rounded-md bg-black/70 text-[10px] font-bold text-emerald-300 border border-emerald-500/30">טוען הדגמה...</span>
           </div>
+          <div id="modalMuscleMapContainer" class="hidden w-full rounded-xl bg-white border border-slate-200 p-3 space-y-2">
+            <div id="modalMuscleMapSvg" class="flex items-center justify-center gap-5"></div>
+            <div id="modalMuscleLegend" class="flex flex-wrap items-center justify-center gap-1.5 text-[11px] font-bold"></div>
+          </div>
           <div id="modalSvgContainer" class="hidden w-full h-44 flex items-center justify-center anim-active"></div>
           <div class="flex items-center justify-between gap-2 mt-2">
             <p id="modalFormCue" class="text-xs text-slate-700 bg-white rounded-xl p-2.5 border border-slate-200 leading-relaxed flex-1"></p>
+          </div>
+          <div id="modalExecGuide" class="mt-2 rounded-xl bg-white border border-sky-200/90 p-2.5 space-y-1.5 text-[11px] leading-relaxed">
+            <div class="font-black text-sky-800 flex items-center gap-1">📋 איך לבצע נכון (שלב אחר שלב)</div>
+            <div id="modalExecSteps" class="space-y-1 text-slate-700"></div>
           </div>
           <div id="modalMistakeCue" class="mt-1.5 text-[11px] text-rose-800 bg-rose-50/90 border border-rose-200 rounded-xl px-2.5 py-2 leading-relaxed"></div>
           <a id="modalYoutubeLink" href="#" target="_blank" rel="noopener noreferrer" class="mt-2 w-full py-2 rounded-xl bg-rose-500/15 border border-rose-500/30 text-rose-700 font-bold text-xs flex items-center justify-center gap-1.5 hover:bg-rose-500/25 transition">
@@ -1002,7 +1120,7 @@
         </div>
 
         <!-- Smart Recommendation Box for this Exercise -->
-        <div id="modalSmartTip" class="rounded-xl bg-amber-50/90 border border-amber-200 p-3 text-xs text-amber-200 leading-relaxed"></div>
+        <div id="modalSmartTip" class="rounded-xl bg-amber-50/90 border border-amber-200 p-3 text-xs text-amber-900 leading-relaxed"></div>
 
         <!-- Sets Logging -->
         <div class="space-y-2.5">
@@ -1129,6 +1247,45 @@
         <button id="restStopBtn" class="flex-1 py-2.5 rounded-xl bg-rose-500/20 text-rose-700 font-bold text-xs">עצור</button>
         <button id="restCloseBtn" class="flex-1 py-2.5 rounded-xl bg-slate-100 text-slate-700 font-bold text-xs">סגור</button>
       </div>
+    </div>
+  </div>
+
+  <!-- 240+ Workouts Library Modal -->
+  <div id="workoutLibraryModal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-3">
+    <div class="w-full max-w-md max-h-[88vh] rounded-3xl bg-white border border-violet-200 flex flex-col overflow-hidden shadow-2xl">
+      <div class="p-4 border-b border-violet-100 bg-gradient-to-l from-violet-600 to-indigo-700 text-white flex items-center justify-between gap-2">
+        <div>
+          <h3 class="text-base font-black">ספריית 240+ אימונים מותאמים</h3>
+          <p id="libCountLabel" class="text-[11px] text-violet-100">מציג 240 מתוך 240 אימונים</p>
+        </div>
+        <button id="closeWorkoutLibraryBtn" type="button" class="w-9 h-9 rounded-full bg-white/15 flex items-center justify-center text-white" aria-label="סגור">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div class="p-3 border-b border-slate-200 bg-slate-50 space-y-2">
+        <input id="libSearchInput" type="search" placeholder="חפש אימון (למשל: ישבן, חזה, HIIT, ביתי...)" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-medium focus:outline-none focus:border-violet-500" />
+        <div class="grid grid-cols-3 gap-1.5">
+          <select id="libGenderFilter" class="rounded-xl border border-slate-300 bg-white px-2 py-1.5 text-[11px] font-bold">
+            <option value="all">כל המגדרים</option>
+            <option value="male">גברים</option>
+            <option value="female">נשים</option>
+          </select>
+          <select id="libLevelFilter" class="rounded-xl border border-slate-300 bg-white px-2 py-1.5 text-[11px] font-bold">
+            <option value="all">כל הרמות</option>
+            <option value="beginner">מתחיל</option>
+            <option value="intermediate">בינוני</option>
+            <option value="advanced">מתקדם</option>
+          </select>
+          <select id="libGoalFilter" class="rounded-xl border border-slate-300 bg-white px-2 py-1.5 text-[11px] font-bold">
+            <option value="all">כל המטרות</option>
+            <option value="cut">חיטוב</option>
+            <option value="bulk">בניית מסה</option>
+            <option value="strength">כוח</option>
+            <option value="cardio">אירובי וסיבולת</option>
+          </select>
+        </div>
+      </div>
+      <div id="libResultsList" class="p-3 overflow-y-auto space-y-2.5 flex-1"></div>
     </div>
   </div>
 
@@ -1475,7 +1632,7 @@
         },
         exercises: [
           { id: "d1_bench_press", name: "לחיצת חזה", en: "Barbell Bench Press", type: "משקולות", muscle: "חזה אמצעי", sets: 3, minReps: 10, maxReps: 12, svg: "chest_press", cue: "שכמות מוצמדות לספסל, הורדת המוט למרכז החזה ודחיפה מבוקרת למעלה." },
-          { id: "d1_incline_db", name: "לחיצת חזה בשיפוע", en: "Incline Dumbbell Press", type: "משקולות", muscle: "חזה עליון", sets: 3, minReps: 10, maxReps: 12, svg: "incline_press", cue: "ספסל בשיפוע 30-45 מעלות, ירידה עמוקה למתיחה בחזה העליון ודחיפה חזקה." },
+          { id: "d1_incline_db", name: "לחיצת חזה בשיפוע", en: "Incline Dumbbell Press", dbImg: "Incline_Dumbbell_Press", type: "משקולות", muscle: "חזה עליון", sets: 3, minReps: 10, maxReps: 12, svg: "incline_press", cue: "ספסל בשיפוע 30-45 מעלות, ירידה עמוקה למתיחה בחזה העליון ודחיפה חזקה." },
           { id: "d1_pec_fly", name: "פרפר לחזה", en: "Pec Deck Butterfly Fly", type: "מכשיר", muscle: "חזה פנימי", sets: 3, minReps: 10, maxReps: 12, svg: "pec_deck", cue: "מרפקים מעט כפופים, סגירה בקשת רחבה וכיווץ של שנייה במרכז." },
           { id: "d1_triceps_pushdown", name: "פושדאון טרייספס", en: "Triceps Rope Pushdown", type: "מכשיר", muscle: "יד אחורית", sets: 3, minReps: 10, maxReps: 12, svg: "tricep_pushdown", cue: "מרפקים צמודים לצדי הגוף, פתיחה קלה של החבל בתחתית התנועה." },
           { id: "d1_oh_triceps", name: "פשיטת טרייספס מעל הראש", en: "Overhead Dumbbell Triceps Extension", type: "משקולות", muscle: "יד אחורית (ראש ארוך)", sets: 3, minReps: 10, maxReps: 12, svg: "overhead_ext", cue: "הורדה מבוקרת מאחורי הראש למתיחה מלאה ויישור למעלה." },
@@ -1499,7 +1656,7 @@
         },
         exercises: [
           { id: "d2_pulldown", name: "פול דאון", en: "Wide Grip Lat Pulldown", type: "מכשיר", muscle: "רחב גבי (לאטס)", sets: 3, minReps: 10, maxReps: 12, svg: "lat_pulldown", cue: "אחיזה רחבה, משיכת המוט לחזה העליון תוך הובלה מהמרפקים." },
-          { id: "d2_seated_row", name: "חתירה בישיבה", en: "Seated Cable Row", type: "מכשיר", muscle: "גב אמצעי", sets: 3, minReps: 10, maxReps: 12, svg: "seated_row", cue: "גב ישר, משיכת הידית לכיוון הבטן והצמדת שכמות מאחור." },
+          { id: "d2_seated_row", name: "חתירה בישיבה", en: "Seated Cable Row", dbImg: "Seated_Cable_Rows", type: "מכשיר", muscle: "גב אמצעי", sets: 3, minReps: 10, maxReps: 12, svg: "seated_row", cue: "גב ישר, משיכת הידית לכיוון הבטן והצמדת שכמות מאחור." },
           { id: "d2_incline_row", name: "חתירה על ספסל בנטייה", en: "Incline Dumbbell Row", type: "משקולות", muscle: "גב עליון ורחב גבי", sets: 3, minReps: 10, maxReps: 12, svg: "db_row", cue: "שכיבה על הבטן בספסל משופע, משיכת שתי המשקולות לאחור לצדי האגן." },
           { id: "d2_barbell_curl", name: "כיפוף בבר", en: "Barbell Bicep Curl", type: "משקולות", muscle: "יד קדמית", sets: 3, minReps: 10, maxReps: 12, svg: "bicep_curl", cue: "עמידה יציבה ללא תנופה מהגב, עלייה מבוקרת עם המוט עד כיווץ מלא." },
           { id: "d2_incline_hammer", name: "כיפוף פטיש בנטייה", en: "Incline Hammer Curl", type: "משקולות", muscle: "ברכיאליס ויד קדמית", sets: 3, minReps: 10, maxReps: 12, svg: "bicep_curl", cue: "ישיבה על ספסל בשיפוע, אחיזה ניטרלית והרמה מבוקרת של המשקולות." },
@@ -1524,7 +1681,7 @@
           { id: "d3_hack_squat", name: "סקוואט האק", en: "Hack Squat Machine", type: "מכשיר", muscle: "ארבע ראשי וישבן", sets: 3, minReps: 10, maxReps: 12, svg: "squat", cue: "גב מוצמד למשענת, ירידה עמוקה ומבוקרת ודחיפה חזקה מהעקבים." },
           { id: "d3_leg_ext", name: "פשיטת ברכיים במכונה", en: "Leg Extension Machine", type: "מכשיר", muscle: "ארבע ראשי", sets: 3, minReps: 10, maxReps: 12, svg: "leg_ext", cue: "יישור מלא של הברכיים למעלה, עצירה של שנייה וירידה איטית." },
           { id: "d3_adductor", name: "מכונת מקרבים", en: "Hip Adductor Machine", type: "מכשיר", muscle: "מקרבי ירך", sets: 3, minReps: 10, maxReps: 12, svg: "leg_curl", cue: "סגירת הירכיים פנימה בשליטה מלאה וכיווץ של שנייה במרכז." },
-          { id: "d3_lying_curl", name: "כיפוף רגליים בשכיבה", en: "Lying Leg Curl", type: "מכשיר", muscle: "המסטרינג (ירך אחורית)", sets: 3, minReps: 10, maxReps: 12, svg: "leg_curl", cue: "אגן צמוד לספסל, משיכת הכרית לכיוון הישבן וחזרה איטית." },
+          { id: "d3_lying_curl", name: "כיפוף רגליים בשכיבה", en: "Lying Leg Curl", dbImg: "Lying_Leg_Curls", type: "מכשיר", muscle: "המסטרינג (ירך אחורית)", sets: 3, minReps: 10, maxReps: 12, svg: "leg_curl", cue: "אגן צמוד לספסל, משיכת הכרית לכיוון הישבן וחזרה איטית." },
           { id: "d3_seated_curl", name: "כיפוף רגליים במכונה", en: "Seated Leg Curl", type: "מכשיר", muscle: "המסטרינג", sets: 3, minReps: 10, maxReps: 12, svg: "leg_curl", cue: "משיכת הרגליים מטה ואחורה עד כיווץ מלא של הירך האחורית." },
           { id: "d3_leg_press", name: "לחיצת רגליים", en: "Leg Press Machine", type: "מכשיר", muscle: "ארבע ראשי וישבן", sets: 3, minReps: 10, maxReps: 12, svg: "leg_press", cue: "רגליים ברוחב כתפיים על הפלטה, ירידה עמוקה מבלי לנתק גב תחתון." }
         ]
@@ -1546,7 +1703,7 @@
         exercises: [
           { id: "d4_rev_pec", name: "פרפר הפוך", en: "Reverse Pec Deck", type: "מכשיר", muscle: "כתף אחורית", sets: 3, minReps: 10, maxReps: 12, svg: "reverse_fly", cue: "פתיחת הידיים לאחור בקו הכתפיים תוך התמקדות בכתף האחורית." },
           { id: "d4_front_raise", name: "הרמה קדמית", en: "Front Dumbbell Raise", type: "משקולות", muscle: "כתף קדמית", sets: 3, minReps: 10, maxReps: 12, svg: "lateral_raise", cue: "הרמת המשקולות קדימה עד גובה הכתפיים ללא תנופה מהגב." },
-          { id: "d4_lateral_raise", name: "הרמה צדית", en: "Dumbbell Lateral Raise", type: "משקולות", muscle: "כתף צדית", sets: 3, minReps: 10, maxReps: 12, svg: "lateral_raise", cue: "הרמה לצדדים עד גובה הכתף בהובלת המרפקים ושליטה בירידה." },
+          { id: "d4_lateral_raise", name: "הרמה צדית", en: "Dumbbell Lateral Raise", dbImg: "Side_Lateral_Raise", type: "משקולות", muscle: "כתף צדית", sets: 3, minReps: 10, maxReps: 12, svg: "lateral_raise", cue: "הרמה לצדדים עד גובה הכתף בהובלת המרפקים ושליטה בירידה." },
           { id: "d4_db_shoulder_press", name: "לחיצת כתפיים", en: "Seated Dumbbell Shoulder Press", type: "משקולות", muscle: "כתף קדמית ואמצעית", sets: 3, minReps: 10, maxReps: 12, svg: "shoulder_press", cue: "ישיבה זקופה על ספסל, דחיפת המשקולות ישר למעלה מעל הראש." },
           { id: "d4_machine_crunch", name: "כפיפות בטן במכונה", en: "Machine Ab Crunch", type: "מכשיר", muscle: "בטן וליבה", sets: 3, minReps: 12, maxReps: 15, svg: "crunch", cue: "ישיבה יציבה במכונה, כפיפת הגו לפנים דרך שרירי הבטן ולא מהאגן." },
           { id: "d4_floor_leg_raise", name: "הרמת רגליים ברצפה", en: "Lying Floor Leg Raise", type: "רצפה", muscle: "בטן תחתונה וליבה", sets: 3, minReps: 12, maxReps: 15, svg: "leg_raise", cue: "שכיבה על הגב, גב תחתון צמוד לרצפה, הרמה והורדה איטית של הרגליים." }
@@ -1593,7 +1750,7 @@
           ]
         },
         exercises: [
-          { id: "w1_hip_thrust", name: "דחיקת אגן (Hip Thrust)", en: "Barbell Hip Thrust", type: "משקולות", muscle: "ישבן", sets: 3, minReps: 12, maxReps: 15, svg: "squat", dbImg: "Barbell_Hip_Thrust", cue: "שכמות על ספסל, סנטר פנימה, כיווץ חזק של הישבן למעלה לשנייה.", mistake: "אל תקשתי את הגב התחתון בשיא התנועה." },
+          { id: "w1_hip_thrust", name: "דחיקת אגן (Hip Thrust)", en: "Barbell Hip Thrust", dbImg: "Barbell_Hip_Thrust", type: "משקולות", muscle: "ישבן", sets: 3, minReps: 12, maxReps: 15, svg: "squat", dbImg: "Barbell_Hip_Thrust", cue: "שכמות על ספסל, סנטר פנימה, כיווץ חזק של הישבן למעלה לשנייה.", mistake: "אל תקשתי את הגב התחתון בשיא התנועה." },
           { id: "w1_goblet_sq", name: "גובלט סקוואט", en: "Goblet Squat", type: "משקולות", muscle: "ארבע ראשי וישבן", sets: 3, minReps: 12, maxReps: 15, svg: "squat", dbImg: "Goblet_Squat", cue: "חזה זקוף, ברכיים נפתחות בקו כפות הרגליים, דחיפה מהעקבים.", mistake: "אל תתני לברכיים לקרוס פנימה." },
           { id: "w1_abductor", name: "מכונת מרחיקים לישבן", en: "Hip Abductor Machine", type: "מכשיר", muscle: "ישבן צידי", sets: 3, minReps: 15, maxReps: 20, svg: "leg_curl", dbImg: "Thigh_Abductor", cue: "פתיחת ירכיים החוצה בשליטה והחזקה של שנייה בפתיחה.", mistake: "אל תנדנדי את הגו קדימה ואחורה." },
           { id: "w1_leg_ext", name: "פשיטת ברכיים במכונה", en: "Leg Extension Machine", type: "מכשיר", muscle: "ארבע ראשי", sets: 3, minReps: 12, maxReps: 15, svg: "leg_ext", dbImg: "Leg_Extensions", cue: "יישור מלא של הברכיים למעלה והורדה איטית.", mistake: "אל תשתמשי בתנופה כדי להניף את המשקל." },
@@ -1619,7 +1776,7 @@
           { id: "w2_seated_row", name: "חתירה בישיבה", en: "Seated Cable Row", type: "מכשיר", muscle: "גב אמצעי", sets: 3, minReps: 12, maxReps: 15, svg: "seated_row", dbImg: "Seated_Cable_Rows", cue: "גב ישר, הצמדת שכמות מאחור ושחרור איטי.", mistake: "אל תכופפי את הגב קדימה." },
           { id: "w2_lat_raise", name: "הרחקה צידית לכתפיים", en: "Dumbbell Lateral Raise", type: "משקולות", muscle: "כתף צידית", sets: 3, minReps: 12, maxReps: 15, svg: "lateral_raise", dbImg: "Side_Lateral_Raise", cue: "הרמה עד גובה הכתף בהובלה מהמרפקים.", mistake: "אל תרימי את הטרפזים לכיוון האוזניים." },
           { id: "w2_rev_pec", name: "פרפר הפוך", en: "Reverse Pec Deck", type: "מכשיר", muscle: "כתף אחורית", sets: 3, minReps: 12, maxReps: 15, svg: "reverse_fly", dbImg: "Reverse_Machine_Flyes", cue: "פתיחת ידיים בקו הכתפיים לשיפור היציבה.", mistake: "אל תשתמשי במשקל כבד מדי שגורם לנדנוד." },
-          { id: "w2_plank", name: "פלאנק סטטי ברצפה", en: "Plank", type: "רצפה", muscle: "ליבה ובטן", sets: 3, minReps: 30, maxReps: 60, svg: "crunch", dbImg: "Plank", cue: "גוף בקו ישר מראש עד עקבים, בטן וישבן אסופים.", mistake: "אל תתני לאגן לשקוע למטה." }
+          { id: "w2_plank", name: "פלאנק סטטי ברצפה", en: "Plank", dbImg: "Plank", type: "רצפה", muscle: "ליבה ובטן", sets: 3, minReps: 30, maxReps: 60, svg: "crunch", dbImg: "Plank", cue: "גוף בקו ישר מראש עד עקבים, בטן וישבן אסופים.", mistake: "אל תתני לאגן לשקוע למטה." }
         ]
       },
       {
@@ -1638,7 +1795,7 @@
         },
         exercises: [
           { id: "w3_rdl", name: "דדליפט רומני עם משקולות", en: "Romanian Deadlift", type: "משקולות", muscle: "המסטרינגס וישבן", sets: 3, minReps: 10, maxReps: 12, svg: "rdl", dbImg: "Romanian_Deadlift", cue: "גב ישר, דחיפת אגן לאחור ומשקולות צמודות לרגליים.", mistake: "אל תעגלי את הגב התחתון." },
-          { id: "w3_lunges", name: "לאנג׳ים עם משקולות", en: "Dumbbell Lunges", type: "משקולות", muscle: "רגליים וישבן", sets: 3, minReps: 10, maxReps: 12, svg: "squat", dbImg: "Dumbbell_Lunges", cue: "צעד יציב, ירידה מבוקרת של הברך האחורית לכיוון הרצפה.", mistake: "אל תעבירי את המשקל לקצות האצבעות." },
+          { id: "w3_lunges", name: "לאנג׳ים עם משקולות", en: "Dumbbell Lunges", dbImg: "Dumbbell_Lunges", type: "משקולות", muscle: "רגליים וישבן", sets: 3, minReps: 10, maxReps: 12, svg: "squat", dbImg: "Dumbbell_Lunges", cue: "צעד יציב, ירידה מבוקרת של הברך האחורית לכיוון הרצפה.", mistake: "אל תעבירי את המשקל לקצות האצבעות." },
           { id: "w3_seated_curl", name: "כיפוף רגליים במכונה", en: "Seated Leg Curl", type: "מכשיר", muscle: "המסטרינגס", sets: 3, minReps: 12, maxReps: 15, svg: "leg_curl", dbImg: "Seated_Leg_Curl", cue: "משיכה מלאה מטה וכיווץ שנייה בירך האחורית.", mistake: "אל תשחררי את המשקל בפתאומיות." },
           { id: "w3_leg_press", name: "לחיצת רגליים (רגליים גבוה)", en: "Leg Press Machine", type: "מכשיר", muscle: "ישבן והמסטרינגס", sets: 3, minReps: 12, maxReps: 15, svg: "leg_press", dbImg: "Leg_Press", cue: "מיקום רגליים גבוה על הפלטה לדגש על הישבן.", mistake: "אל תנעלי ברכיים בסוף הדחיפה." },
           { id: "w3_calf", name: "הרמת תאומים בעמידה", en: "Standing Calf Raises", type: "משקולות", muscle: "תאומים", sets: 3, minReps: 15, maxReps: 20, svg: "calf_raise", dbImg: "Standing_Calf_Raises", cue: "עלייה גבוהה על קצות האצבעות ועצירה קצרה למטה.", mistake: "אל תקפיצי את התנועה במהירות." }
@@ -1659,7 +1816,7 @@
           ]
         },
         exercises: [
-          { id: "w4_chest_press", name: "לחיצת חזה במכונה", en: "Machine Chest Press", type: "מכשיר", muscle: "חזה", sets: 3, minReps: 12, maxReps: 15, svg: "chest_press", dbImg: "Machine_Bench_Press", cue: "שכמות מוצמדות, דחיפה ישרה ומבוקרת קדימה.", mistake: "אל תנעלי מרפקים בחוזקה." },
+          { id: "w4_chest_press", name: "לחיצת חזה במכונה", en: "Machine Chest Press", dbImg: "Machine_Bench_Press", type: "מכשיר", muscle: "חזה", sets: 3, minReps: 12, maxReps: 15, svg: "chest_press", dbImg: "Machine_Bench_Press", cue: "שכמות מוצמדות, דחיפה ישרה ומבוקרת קדימה.", mistake: "אל תנעלי מרפקים בחוזקה." },
           { id: "w4_db_sp", name: "לחיצת כתפיים בישיבה", en: "Dumbbell Shoulder Press", type: "משקולות", muscle: "כתפיים", sets: 3, minReps: 12, maxReps: 15, svg: "shoulder_press", dbImg: "Dumbbell_Shoulder_Press", cue: "גב ישר למשענת ודחיפת משקולות למעלה.", mistake: "אל תקשתי את הגב התחתון." },
           { id: "w4_pushdown", name: "פשיטת מרפקים בחבל", en: "Triceps Rope Pushdown", type: "מכשיר", muscle: "יד אחורית", sets: 3, minReps: 12, maxReps: 15, svg: "tricep_pushdown", dbImg: "Triceps_Pushdown_-_Rope_Attachment", cue: "מרפקים צמודים לצדי הגוף ופתיחה קלה בתחתית.", mistake: "אל תזיזי את הכתפיים בזמן הדחיפה." },
           { id: "w4_curl", name: "כפיפת מרפקים ליד קדמית", en: "Dumbbell Alternate Bicep Curl", type: "משקולות", muscle: "יד קדמית", sets: 3, minReps: 12, maxReps: 15, svg: "bicep_curl", dbImg: "Dumbbell_Alternate_Bicep_Curl", cue: "עלייה נקייה ללא תנופה וכיווץ בשיא.", mistake: "אל תדחפי את המרפקים קדימה מדי." },
@@ -1685,7 +1842,7 @@
           { id: "w5_bridge", name: "גשר ישבן ברצפה", en: "Barbell Glute Bridge", type: "רצפה", muscle: "ישבן", sets: 3, minReps: 15, maxReps: 20, svg: "squat", dbImg: "Barbell_Glute_Bridge", cue: "דחיפה חזקה מהעקבים וכיווץ של 2 שניות למעלה.", mistake: "אל תנתקי את קצות האצבעות." },
           { id: "w5_pushups", name: "שכיבות סמיכה", en: "Pushups", type: "רצפה", muscle: "חזה, כתפיים וליבה", sets: 3, minReps: 10, maxReps: 15, svg: "chest_press", dbImg: "Pushups", cue: "בטן אסופה וגוף ישר, אפשר גם על הברכיים.", mistake: "אל תשמטי את האגן למטה." },
           { id: "w5_floor_lr", name: "הרמת רגליים ברצפה", en: "Lying Floor Leg Raise", type: "רצפה", muscle: "בטן תחתונה", sets: 3, minReps: 12, maxReps: 15, svg: "leg_raise", dbImg: "Flat_Bench_Lying_Leg_Raise", cue: "גב תחתון צמוד למזרן לכל אורך התרגיל.", mistake: "אל תוריד את הרגליים מהר מדי." },
-          { id: "w5_mountain", name: "מטפס הרים (Mountain Climbers)", en: "Mountain Climbers", type: "רצפה", muscle: "ליבה וסיבולת לב-ריאה", sets: 3, minReps: 20, maxReps: 30, svg: "crunch", dbImg: "Mountain_Climbers", cue: "שמירה על כתפיים מעל הידיים והבאת ברכיים מהר לחזה.", mistake: "אל תרימי את הישבן גבוה מדי." }
+          { id: "w5_mountain", name: "מטפס הרים (Mountain Climbers)", en: "Mountain Climbers", dbImg: "Mountain_Climbers", type: "רצפה", muscle: "ליבה וסיבולת לב-ריאה", sets: 3, minReps: 20, maxReps: 30, svg: "crunch", dbImg: "Mountain_Climbers", cue: "שמירה על כתפיים מעל הידיים והבאת ברכיים מהר לחזה.", mistake: "אל תרימי את הישבן גבוה מדי." }
         ]
       }
     ];
@@ -2420,24 +2577,22 @@
     }
 
     function setVisualMode(mode) {
-      visualMode = mode;
-      const realBox = document.getElementById("modalRealContainer");
-      const svgBox = document.getElementById("modalSvgContainer");
       const realBtn = document.getElementById("modeRealBtn");
+      const mapBtn = document.getElementById("modeMuscleMapBtn");
       const svgBtn = document.getElementById("modeSvgBtn");
-      if (mode === "real") {
-        realBox.classList.remove("hidden");
-        svgBox.classList.add("hidden");
-        realBtn.className = "text-[11px] font-bold px-2.5 py-1 rounded-md bg-emerald-500 text-white transition";
-        svgBtn.className = "text-[11px] font-bold px-2.5 py-1 rounded-md text-slate-500 hover:text-slate-900 transition";
-        startRealPhotoAnim();
-      } else {
-        stopRealPhotoAnim();
-        realBox.classList.add("hidden");
-        svgBox.classList.remove("hidden");
-        svgBtn.className = "text-[11px] font-bold px-2.5 py-1 rounded-md bg-emerald-500 text-white transition";
-        realBtn.className = "text-[11px] font-bold px-2.5 py-1 rounded-md text-slate-500 hover:text-slate-900 transition";
-      }
+      const realBox = document.getElementById("modalRealContainer");
+      const mapBox = document.getElementById("modalMuscleMapContainer");
+      const svgBox = document.getElementById("modalSvgContainer");
+      const animBtn = document.getElementById("toggleAnimBtn");
+      const activeCls = "text-[11px] font-bold px-2 py-1 rounded-md bg-emerald-500 text-white transition";
+      const idleCls = "text-[11px] font-bold px-2 py-1 rounded-md text-slate-500 hover:text-slate-900 transition";
+      if (realBtn) realBtn.className = mode === "real" ? activeCls : idleCls;
+      if (mapBtn) mapBtn.className = mode === "muscles" ? activeCls : idleCls;
+      if (svgBtn) svgBtn.className = mode === "svg" ? activeCls : idleCls;
+      if (realBox) realBox.classList.toggle("hidden", mode !== "real");
+      if (mapBox) mapBox.classList.toggle("hidden", mode !== "muscles");
+      if (svgBox) svgBox.classList.toggle("hidden", mode !== "svg");
+      if (animBtn) animBtn.classList.toggle("hidden", mode === "muscles");
     }
 
     async function loadRealExerciseImages(ex) {
@@ -2501,6 +2656,9 @@
       };
       const mistakeTxt = ex.mistake || defaultMistakes[ex.svg] || "שמור על טווח תנועה מלא ושליטה בירידה.";
       document.getElementById("modalMistakeCue").textContent = "⚠️ מה להימנע: " + mistakeTxt;
+      if (typeof renderExerciseMuscleMapAndGuide === "function") {
+        renderExerciseMuscleMapAndGuide(ex);
+      }
       document.getElementById("modalTargetRange").textContent = `יעד: ${ex.sets} × ${ex.minReps}-${ex.maxReps}`;
       document.getElementById("modalSvgContainer").innerHTML = renderExerciseSVG(ex.svg, false);
       document.getElementById("modalSvgContainer").classList.add("anim-active");
@@ -2949,6 +3107,8 @@
     // ==========================================
     function renderProgressTab() {
       if (typeof renderWeeklyVolumeCard === "function") renderWeeklyVolumeCard();
+      if (typeof renderStreakCalendar === "function") renderStreakCalendar();
+      if (typeof renderMeasurementsSummary === "function") renderMeasurementsSummary();
       document.getElementById("statTotalWorkouts").textContent = state.history.length;
       const totalVol = state.history.reduce((sum, h) => sum + (h.volume || 0), 0);
       document.getElementById("statTotalVolume").textContent = totalVol.toLocaleString("he-IL");
@@ -3564,7 +3724,7 @@
       lat_pulldown: [
         { id: "sw_pullups", name: "מתח באחיזה רחבה / עזר", en: "Assisted Pullups", type: "מכשיר", muscle: "גב רחב", svg: "lat_pulldown", cue: "משוך שכמות מטה והרם חזה לכיוון המוט." },
         { id: "sw_close_pulldown", name: "פול דאון אחיזה צרה (V-Bar)", en: "Close-Grip Lat Pulldown", type: "מכשיר", muscle: "גב רחב", svg: "lat_pulldown", cue: "משוך מרפקים צמודים למותן למתיחה וכיווץ מלא." },
-        { id: "sw_straight_arm", name: "פול-אובר בכבל ישר", en: "Straight-Arm Pulldown", type: "מכשיר", muscle: "רחב גבי", svg: "lat_pulldown", cue: "ידיים כמעט ישרות, משוך עד הירך." }
+        { id: "sw_straight_arm", name: "פול-אובר בכבל ישר", en: "Straight-Arm Pulldown", dbImg: "Straight-Arm_Pulldown", type: "מכשיר", muscle: "רחב גבי", svg: "lat_pulldown", cue: "ידיים כמעט ישרות, משוך עד הירך." }
       ],
       straight_arm: [
         { id: "sw_db_pullover", name: "פול-אובר עם משקולת", en: "Dumbbell Pullover", type: "משקולות", muscle: "רחב גבי", svg: "lat_pulldown", cue: "הורד משקולת מעבר לראש למתיחת גב והחזר למעלה." },
@@ -3575,7 +3735,7 @@
         { id: "sw_machine_row", name: "חתירה במכונת ישיבה", en: "Chest-Supported Machine Row", type: "מכשיר", muscle: "גב אמצעי", svg: "seated_row", cue: "חזה צמוד לכרית, הצמד שכמות מאחור." }
       ],
       db_row: [
-        { id: "sw_one_arm_row", name: "חתירה ביד אחת עם משקולת", en: "One-Arm Dumbbell Row", type: "משקולות", muscle: "גב אמצעי", svg: "seated_row", cue: "משוך את המשקולת לכיוון האגן ללא סיבוב גו." },
+        { id: "sw_one_arm_row", name: "חתירה ביד אחת עם משקולת", en: "One-Arm Dumbbell Row", dbImg: "One-Arm_Dumbbell_Row", type: "משקולות", muscle: "גב אמצעי", svg: "seated_row", cue: "משוך את המשקולת לכיוון האגן ללא סיבוב גו." },
         { id: "sw_cable_row2", name: "חתירה בישיבה בכבל", en: "Seated Cable Row", type: "מכשיר", muscle: "גב אמצעי", svg: "seated_row", cue: "משיכה יציבה לבטן והחזרה מבוקרת." }
       ],
       bicep_curl: [
@@ -4894,6 +5054,8 @@
         if (p.voice) speakRestDone();
       });
       updateTimerPrefsUI();
+      const mapModeBtn = document.getElementById("modeMuscleMapBtn");
+      if (mapModeBtn) mapModeBtn.addEventListener("click", () => setVisualMode("muscles"));
 
       // Gear category filter pills
       document.querySelectorAll(".gear-filter-btn").forEach(btn => {
@@ -5143,6 +5305,686 @@
       }
     }
 
+    // ==========================================
+    // PER-EXERCISE MUSCLE MAP & STEP-BY-STEP GUIDE
+    // ==========================================
+    const MUSCLE_NAMES_HE = {
+      chest: "חזה",
+      shoulders: "כתפיים",
+      biceps: "בייספס (יד קדמית)",
+      triceps: "טרייספס (יד אחורית)",
+      forearms: "אמות",
+      abs: "בטן וליבה",
+      quads: "ארבע ראשי (ירך קדמית)",
+      back: "גב ורחב גבי",
+      glutes: "ישבן",
+      hamstrings: "ירך אחורית (המסטרינגס)",
+      calves: "תאומים"
+    };
+
+    const EXERCISE_MUSCLE_PROFILES = {
+      chest_press: {
+        primary: ["chest"], secondary: ["shoulders", "triceps"],
+        steps: [
+          "שכב או שב עם שכמות משוכות לאחור וצמודות למשענת.",
+          "דחוף את המשקל בקו החזה תוך נשיפה (הוצאת אוויר), עד כמעט יישור מרפקים.",
+          "חזור באיטיות 2–3 שניות למתיחה מבוקרת בחזה ושאף אוויר."
+        ]
+      },
+      incline_press: {
+        primary: ["chest", "shoulders"], secondary: ["triceps"],
+        steps: [
+          "כוון ספסל לשיפוע של 30°, הצמד שכמות וייצב את כפות הרגליים ברצפה.",
+          "דחוף את המשקל מעל החזה העליון תוך נשיפה.",
+          "רד בשליטה מלאה לכיוון עצם הבריח עם מרפקים בזווית של כ-45°."
+        ]
+      },
+      chest_fly: {
+        primary: ["chest"], secondary: ["shoulders"],
+        steps: [
+          "פתח ידיים הצידה עם כיפוף קל וקבוע במרפקים.",
+          "קרב את הידיים קדימה בקשת רחבה (כמו חיבוק) וכווץ את החזה תוך נשיפה.",
+          "חזור לאט למתיחה מלאה בלי לתת לכתפיים להתגלגל קדימה."
+        ]
+      },
+      pushdown: {
+        primary: ["triceps"], secondary: ["forearms"],
+        steps: [
+          "עמוד זקוף, הצמד מרפקים לצידי הגוף ותפוס את הידית/חבל.",
+          "יישר את האמות כלפי מטה תוך נשיפה וכווץ את הטרייספס לשנייה.",
+          "החזר באיטיות עד זווית של כ-90° בלי להזיז את המרפקים."
+        ]
+      },
+      overhead_tri: {
+        primary: ["triceps"], secondary: ["shoulders"],
+        steps: [
+          "שמור על גו ישר וליבה מוחזקת כשהמרפקים פונים למעלה וצמודים לראש.",
+          "יישר את הידיים כלפי מעלה תוך נשיפה.",
+          "רד באיטיות מאחורי הראש למתיחה מלאה של היד האחורית."
+        ]
+      },
+      pulldown: {
+        primary: ["back"], secondary: ["biceps", "forearms"],
+        steps: [
+          "שב יציב כשהירכיים מתחת לכרית והחזה מורם מעט.",
+          "משוך את המוט לכיוון החזה העליון תוך הורדת כתפיים ונשיפה.",
+          "שחרר למעלה בשליטה מלאה עד מתיחת הגב."
+        ]
+      },
+      row: {
+        primary: ["back"], secondary: ["biceps", "shoulders"],
+        steps: [
+          "שמור על גב ישר וחזה פתוח לאורך כל התנועה.",
+          "משוך את המשקל לכיוון הטבור/מותן תוך הצמדת שכמות ונשיפה.",
+          "חזור לפנים באיטיות בלי לעגל את הגב התחתון."
+        ]
+      },
+      curl: {
+        primary: ["biceps"], secondary: ["forearms"],
+        steps: [
+          "עמוד זקוף עם מרפקים קבועים לצדי הגוף.",
+          "כופף את המרפקים והרם את המשקל תוך נשיפה וכיווץ מלא בפסגה.",
+          "הורד באיטיות ובשליטה עד כמעט יישור מלא."
+        ]
+      },
+      preacher_curl: {
+        primary: ["biceps"], secondary: ["forearms"],
+        steps: [
+          "מקם את הזרועות העליונות צמודות במלואן לכרית הפריצ׳ר.",
+          "הרם את המוט/משקולת כלפי מעלה תוך נשיפה וכווץ את הבייספס.",
+          "רד לאט בלי לנעול מרפקים בחדות בתחתית."
+        ]
+      },
+      squat: {
+        primary: ["quads", "glutes"], secondary: ["hamstrings", "abs"],
+        steps: [
+          "עמוד ברוחב כתפיים, אצבעות מעט החוצה וחזה זקוף.",
+          "רד לאחור ולמטה בשאיפה כשהברכיים עוקבות אחרי כיוון האצבעות.",
+          "דחוף מהעקבים כלפי מעלה תוך נשיפה וכיווץ ישבן בפסגה."
+        ]
+      },
+      leg_press: {
+        primary: ["quads", "glutes"], secondary: ["hamstrings"],
+        steps: [
+          "מקם את כפות הרגליים על הפלטה והצמד את הגב התחתון והאגן למשענת.",
+          "הורד את המשקל בשליטה ובשאיפה עד כ-90° בברכיים.",
+          "דחוף למעלה בנשיפה בלי לנעול ברכיים עד הסוף."
+        ]
+      },
+      leg_ext: {
+        primary: ["quads"], secondary: [],
+        steps: [
+          "כוון את הכרית מעל הקרסול ואת משענת הגב כך שהברך מיושרת עם ציר המכונה.",
+          "יישר רגליים כלפי מעלה תוך נשיפה והחזק כיווץ לשנייה.",
+          "הורד לאט ובשליטה בלי להניף את המשקל."
+        ]
+      },
+      leg_curl: {
+        primary: ["hamstrings"], secondary: ["calves", "glutes"],
+        steps: [
+          "הצמד את הירכיים והאגן למשענת ואחוז בידיות היציבות.",
+          "כופף את הברכיים בכוח מבוקר תוך נשיפה.",
+          "שחרר לאט חזרה למתיחה מלאה של הירך האחורית."
+        ]
+      },
+      shoulder_press: {
+        primary: ["shoulders"], secondary: ["triceps", "abs"],
+        steps: [
+          "שמור על בטן אסופה וגב צמוד למשענת, מרפקים מתחת לפרקי כף היד.",
+          "דחוף את המשקל מעל הראש תוך נשיפה.",
+          "רד לאט עד גובה הסנטר/אוזניים בשליטה."
+        ]
+      },
+      lateral_raise: {
+        primary: ["shoulders"], secondary: [],
+        steps: [
+          "עמוד עם כיפוף קל במרפקים וגו יציב.",
+          "הרם את המשקולות הצידה עד גובה הכתפיים תוך נשיפה.",
+          "הורד לאט במשך 2 שניות בלי תנופה."
+        ]
+      },
+      reverse_fly: {
+        primary: ["shoulders", "back"], secondary: [],
+        steps: [
+          "שמור על חזה פתוח ומרפקים מעט כפופים.",
+          "פתח את הידיים לאחור תוך הובלת התנועה מהמרפקים והכתף האחורית.",
+          "חזור לאט למרכז ושמור על מתח קבוע."
+        ]
+      },
+      crunch: {
+        primary: ["abs"], secondary: [],
+        steps: [
+          "שכב עם ברכיים כפופות וגב תחתון מוצמד למזרן.",
+          "גלגל את החזה לכיוון האגן תוך נשיפה עמוקה (בלי למשוך בצוואר).",
+          "רד לאט ושמור על כיווץ בבטן לאורך כל הסט."
+        ]
+      },
+      leg_raise: {
+        primary: ["abs"], secondary: ["quads"],
+        steps: [
+          "ייצב את הגב התחתון ושמור על ליבה מהודקת.",
+          "הרם את הרגליים/ברכיים לכיוון החזה תוך נשיפה.",
+          "הורד בשליטה איטית בלי שהגב התחתון יקפוץ."
+        ]
+      }
+    };
+
+    function getExerciseMuscleProfile(ex) {
+      const svgKey = ex && ex.svg ? ex.svg : "";
+      const txt = `${(ex && ex.name) || ""} ${(ex && ex.en) || ""}`.toLowerCase();
+      if (/hip thrust|היפ.?טרסט|glute|ישבן|abduct|הרחקת/.test(txt)) {
+        return {
+          primary: ["glutes"], secondary: ["hamstrings", "quads", "abs"],
+          steps: [
+            "שען שכמות על ספסל וייצב כפות רגליים ברוחב כתפיים.",
+            "דחוף עקבים לרצפה והרם אגן מעלה תוך נשיפה וכיווץ ישבן חזק לשנייה בפסגה.",
+            "רד באיטיות עם סנטר אסוף קדימה כדי לשמור על גב תחתון ניטרלי."
+          ]
+        };
+      }
+      if (/deadlift|rdl|דדליפט|רומני/.test(txt)) {
+        return {
+          primary: ["hamstrings", "glutes"], secondary: ["back", "forearms", "abs"],
+          steps: [
+            "עמוד זקוף עם גב ישר, משקל צמוד לרגליים וכיפוף קל וקבוע בברכיים.",
+            "שלח את האגן לאחור (Hip Hinge) בשאיפה עד מתיחה בירך האחורית.",
+            "דחוף אגן קדימה וחזור לעמידה זקופה תוך נשיפה וכיווץ ישבן."
+          ]
+        };
+      }
+      if (/calf|תאומים|שוק/.test(txt)) {
+        return {
+          primary: ["calves"], secondary: [],
+          steps: [
+            "מקם את כריות כף הרגל על המדרגה והורד עקבים למתיחה מלאה.",
+            "דחוף למעלה גבוה ככל האפשר תוך נשיפה והחזק שנייה בפסגה.",
+            "רד באיטיות חזרה למתיחה עמוקה."
+          ]
+        };
+      }
+      if (/plank|פלאנק/.test(txt)) {
+        return {
+          primary: ["abs"], secondary: ["shoulders", "glutes"],
+          steps: [
+            "מקם מרפקים מתחת לכתפיים וישר את הגוף בקו אחד מהראש לעקבים.",
+            "כווץ בטן וישבן ונשום בצורה קצובה לאורך כל הזמן.",
+            "אל תתן לאגן לשקוע כלפי מטה או לעלות גבוה מדי."
+          ]
+        };
+      }
+      if (EXERCISE_MUSCLE_PROFILES[svgKey]) return EXERCISE_MUSCLE_PROFILES[svgKey];
+      return {
+        primary: ["chest"], secondary: ["abs"],
+        steps: [
+          "התייצב בעמדת המוצא ושמור על ליבה מהודקת וגב ישר.",
+          "בצע את המאמץ המרכזי תוך נשיפה ושליטה מלאה בטווח התנועה.",
+          "חזור באיטיות לעמדת המוצא בשאיפה וללא תנופה."
+        ]
+      };
+    }
+
+    function buildExerciseBodySvg(side, primary, secondary) {
+      const col = m => primary.includes(m) ? "#f43f5e" : (secondary.includes(m) ? "#f59e0b" : "#e2e8f0");
+      const stk = m => primary.includes(m) ? "#be123c" : (secondary.includes(m) ? "#b45309" : "#94a3b8");
+      if (side === "front") {
+        return `
+        <svg viewBox="0 0 110 185" class="w-24 h-40">
+          <circle cx="55" cy="18" r="11" fill="#cbd5e1" stroke="#64748b" stroke-width="1.2"/>
+          <rect x="49" y="29" width="12" height="7" rx="3" fill="#cbd5e1"/>
+          <ellipse cx="32" cy="43" rx="9" ry="7" fill="${col('shoulders')}" stroke="${stk('shoulders')}" stroke-width="1.2"/>
+          <ellipse cx="78" cy="43" rx="9" ry="7" fill="${col('shoulders')}" stroke="${stk('shoulders')}" stroke-width="1.2"/>
+          <path d="M36 39 Q55 35 74 39 L72 60 Q55 64 38 60 Z" fill="${col('chest')}" stroke="${stk('chest')}" stroke-width="1.2"/>
+          <rect x="41" y="62" width="28" height="31" rx="7" fill="${col('abs')}" stroke="${stk('abs')}" stroke-width="1.2"/>
+          <rect x="22" y="50" width="10" height="24" rx="5" fill="${col('biceps')}" stroke="${stk('biceps')}" stroke-width="1.1"/>
+          <rect x="78" y="50" width="10" height="24" rx="5" fill="${col('biceps')}" stroke="${stk('biceps')}" stroke-width="1.1"/>
+          <rect x="20" y="75" width="9" height="24" rx="4.5" fill="${col('forearms')}" stroke="${stk('forearms')}" stroke-width="1"/>
+          <rect x="81" y="75" width="9" height="24" rx="4.5" fill="${col('forearms')}" stroke="${stk('forearms')}" stroke-width="1"/>
+          <rect x="37" y="96" width="16" height="40" rx="7" fill="${col('quads')}" stroke="${stk('quads')}" stroke-width="1.2"/>
+          <rect x="57" y="96" width="16" height="40" rx="7" fill="${col('quads')}" stroke="${stk('quads')}" stroke-width="1.2"/>
+          <rect x="39" y="139" width="12" height="31" rx="5" fill="${col('calves')}" stroke="${stk('calves')}" stroke-width="1"/>
+          <rect x="59" y="139" width="12" height="31" rx="5" fill="${col('calves')}" stroke="${stk('calves')}" stroke-width="1"/>
+          <text x="55" y="182" text-anchor="middle" font-size="9" font-weight="800" fill="#475569">קדמי</text>
+        </svg>`;
+      }
+      return `
+        <svg viewBox="0 0 110 185" class="w-24 h-40">
+          <circle cx="55" cy="18" r="11" fill="#cbd5e1" stroke="#64748b" stroke-width="1.2"/>
+          <rect x="49" y="29" width="12" height="7" rx="3" fill="#cbd5e1"/>
+          <ellipse cx="32" cy="43" rx="9" ry="7" fill="${col('shoulders')}" stroke="${stk('shoulders')}" stroke-width="1.2"/>
+          <ellipse cx="78" cy="43" rx="9" ry="7" fill="${col('shoulders')}" stroke="${stk('shoulders')}" stroke-width="1.2"/>
+          <path d="M35 38 L75 38 L68 83 Q55 86 42 83 Z" fill="${col('back')}" stroke="${stk('back')}" stroke-width="1.2"/>
+          <rect x="22" y="50" width="10" height="24" rx="5" fill="${col('triceps')}" stroke="${stk('triceps')}" stroke-width="1.1"/>
+          <rect x="78" y="50" width="10" height="24" rx="5" fill="${col('triceps')}" stroke="${stk('triceps')}" stroke-width="1.1"/>
+          <rect x="20" y="75" width="9" height="24" rx="4.5" fill="${col('forearms')}" stroke="${stk('forearms')}" stroke-width="1"/>
+          <rect x="81" y="75" width="9" height="24" rx="4.5" fill="${col('forearms')}" stroke="${stk('forearms')}" stroke-width="1"/>
+          <rect x="37" y="84" width="36" height="19" rx="9" fill="${col('glutes')}" stroke="${stk('glutes')}" stroke-width="1.2"/>
+          <rect x="37" y="105" width="16" height="32" rx="7" fill="${col('hamstrings')}" stroke="${stk('hamstrings')}" stroke-width="1.2"/>
+          <rect x="57" y="105" width="16" height="32" rx="7" fill="${col('hamstrings')}" stroke="${stk('hamstrings')}" stroke-width="1.2"/>
+          <rect x="39" y="139" width="12" height="31" rx="5" fill="${col('calves')}" stroke="${stk('calves')}" stroke-width="1.1"/>
+          <rect x="59" y="139" width="12" height="31" rx="5" fill="${col('calves')}" stroke="${stk('calves')}" stroke-width="1.1"/>
+          <text x="55" y="182" text-anchor="middle" font-size="9" font-weight="800" fill="#475569">אחורי</text>
+        </svg>`;
+    }
+
+    function renderExerciseMuscleMapAndGuide(ex) {
+      const svgHost = document.getElementById("modalMuscleMapSvg");
+      const legendHost = document.getElementById("modalMuscleLegend");
+      const stepsHost = document.getElementById("modalExecSteps");
+      const prof = getExerciseMuscleProfile(ex);
+
+      if (svgHost) {
+        svgHost.innerHTML = buildExerciseBodySvg("front", prof.primary, prof.secondary) +
+                            buildExerciseBodySvg("back", prof.primary, prof.secondary);
+      }
+      if (legendHost) {
+        const pLabels = prof.primary.map(m => MUSCLE_NAMES_HE[m] || m).join(", ");
+        const sLabels = prof.secondary.map(m => MUSCLE_NAMES_HE[m] || m).join(", ");
+        legendHost.innerHTML = `
+          <span class="px-2 py-0.5 rounded-full bg-rose-50 border border-rose-300 text-rose-700">● עיקרי: ${pLabels}</span>
+          ${sLabels ? `<span class="px-2 py-0.5 rounded-full bg-amber-50 border border-amber-300 text-amber-800">● מסייע: ${sLabels}</span>` : ""}
+        `;
+      }
+      if (stepsHost) {
+        stepsHost.innerHTML = prof.steps.map((s, i) => `
+          <div class="flex items-start gap-1.5">
+            <span class="shrink-0 w-4 h-4 rounded-full bg-sky-100 text-sky-700 font-black text-[10px] flex items-center justify-center mt-0.5">${i + 1}</span>
+            <span>${s}</span>
+          </div>`).join("");
+      }
+    }
+
+    // ==========================================
+    // 240+ DISTINCT WORKOUTS LIBRARY GENERATOR
+    // ==========================================
+    const LIB_EXERCISE_POOL = {
+      chest: [
+        { name: "לחיצת חזה במכונה", en: "Machine Chest Press", svg: "chest_press", cue: "שכמות משוכות לאחור והורדה מבוקרת." },
+        { name: "לחיצת חזה בשיפוע חיובי", en: "Incline Dumbbell Press", svg: "incline_press", cue: "ספסל 30°, מרפקים ב-45°." },
+        { name: "פרפר במכונה (Pec Deck)", en: "Pec Deck Fly", dbImg: "Butterfly", svg: "chest_fly", cue: "קשת רחבה וכיווץ בחזה." },
+        { name: "שכיבות סמיכה", en: "Push Up", dbImg: "Pushups", svg: "chest_press", cue: "ליבה אסופה וגוף ישר." }
+      ],
+      back: [
+        { name: "משיכת פולי עליון", en: "Lat Pulldown", dbImg: "Wide-Grip_Lat_Pulldown", svg: "pulldown", cue: "משיכה לחזה העליון ושחרור איטי." },
+        { name: "חתירה בישיבה בכבל", en: "Seated Cable Row", svg: "row", cue: "הצמד שכמות ושמור על גב ישר." },
+        { name: "חתירה במשקולת יד אחת", en: "One-Arm Dumbbell Row", svg: "row", cue: "משיכה למותן בלי לסובב אגן." },
+        { name: "משיכה לאחור בפולי (פולאובר)", en: "Straight-Arm Pulldown", svg: "pulldown", cue: "התמקדות ברחב גבי." }
+      ],
+      legs_glutes: [
+        { name: "סקוואט", en: "Barbell Squat", dbImg: "Barbell_Squat", svg: "squat", cue: "עקבים נטועים וברכיים בקו האצבעות." },
+        { name: "היפ-טרסט", en: "Barbell Hip Thrust", svg: "squat", cue: "כיווץ ישבן חזק בפסגה." },
+        { name: "לחיצת רגליים", en: "Leg Press", dbImg: "Leg_Press", svg: "leg_press", cue: "אל תנעל ברכיים בסוף." },
+        { name: "כפיפת ברכיים (המסטרינגס)", en: "Lying Leg Curl", svg: "leg_curl", cue: "אגן צמוד לספסל." },
+        { name: "פשיטת ברכיים", en: "Leg Extension", dbImg: "Leg_Extensions", svg: "leg_ext", cue: "החזקה לשנייה בפסגה." },
+        { name: "מכרעים (לאנג׳ים)", en: "Dumbbell Lunges", svg: "squat", cue: "יציבות באגן וברך קדמית בקו כף הרגל." }
+      ],
+      shoulders: [
+        { name: "לחיצת כתפיים", en: "Overhead Shoulder Press", dbImg: "Dumbbell_Shoulder_Press", svg: "shoulder_press", cue: "בטן אסופה ובלי הקשתת גב." },
+        { name: "הרחקת כתפיים לצדדים", en: "Dumbbell Lateral Raise", svg: "lateral_raise", cue: "הרמה עד גובה הכתפיים." },
+        { name: "פרפר הפוך (כתף אחורית)", en: "Rear Delt Fly", dbImg: "Seated_Bent-Over_Rear_Delt_Raise", svg: "reverse_fly", cue: "תנועה מהמרפקים לאחור." }
+      ],
+      arms: [
+        { name: "כפיפת מרפקים במשקולות", en: "Dumbbell Bicep Curl", dbImg: "Dumbbell_Alternate_Bicep_Curl", svg: "curl", cue: "מרפקים קבועים לצד הגוף." },
+        { name: "כפיפת מרפקים פריצ׳ר", en: "Preacher Curl", dbImg: "Preacher_Curl", svg: "preacher_curl", cue: "ירידה בשליטה מלאה." },
+        { name: "פשיטת מרפקים בחבל", en: "Tricep Rope Pushdown", dbImg: "Triceps_Pushdown_-_Rope_Attachment", svg: "pushdown", cue: "פתיחת החבל בתחתית." },
+        { name: "פשיטת מרפקים מעל הראש", en: "Overhead Tricep Extension", dbImg: "Standing_Dumbbell_Triceps_Extension", svg: "overhead_tri", cue: "מתיחה מלאה מאחורי הראש." }
+      ],
+      abs: [
+        { name: "כפיפות בטן במזרן", en: "Floor Crunch", dbImg: "Crunches", svg: "crunch", cue: "נשיפה בעלייה בלי למשוך בצוואר." },
+        { name: "הרמת רגליים", en: "Lying Leg Raise", dbImg: "Flat_Bench_Lying_Leg_Raise", svg: "leg_raise", cue: "גב תחתון מוצמד לרצפה." },
+        { name: "פלאנק (Plank)", en: "Plank", svg: "crunch", cue: "קו גוף ישר וליבה מהודקת." }
+      ],
+      cardio: [
+        { name: "קפיצות פתיחה (Jumping Jacks)", en: "Jumping Jacks", dbImg: "Rope_Jumping", svg: "squat", cue: "קצב אחיד ונשימה פתוחה." },
+        { name: "טיפוס הרים (Mountain Climbers)", en: "Mountain Climbers", svg: "crunch", cue: "אגן יציב וליבה פעילה." },
+        { name: "סקוואט קפיצה / מהיר", en: "Bodyweight Squat", dbImg: "Bodyweight_Squat", svg: "squat", cue: "נחיתה רכה על כל כף הרגל." },
+        { name: "הליכה מהירה בשיפוע / ריצה קלה", en: "Incline Walk Cardio", dbImg: "Running_Treadmill", svg: "leg_press", cue: "שמירה על דופק עבודה רציף." }
+      ]
+    };
+
+    const LIB_FOCUSES = [
+      { id: "full_body", name: "פול באדי", pools: ["chest", "back", "legs_glutes", "shoulders", "abs"], dur: 45 },
+      { id: "upper", name: "פלג גוף עליון", pools: ["chest", "back", "shoulders", "arms"], dur: 45 },
+      { id: "lower_glutes", name: "פלג תחתון וישבן", pools: ["legs_glutes", "abs"], dur: 50 },
+      { id: "chest_tri", name: "חזה וטרייספס", pools: ["chest", "arms"], dur: 45 },
+      { id: "back_bi", name: "גב ובייספס", pools: ["back", "arms"], dur: 45 },
+      { id: "shoulders_abs", name: "כתפיים ובטן", pools: ["shoulders", "abs"], dur: 40 },
+      { id: "arms_pump", name: "ידיים ממוקד", pools: ["arms", "abs"], dur: 35 },
+      { id: "hiit", name: "HIIT שריפת שומן", pools: ["cardio", "legs_glutes", "abs"], dur: 25 },
+      { id: "express30", name: "אקספרס 30 דקות", pools: ["chest", "back", "legs_glutes", "abs"], dur: 30 },
+      { id: "home_bw", name: "אימון ביתי מהיר", pools: ["chest", "legs_glutes", "abs", "cardio"], dur: 30 }
+    ];
+
+    function buildWorkoutLibrary() {
+      const genders = [
+        { id: "male", label: "גברים" },
+        { id: "female", label: "נשים" }
+      ];
+      const levels = [
+        { id: "beginner", label: "מתחיל", setsMod: 0, baseSets: 3 },
+        { id: "intermediate", label: "בינוני", setsMod: 0, baseSets: 3 },
+        { id: "advanced", label: "מתקדם", setsMod: 1, baseSets: 4 }
+      ];
+      const goals = [
+        { id: "cut", label: "חיטוב", minR: 12, maxR: 15, rest: 60 },
+        { id: "bulk", label: "בניית מסה", minR: 8, maxR: 12, rest: 90 },
+        { id: "strength", label: "כוח", minR: 5, maxR: 8, rest: 120 },
+        { id: "cardio", label: "אירובי וסיבולת", minR: 15, maxR: 20, rest: 45 }
+      ];
+
+      const out = [];
+      let idx = 1;
+      for (const g of genders) {
+        for (const lvl of levels) {
+          for (const goal of goals) {
+            for (const foc of LIB_FOCUSES) {
+              const exCount = lvl.id === "beginner" ? 4 : (lvl.id === "intermediate" ? 5 : 6);
+              const exList = [];
+              let pickOffset = (g.id === "female" ? 1 : 0) + (lvl.id === "advanced" ? 1 : 0);
+              for (let k = 0; k < exCount; k++) {
+                const poolKey = foc.pools[k % foc.pools.length];
+                const pool = LIB_EXERCISE_POOL[poolKey];
+                const chosen = pool[(k + pickOffset) % pool.length];
+                const exId = `lib_${idx}_${k}`;
+                exList.push({
+                  id: exId,
+                  name: chosen.name,
+                  en: chosen.en,
+                  dbImg: chosen.dbImg,
+                  svg: chosen.svg,
+                  cue: chosen.cue,
+                  sets: Math.max(2, lvl.baseSets - (foc.id === "express30" ? 1 : 0)),
+                  minReps: goal.minR,
+                  maxReps: goal.maxR,
+                  restSec: goal.rest
+                });
+              }
+              const title = `${foc.name} · ${goal.label} (${g.label})`;
+              const cal = Math.round(foc.dur * (goal.id === "cardio" || foc.id === "hiit" ? 9.5 : 6.8) * (g.id === "male" ? 1.1 : 0.92));
+              out.push({
+                id: `wk_${idx}`,
+                title,
+                gender: g.id,
+                genderLabel: g.label,
+                level: lvl.id,
+                levelLabel: lvl.label,
+                goal: goal.id,
+                goalLabel: goal.label,
+                focusName: foc.name,
+                duration: foc.dur,
+                calories: cal,
+                exercises: exList
+              });
+              idx++;
+            }
+          }
+        }
+      }
+      return out; // 2 * 3 * 4 * 10 = 240 distinct workouts
+    }
+
+    const WORKOUT_LIBRARY = buildWorkoutLibrary();
+
+    function renderWorkoutLibraryList() {
+      const listEl = document.getElementById("libResultsList");
+      const countEl = document.getElementById("libCountLabel");
+      if (!listEl) return;
+      const q = String((document.getElementById("libSearchInput") || {}).value || "").trim().toLowerCase();
+      const g = (document.getElementById("libGenderFilter") || {}).value || "all";
+      const l = (document.getElementById("libLevelFilter") || {}).value || "all";
+      const gl = (document.getElementById("libGoalFilter") || {}).value || "all";
+
+      const matches = WORKOUT_LIBRARY.filter(w => {
+        if (g !== "all" && w.gender !== g) return false;
+        if (l !== "all" && w.level !== l) return false;
+        if (gl !== "all" && w.goal !== gl) return false;
+        if (q && !(w.title.toLowerCase().includes(q) || w.focusName.toLowerCase().includes(q) || w.goalLabel.toLowerCase().includes(q) || w.levelLabel.toLowerCase().includes(q))) return false;
+        return true;
+      });
+
+      if (countEl) countEl.textContent = `מציג ${matches.length} מתוך ${WORKOUT_LIBRARY.length} אימונים`;
+      const visible = matches.slice(0, 60);
+      listEl.innerHTML = visible.map(w => `
+        <div class="rounded-2xl border border-slate-200 bg-white p-3 space-y-2 shadow-sm">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <div class="text-xs font-black text-slate-900">${w.title}</div>
+              <div class="text-[11px] text-slate-500 mt-0.5">${w.levelLabel} · ${w.duration} דק׳ · כ-${w.calories} קק״ל · ${w.exercises.length} תרגילים</div>
+            </div>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-black shrink-0 ${w.gender === "female" ? "bg-rose-50 text-rose-700 border border-rose-200" : "bg-sky-50 text-sky-700 border border-sky-200"}">${w.genderLabel}</span>
+          </div>
+          <div class="text-[11px] text-slate-600 truncate">${w.exercises.map(e => e.name).join(" · ")}</div>
+          <button type="button" data-load-lib="${w.id}" class="lib-load-btn w-full py-1.5 rounded-xl bg-violet-600 text-white text-[11px] font-black active:scale-[0.99] transition">טען אימון זה ליום ${state.activeDay}</button>
+        </div>
+      `).join("") + (matches.length > 60 ? `<div class="text-center text-[11px] text-slate-500 py-2">מוצגים 60 הראשונים מתוך ${matches.length}. סנן למעלה כדי למקד.</div>` : "");
+
+      listEl.querySelectorAll(".lib-load-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const wk = WORKOUT_LIBRARY.find(x => x.id === btn.dataset.loadLib);
+          if (!wk) return;
+          if (!state.planOverrides) state.planOverrides = {};
+          state.planOverrides[state.activeDay] = wk.exercises.map(e => Object.assign({}, e));
+          saveState();
+          document.getElementById("workoutLibraryModal").classList.add("hidden");
+          renderWorkoutTab();
+          showToast(`נטען: ${wk.focusName} (${wk.exercises.length} תרגילים)`);
+        });
+      });
+    }
+
+    // ==========================================
+    // STREAK CALENDAR (35 DAYS)
+    // ==========================================
+    function renderStreakCalendar() {
+      const grid = document.getElementById("streakCalendarGrid");
+      const badge = document.getElementById("streakCalendarBadge");
+      const sum = document.getElementById("streakSummaryText");
+      if (!grid) return;
+
+      const byDay = {};
+      (state.history || []).forEach(e => {
+        if (!e.timestamp) return;
+        const d = new Date(e.timestamp);
+        const key = `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`;
+        byDay[key] = (byDay[key] || 0) + (Number(e.volume) || 1);
+      });
+
+      const cells = [];
+      let trainedDays = 0;
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+      for (let i = 34; i >= 0; i--) {
+        const d = new Date(today.getTime() - i * 86400000);
+        const key = `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`;
+        const vol = byDay[key] || 0;
+        let cls = "bg-slate-200 text-slate-400";
+        if (vol > 0) {
+          trainedDays++;
+          if (vol > 6000) cls = "bg-emerald-700 text-white";
+          else if (vol > 3000) cls = "bg-emerald-500 text-white";
+          else cls = "bg-emerald-300 text-emerald-950";
+        }
+        cells.push(`<div title="${d.toLocaleDateString('he-IL')}${vol ? ` · ${Math.round(vol)} ק״ג` : ''}" class="aspect-square rounded-md ${cls} flex items-center justify-center text-[9px] font-bold tabular-nums">${d.getDate()}</div>`);
+      }
+      grid.innerHTML = cells.join("");
+      if (badge) badge.textContent = `${trainedDays} ימים פעילים`;
+      if (sum) sum.textContent = trainedDays > 0
+        ? `התאמנת ב-${trainedDays} מתוך 35 הימים האחרונים`
+        : "שמור אימון כדי להתחיל לצבוע את הרצף שלך";
+    }
+
+    // ==========================================
+    // BODY MEASUREMENTS & PRIVATE PROGRESS PHOTOS
+    // ==========================================
+    const PHOTO_BEFORE_KEY = "david_pro_photo_before_v1";
+    const PHOTO_AFTER_KEY = "david_pro_photo_after_v1";
+
+    function loadProgressPhotosUI() {
+      [["before", PHOTO_BEFORE_KEY, "progressPhotoBeforeImg", "progressPhotoBeforeHint"],
+       ["after", PHOTO_AFTER_KEY, "progressPhotoAfterImg", "progressPhotoAfterHint"]].forEach(([_, key, imgId, hintId]) => {
+        try {
+          const dataUrl = localStorage.getItem(key);
+          const img = document.getElementById(imgId);
+          const hint = document.getElementById(hintId);
+          if (img && hint && dataUrl) {
+            img.src = dataUrl;
+            img.classList.remove("hidden");
+            hint.classList.add("hidden");
+          }
+        } catch (e) {}
+      });
+    }
+
+    function compressAndSavePhoto(file, key, imgId, hintId) {
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        const imgObj = new Image();
+        imgObj.onload = () => {
+          const maxW = 480;
+          const scale = Math.min(1, maxW / imgObj.width);
+          const canvas = document.createElement("canvas");
+          canvas.width = Math.round(imgObj.width * scale);
+          canvas.height = Math.round(imgObj.height * scale);
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(imgObj, 0, 0, canvas.width, canvas.height);
+          const compressed = canvas.toDataURL("image/jpeg", 0.72);
+          try {
+            localStorage.setItem(key, compressed);
+            loadProgressPhotosUI();
+            showToast("התמונה נשמרה באופן פרטי במכשיר שלך!");
+          } catch (err) {
+            showToast("הזיכרון המקומי מלא — נסה תמונה קטנה יותר");
+          }
+        };
+        imgObj.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function renderMeasurementsSummary() {
+      const el = document.getElementById("measurementsHistorySummary");
+      if (!el) return;
+      const list = state.measurements || [];
+      if (!list.length) {
+        el.textContent = "עדיין לא נרשמו מדידות היקפים.";
+        return;
+      }
+      const latest = list[list.length - 1];
+      const first = list[0];
+      const parts = [];
+      if (latest.weight) parts.push(`משקל: ${latest.weight} ק״ג`);
+      if (latest.waist) {
+        const diff = first.waist && list.length > 1 ? ` (${(latest.waist - first.waist > 0 ? "+" : "")}${(latest.waist - first.waist).toFixed(1)})` : "";
+        parts.push(`מותן: ${latest.waist} ס״מ${diff}`);
+      }
+      if (latest.chest) parts.push(`חזה: ${latest.chest} ס״מ`);
+      if (latest.arm) parts.push(`יד: ${latest.arm} ס״מ`);
+      el.textContent = `מדידה אחרונה (${latest.date}): ${parts.join(" · ")}`;
+    }
+
+    function initUltimateFeatures() {
+      // Read shared plan from URL query params if opened from WhatsApp link
+      try {
+        const params = new URLSearchParams(location.search);
+        const g = params.get("g"), goal = params.get("goal"), lvl = params.get("lvl"), day = parseInt(params.get("day") || "0", 10);
+        if (g === "male" || g === "female") {
+          state.gender = g;
+          if (goal && ["cut", "bulk", "cardio"].includes(goal)) state.goalMode = goal;
+          if (lvl && ["beginner", "intermediate", "advanced"].includes(lvl)) {
+            if (!state.profile) state.profile = {};
+            state.profile.level = lvl;
+          }
+          if (day >= 1 && day <= 5) state.activeDay = day;
+          state.onboarded = true;
+          saveState();
+          applyUserProfilePlan();
+          showToast("תוכנית משותפת נטענה בהצלחה!");
+        }
+      } catch (e) {}
+
+      // Workout Library Modal
+      const libModal = document.getElementById("workoutLibraryModal");
+      const openLib = () => {
+        if (!libModal) return;
+        const gf = document.getElementById("libGenderFilter");
+        if (gf) gf.value = state.gender === "female" ? "female" : "male";
+        renderWorkoutLibraryList();
+        libModal.classList.remove("hidden");
+        if (window.lucide) lucide.createIcons();
+      };
+      ["openWorkoutLibraryBtn", "openWorkoutLibraryWorkoutBtn"].forEach(id => {
+        const b = document.getElementById(id);
+        if (b) b.addEventListener("click", openLib);
+      });
+      const closeLib = document.getElementById("closeWorkoutLibraryBtn");
+      if (closeLib && libModal) closeLib.addEventListener("click", () => libModal.classList.add("hidden"));
+      ["libSearchInput", "libGenderFilter", "libLevelFilter", "libGoalFilter"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener(id === "libSearchInput" ? "input" : "change", renderWorkoutLibraryList);
+      });
+
+      // WhatsApp Plan Share
+      const waBtn = document.getElementById("sharePlanWhatsappBtn");
+      if (waBtn) waBtn.addEventListener("click", () => {
+        const base = location.href.split("?")[0];
+        const shareUrl = `${base}?g=${state.gender || "male"}&goal=${state.goalMode || "cut"}&lvl=${(state.profile && state.profile.level) || "intermediate"}&day=${state.activeDay || 1}`;
+        const labelG = state.gender === "female" ? "נשים" : "גברים";
+        const msg = `בוא/י להתאמן איתי ב-DAVID PRO! הכנתי לך תוכנית מותאמת (${labelG}): ${shareUrl}`;
+        window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, "_blank", "noopener,noreferrer");
+      });
+
+      // Express 30m Mode
+      const expBtn = document.getElementById("expressModeBtn");
+      const expBanner = document.getElementById("expressModeBanner");
+      if (expBtn && expBanner) {
+        expBtn.addEventListener("click", () => {
+          const active = !expBanner.classList.toggle("hidden");
+          expBtn.className = active
+            ? "inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-amber-500 border border-amber-600 text-xs font-black text-white active:scale-95 transition"
+            : "inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-amber-50 border border-amber-200 text-xs font-bold text-amber-800 hover:border-amber-400 active:scale-95 transition";
+          if (active) {
+            startRestTimer(45);
+            showToast("מצב אימון 30׳ הופעל! מנוחה 45 שנ׳ בין סופר-סטים");
+          }
+        });
+      }
+
+      // Measurements save
+      const saveMeasBtn = document.getElementById("saveMeasurementsBtn");
+      if (saveMeasBtn) saveMeasBtn.addEventListener("click", () => {
+        const w = parseFloat((document.getElementById("measWeight") || {}).value);
+        const waist = parseFloat((document.getElementById("measWaist") || {}).value);
+        const chest = parseFloat((document.getElementById("measChest") || {}).value);
+        const arm = parseFloat((document.getElementById("measArm") || {}).value);
+        if (!w && !waist && !chest && !arm) {
+          showToast("הזן לפחות מדד אחד לשמירה");
+          return;
+        }
+        if (!state.measurements) state.measurements = [];
+        state.measurements.push({
+          date: new Date().toLocaleDateString("he-IL"),
+          timestamp: Date.now(),
+          weight: w || null,
+          waist: waist || null,
+          chest: chest || null,
+          arm: arm || null
+        });
+        saveState();
+        renderMeasurementsSummary();
+        showToast("המדידות נשמרו בהצלחה!");
+      });
+
+      // Private progress photos
+      const bIn = document.getElementById("progressPhotoBeforeInput");
+      const aIn = document.getElementById("progressPhotoAfterInput");
+      if (bIn) bIn.addEventListener("change", e => compressAndSavePhoto(e.target.files[0], PHOTO_BEFORE_KEY, "progressPhotoBeforeImg", "progressPhotoBeforeHint"));
+      if (aIn) aIn.addEventListener("change", e => compressAndSavePhoto(e.target.files[0], PHOTO_AFTER_KEY, "progressPhotoAfterImg", "progressPhotoAfterHint"));
+
+      loadProgressPhotosUI();
+      renderMeasurementsSummary();
+      renderStreakCalendar();
+    }
+
     function updateLiveClock() {
       const timeEl = document.getElementById("liveClockTime");
       const dateEl = document.getElementById("liveClockDate");
@@ -5172,6 +6014,7 @@
     initNewFeatureListeners();
     renderGearCarousel();
     syncGearFromGoogleSheet();
+    initUltimateFeatures();
     renderWeeklyVolumeCard();
     renderHomeTab();
     renderWorkoutTab();
