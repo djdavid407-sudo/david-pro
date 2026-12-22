@@ -251,7 +251,8 @@
       <div class="max-w-md mx-auto px-4 py-1 flex items-center justify-between text-[11px] font-bold">
         <span id="liveClockDate" class="text-slate-600 truncate"></span>
         <div class="flex items-center gap-1.5 shrink-0" dir="ltr">
-          <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" aria-hidden="true"></span>
+          <span id="offlineStatusPill" class="hidden px-1.5 py-0.5 rounded-full bg-amber-100 border border-amber-300 text-[9px] font-black text-amber-800 whitespace-nowrap">אופליין · מקומי</span>
+          <span id="onlinePulseDot" class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" aria-hidden="true"></span>
           <i data-lucide="clock" class="w-3 h-3 text-sky-600"></i>
           <time id="liveClockTime" class="font-black text-sky-700 tracking-wider tabular-nums text-[12px]">--:--:--</time>
         </div>
@@ -392,133 +393,29 @@
       <!-- Recommended Training Gear (Distinct Designed Banner Carousel) -->
       <div class="cyber-card rounded-2xl border border-sky-200/80 p-4 space-y-3" id="recommendedGearCard">
         <div class="flex items-center justify-between gap-2">
-          <div class="flex items-center gap-2">
+          <div class="flex items-center gap-2 min-w-0">
             <div class="w-9 h-9 rounded-xl bg-amber-50 border border-amber-200 text-amber-600 flex items-center justify-center shrink-0">
               <i data-lucide="sparkles" class="w-4 h-4"></i>
             </div>
-            <div>
+            <div class="min-w-0">
               <h2 class="text-base font-black text-slate-900">ציוד נבחר לאימון</h2>
-              <div class="text-xs text-slate-500">החלק ימינה ושמאלה בין הבאנרים</div>
+              <div id="gearContextSubtitle" class="text-xs text-slate-500 truncate">החלק ימינה ושמאלה בין הבאנרים</div>
             </div>
           </div>
-          <span class="px-2.5 py-1 rounded-full bg-amber-50 border border-amber-200 text-[11px] font-black text-amber-700 shrink-0">AliExpress</span>
+          <span id="gearContextBadge" class="px-2.5 py-1 rounded-full bg-amber-50 border border-amber-200 text-[11px] font-black text-amber-700 shrink-0">AliExpress</span>
         </div>
 
-        <div class="flex gap-3 overflow-x-auto snap-x snap-mandatory snap-x-carousel pb-1.5 -mx-1 px-1">
-          <!-- Banner 1: Baseus Headphones (Audio Studio style) -->
-          <a href="https://s.click.aliexpress.com/e/_c4ND9jm9" target="_blank" rel="noopener noreferrer sponsored" class="snap-start shrink-0 w-[86%] sm:w-[70%] relative overflow-hidden rounded-3xl bg-gradient-to-br from-violet-900 via-indigo-900 to-slate-950 text-white p-4 border border-violet-400/35 shadow-lg flex flex-col justify-between gap-3 active:scale-[0.99] transition">
-            <i data-lucide="headphones" class="absolute -left-3 -bottom-3 w-24 h-24 text-violet-400/15 pointer-events-none"></i>
-            <div class="flex items-center justify-between gap-2 relative z-10">
-              <span class="px-2.5 py-0.5 rounded-full bg-violet-500/35 border border-violet-300/40 text-[11px] font-black text-violet-100">🔥 הכי נמכר · ANC 45dB</span>
-              <span class="text-sm font-black text-amber-300 tabular-nums">כ-₪153</span>
-            </div>
-            <div class="relative z-10 space-y-1">
-              <div class="text-base font-black leading-snug">אוזניות Baseus EH10 NC</div>
-              <div class="text-xs text-violet-100/90 leading-relaxed">ביטול רעשים היברידי שמשתיק את חדר הכושר ועד 80 שעות סוללה.</div>
-            </div>
-            <div class="relative z-10">
-              <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-amber-400 text-slate-950 text-xs font-black">צפה במוצר <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i></span>
-            </div>
-          </a>
-
-          <!-- Banner 2: POLVCDG Bone Conduction (Aqua Sport style) -->
-          <a href="https://s.click.aliexpress.com/e/_c44bhtov" target="_blank" rel="noopener noreferrer sponsored" class="snap-start shrink-0 w-[86%] sm:w-[70%] relative overflow-hidden rounded-3xl bg-gradient-to-tr from-slate-950 via-teal-900 to-cyan-700 text-white p-4 border border-cyan-300/35 shadow-lg flex flex-col justify-between gap-3 active:scale-[0.99] transition">
-            <i data-lucide="ear" class="absolute -left-3 -bottom-3 w-24 h-24 text-cyan-300/15 pointer-events-none"></i>
-            <div class="flex items-center justify-between gap-2 relative z-10">
-              <span class="px-2.5 py-0.5 rounded-full bg-cyan-400/25 border border-cyan-200/40 text-[11px] font-black text-cyan-100">💧 IPX8 · עמיד למים</span>
-              <span class="text-sm font-black text-emerald-300 tabular-nums">כ-₪92</span>
-            </div>
-            <div class="relative z-10 space-y-1">
-              <div class="text-base font-black leading-snug">אוזניות POLVCDG X9</div>
-              <div class="text-xs text-cyan-50/90 leading-relaxed">הולכת עצם + זיכרון MP3 מובנה לריצה, הליכון וזיעה מוגברת.</div>
-            </div>
-            <div class="relative z-10">
-              <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-white text-teal-950 text-xs font-black">בדוק מחיר <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i></span>
-            </div>
-          </a>
-
-          <!-- Banner 3: Magnetic Gym Bag (Clean Light-Blue Contrast Card) -->
-          <a href="https://s.click.aliexpress.com/e/_c3RuDpDR" target="_blank" rel="noopener noreferrer sponsored" class="snap-start shrink-0 w-[86%] sm:w-[70%] relative overflow-hidden rounded-3xl bg-gradient-to-l from-sky-600 via-blue-700 to-slate-900 text-white p-4 border border-sky-300/40 shadow-lg flex flex-col justify-between gap-3 active:scale-[0.99] transition">
-            <i data-lucide="briefcase" class="absolute -left-3 -bottom-3 w-24 h-24 text-white/10 pointer-events-none"></i>
-            <div class="flex items-center justify-between gap-2 relative z-10">
-              <span class="px-2.5 py-0.5 rounded-full bg-white/20 text-[11px] font-black">⭐ להיט בחדר כושר</span>
-              <span class="text-sm font-black text-sky-100 tabular-nums">כ-₪35</span>
-            </div>
-            <div class="relative z-10 space-y-1">
-              <div class="text-base font-black leading-snug">תיק מגנטי לבקבוק וציוד אישי</div>
-              <div class="text-xs text-sky-50/95 leading-relaxed">נצמד למכשיר ושומר טלפון, בקבוק ומפתחות נקיים ובהישג יד.</div>
-            </div>
-            <div class="relative z-10">
-              <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-emerald-400 text-slate-950 text-xs font-black">לרכישה מהירה <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i></span>
-            </div>
-          </a>
-
-          <!-- Banner 4: Workout Gloves (Emerald Grip Card) -->
-          <a href="https://s.click.aliexpress.com/e/_c3ru8DjF" target="_blank" rel="noopener noreferrer sponsored" class="snap-start shrink-0 w-[86%] sm:w-[70%] relative overflow-hidden rounded-3xl bg-gradient-to-br from-emerald-800 via-green-900 to-slate-950 text-white p-4 border border-emerald-400/35 shadow-lg flex flex-col justify-between gap-3 active:scale-[0.99] transition">
-            <i data-lucide="hand" class="absolute -left-3 -bottom-3 w-24 h-24 text-emerald-300/15 pointer-events-none"></i>
-            <div class="flex items-center justify-between gap-2 relative z-10">
-              <span class="px-2.5 py-0.5 rounded-full bg-emerald-400/25 border border-emerald-300/40 text-[11px] font-black text-emerald-100">💪 אחיזה יציבה</span>
-              <span class="text-sm font-black text-emerald-300 tabular-nums">כ-₪13</span>
-            </div>
-            <div class="relative z-10 space-y-1">
-              <div class="text-base font-black leading-snug">כפפות אימון מקצועיות</div>
-              <div class="text-xs text-emerald-50/90 leading-relaxed">מגנות על כף היד משחיקה ומשפרות שליטה במשקלים כבדים.</div>
-            </div>
-            <div class="relative z-10">
-              <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-white text-emerald-950 text-xs font-black">למוצר <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i></span>
-            </div>
-          </a>
-
-          <!-- Banner 5: Training Shirt (Minimal Dark Graphite Card) -->
-          <a href="https://s.click.aliexpress.com/e/_c3bZNwqH" target="_blank" rel="noopener noreferrer sponsored" class="snap-start shrink-0 w-[86%] sm:w-[70%] relative overflow-hidden rounded-3xl bg-gradient-to-bl from-zinc-800 via-slate-900 to-indigo-950 text-white p-4 border border-indigo-300/30 shadow-lg flex flex-col justify-between gap-3 active:scale-[0.99] transition">
-            <i data-lucide="shirt" class="absolute -left-3 -bottom-3 w-24 h-24 text-indigo-300/15 pointer-events-none"></i>
-            <div class="flex items-center justify-between gap-2 relative z-10">
-              <span class="px-2.5 py-0.5 rounded-full bg-indigo-500/30 border border-indigo-300/35 text-[11px] font-black text-indigo-100">סטייל ספורטיבי</span>
-              <span class="text-sm font-black text-indigo-200 tabular-nums">כ-₪30</span>
-            </div>
-            <div class="relative z-10 space-y-1">
-              <div class="text-base font-black leading-snug">חולצת אימון מכופתרת</div>
-              <div class="text-xs text-slate-200 leading-relaxed">בד נושם, גזרה מחמיאה ונוחות מלאה לכל סוגי האימונים.</div>
-            </div>
-            <div class="relative z-10">
-              <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-indigo-400 text-slate-950 text-xs font-black">צפה בדגם <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i></span>
-            </div>
-          </a>
-
-          <!-- Banner 6: Water Bottle (Ocean Refresh Card) -->
-          <a href="https://s.click.aliexpress.com/e/_c45CA6QN" target="_blank" rel="noopener noreferrer sponsored" class="snap-start shrink-0 w-[86%] sm:w-[70%] relative overflow-hidden rounded-3xl bg-gradient-to-l from-cyan-600 via-sky-700 to-slate-950 text-white p-4 border border-cyan-300/40 shadow-lg flex flex-col justify-between gap-3 active:scale-[0.99] transition">
-            <i data-lucide="droplets" class="absolute -left-3 -bottom-3 w-24 h-24 text-cyan-200/15 pointer-events-none"></i>
-            <div class="flex items-center justify-between gap-2 relative z-10">
-              <span class="px-2.5 py-0.5 rounded-full bg-white/20 text-[11px] font-black">💧 חובה בכל סט</span>
-              <span class="text-sm font-black text-cyan-100 tabular-nums">כ-₪23</span>
-            </div>
-            <div class="relative z-10 space-y-1">
-              <div class="text-base font-black leading-snug">בקבוק מים לאימון</div>
-              <div class="text-xs text-cyan-50/95 leading-relaxed">נוח לנשיאה, קל לניקוי ועוזר לעמוד ביעד השתייה היומי.</div>
-            </div>
-            <div class="relative z-10">
-              <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-white text-sky-950 text-xs font-black">לפרטים <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i></span>
-            </div>
-          </a>
-
-          <!-- Banner 7: Massage Roller (Warm Coral Recovery Card) -->
-          <a href="https://s.click.aliexpress.com/e/_c4Nbuh77" target="_blank" rel="noopener noreferrer sponsored" class="snap-start shrink-0 w-[86%] sm:w-[70%] relative overflow-hidden rounded-3xl bg-gradient-to-br from-rose-700 via-pink-800 to-slate-950 text-white p-4 border border-rose-300/35 shadow-lg flex flex-col justify-between gap-3 active:scale-[0.99] transition">
-            <i data-lucide="activity" class="absolute -left-3 -bottom-3 w-24 h-24 text-rose-300/15 pointer-events-none"></i>
-            <div class="flex items-center justify-between gap-2 relative z-10">
-              <span class="px-2.5 py-0.5 rounded-full bg-rose-400/25 border border-rose-200/40 text-[11px] font-black text-rose-100">🧘 התאוששות מהירה</span>
-              <span class="text-sm font-black text-rose-200 tabular-nums">כ-₪36</span>
-            </div>
-            <div class="relative z-10 space-y-1">
-              <div class="text-base font-black leading-snug">גלגלת עיסוי לשרירים</div>
-              <div class="text-xs text-rose-50/90 leading-relaxed">משחררת מתחים ומפחיתה כאבי שרירים אחרי אימון רגליים וגב.</div>
-            </div>
-            <div class="relative z-10">
-              <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-rose-300 text-rose-950 text-xs font-black">צפה במוצר <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i></span>
-            </div>
-          </a>
+        <div id="gearFilterBar" class="flex items-center gap-1.5 overflow-x-auto snap-x-carousel pb-0.5">
+          <button type="button" data-gear-cat="all" class="gear-filter-btn shrink-0 px-2.5 py-1 rounded-full text-[11px] font-black border bg-sky-600 text-white border-sky-600 transition">הכל</button>
+          <button type="button" data-gear-cat="audio" class="gear-filter-btn shrink-0 px-2.5 py-1 rounded-full text-[11px] font-bold border bg-sky-50 text-slate-700 border-sky-200 transition">אוזניות</button>
+          <button type="button" data-gear-cat="strength" class="gear-filter-btn shrink-0 px-2.5 py-1 rounded-full text-[11px] font-bold border bg-sky-50 text-slate-700 border-sky-200 transition">כוח ואחיזה</button>
+          <button type="button" data-gear-cat="female" class="gear-filter-btn shrink-0 px-2.5 py-1 rounded-full text-[11px] font-bold border bg-sky-50 text-slate-700 border-sky-200 transition">נשים וישבן</button>
+          <button type="button" data-gear-cat="recovery" class="gear-filter-btn shrink-0 px-2.5 py-1 rounded-full text-[11px] font-bold border bg-sky-50 text-slate-700 border-sky-200 transition">התאוששות</button>
+          <button type="button" data-gear-cat="essentials" class="gear-filter-btn shrink-0 px-2.5 py-1 rounded-full text-[11px] font-bold border bg-sky-50 text-slate-700 border-sky-200 transition">כללי</button>
         </div>
+        <div id="gearCarouselTrack" class="flex gap-3 overflow-x-auto snap-x snap-mandatory snap-x-carousel pb-1.5 -mx-1 px-1"></div>
 
-        <div class="text-[11px] text-slate-400 text-center pt-0.5">קישורי שותפים של AliExpress · המחירים עשויים להשתנות באתר</div>
+        <div class="text-[11px] text-slate-400 text-center pt-0.5">קישורי שותפים AliExpress · <span id="gearSyncStatus">מוכן לסנכרון חי</span></div>
       </div>
 
       <!-- PWA Install Banner -->
@@ -572,6 +469,10 @@
               <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5"></i>
               <span id="editExercisesBtnLabel">עריכת תרגילים</span>
             </button>
+            <button id="openPlateCalcBtn" type="button" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-indigo-50 border border-indigo-200 text-xs font-bold text-indigo-700 hover:border-indigo-400 active:scale-95 transition">
+              <i data-lucide="disc" class="w-3.5 h-3.5"></i>
+              <span>מחשבון צלחות</span>
+            </button>
             <button id="resetDayExercisesBtn" class="hidden inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-slate-100 border border-slate-200 text-xs font-bold text-slate-600 hover:text-slate-900 transition">
               <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
               <span>שחזר ברירת מחדל</span>
@@ -597,10 +498,47 @@
         </p>
       </div>
 
-      <!-- Warmup Tip -->
-      <div class="rounded-2xl bg-sky-50/80 border border-sky-200 px-3.5 py-2.5 flex items-center gap-2.5">
-        <i data-lucide="flame" class="w-4 h-4 text-sky-600 shrink-0"></i>
-        <p class="text-xs text-slate-700 leading-snug">לפני התחלת כל תרגיל, מומלץ לבצע סט חימום ייעודי עם משקל קל ובטווח תנועה מלא.</p>
+      <!-- Smart Muscle Recovery Alert Banner -->
+      <div id="recoveryAlertBanner" class="hidden rounded-2xl bg-rose-50/95 border border-rose-200 p-3 flex items-center justify-between gap-2.5">
+        <div class="flex items-start gap-2 min-w-0">
+          <i data-lucide="alert-triangle" class="w-4 h-4 text-rose-600 shrink-0 mt-0.5"></i>
+          <div class="min-w-0">
+            <div class="text-xs font-black text-rose-900">השריר עדיין בהתאוששות</div>
+            <div id="recoveryAlertText" class="text-[11px] text-rose-800 leading-snug"></div>
+          </div>
+        </div>
+        <button id="switchFreshestDayBtn" type="button" class="shrink-0 px-2.5 py-1.5 rounded-xl bg-rose-600 text-white text-[10px] font-black whitespace-nowrap active:scale-95 transition">עבור ליום מוכן</button>
+      </div>
+
+            <!-- Targeted Warmup & Cooldown Card -->
+      <div id="warmupCooldownCard" class="cyber-card rounded-2xl border border-sky-200/80 p-3.5 space-y-2.5">
+        <div class="flex items-center justify-between gap-2">
+          <button id="warmupToggleBtn" type="button" class="flex items-center gap-2 text-right min-w-0 flex-1">
+            <div class="w-8 h-8 rounded-xl bg-orange-50 border border-orange-200 text-orange-600 flex items-center justify-center shrink-0">
+              <i data-lucide="flame" class="w-4 h-4"></i>
+            </div>
+            <div class="min-w-0">
+              <div class="text-xs font-black text-slate-900 truncate">חימום וקירור ממוקד ליום זה</div>
+              <div id="warmupProgressLabel" class="text-[11px] text-slate-500">3 דק׳ חימום · 3 מתיחות סיום</div>
+            </div>
+          </button>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button id="warmupTimerBtn" type="button" class="px-2.5 py-1.5 rounded-xl bg-orange-500 text-white text-[11px] font-black tabular-nums active:scale-95 transition">3:00 חימום</button>
+            <button id="warmupChevronBtn" type="button" class="p-1.5 rounded-lg bg-sky-50 border border-sky-200 text-slate-600" aria-label="פתח או סגור חימום">
+              <i id="warmupChevronIcon" data-lucide="chevron-down" class="w-3.5 h-3.5 transition-transform"></i>
+            </button>
+          </div>
+        </div>
+        <div id="warmupCooldownBody" class="hidden pt-2 border-t border-sky-100 space-y-2.5 text-xs">
+          <div>
+            <div class="text-[11px] font-black text-orange-700 mb-1.5">🔥 לפני האימון (חימום דינמי)</div>
+            <div id="warmupList" class="space-y-1.5"></div>
+          </div>
+          <div>
+            <div class="text-[11px] font-black text-sky-700 mb-1.5">🧘 אחרי האימון (קירור ומתיחות)</div>
+            <div id="cooldownList" class="space-y-1.5"></div>
+          </div>
+        </div>
       </div>
 
       <!-- Exercises List -->
@@ -808,6 +746,13 @@
           </div>
         </div>
         <div id="heatmapSummaryLine" class="text-[11px] font-semibold text-slate-600 text-center">כל קבוצות השריר מוכנות לאימון!</div>
+        <div id="heatmapRecoveryGear" class="hidden pt-2 border-t border-sky-100 flex items-center justify-between gap-2">
+          <span class="text-[11px] font-bold text-rose-600">שרירים בהתאוששות?</span>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <a href="https://s.click.aliexpress.com/e/_c2x9UIWO" target="_blank" rel="noopener noreferrer sponsored" class="px-2.5 py-1 rounded-lg bg-rose-50 border border-rose-200 text-[10px] font-black text-rose-700">אקדח עיסוי</a>
+            <a href="https://s.click.aliexpress.com/e/_c4Nbuh77" target="_blank" rel="noopener noreferrer sponsored" class="px-2.5 py-1 rounded-lg bg-amber-50 border border-amber-200 text-[10px] font-black text-amber-700">גלגלת עיסוי</a>
+          </div>
+        </div>
       </div>
 
       <!-- Achievements / Gamification Badges -->
@@ -822,7 +767,33 @@
         <div id="achievementsGrid" class="grid grid-cols-2 gap-2 text-xs"></div>
       </div>
 
-      <!-- Personal Records Breakdown Card -->
+      <!-- Weekly Volume Load Comparison Card -->
+      <div class="rounded-2xl cyber-card border border-sky-200/80 p-4 space-y-2.5" id="weeklyVolumeCard">
+        <div class="flex items-center justify-between gap-2">
+          <h3 class="text-sm font-bold text-slate-900 flex items-center gap-1.5">
+            <i data-lucide="bar-chart-3" class="w-4 h-4 text-sky-600"></i>
+            <span>נפח עבודה שבועי (Volume Load)</span>
+          </h3>
+          <span id="weeklyVolumeDeltaBadge" class="text-[11px] font-black px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 border border-slate-200 tabular-nums">0%</span>
+        </div>
+        <div class="grid grid-cols-3 gap-2 text-center">
+          <div class="rounded-xl bg-sky-50 border border-sky-200 p-2">
+            <div class="text-[10px] text-slate-500 font-semibold">7 ימים אחרונים</div>
+            <div id="weeklyVolCurrent" class="text-sm font-black text-sky-700 tabular-nums mt-0.5">0 ק״ג</div>
+          </div>
+          <div class="rounded-xl bg-slate-50 border border-slate-200 p-2">
+            <div class="text-[10px] text-slate-500 font-semibold">שבוע קודם</div>
+            <div id="weeklyVolPrev" class="text-sm font-black text-slate-700 tabular-nums mt-0.5">0 ק״ג</div>
+          </div>
+          <div class="rounded-xl bg-emerald-50 border border-emerald-200 p-2">
+            <div class="text-[10px] text-slate-500 font-semibold">אימונים השבוע</div>
+            <div id="weeklyWorkoutsCount" class="text-sm font-black text-emerald-700 tabular-nums mt-0.5">0</div>
+          </div>
+        </div>
+        <p id="weeklyVolInsight" class="text-[11px] text-slate-500 leading-snug text-center">שמור אימונים כדי לעקוב אחרי עומס העבודה השבועי שלך.</p>
+      </div>
+
+            <!-- Personal Records Breakdown Card -->
       <div class="rounded-2xl cyber-card border border-amber-200/80 p-4 space-y-3" id="personalRecordsCard">
         <div class="flex items-center justify-between">
           <h3 class="text-sm font-bold text-slate-900 flex items-center gap-1.5">
@@ -1144,10 +1115,63 @@
         <button id="restMinus15Btn" class="py-2 rounded-xl bg-sky-50 border border-sky-200 text-xs font-extrabold text-sky-700">-15 שנ׳</button>
         <button id="restPlus15Btn" class="py-2 rounded-xl bg-sky-50 border border-sky-200 text-xs font-extrabold text-sky-700">+15 שנ׳</button>
       </div>
+      <div class="grid grid-cols-2 gap-2">
+        <button id="restSoundToggleBtn" type="button" class="py-1.5 px-2 rounded-xl border text-[11px] font-bold flex items-center justify-center gap-1 transition bg-emerald-50 border-emerald-300 text-emerald-700">
+          <i data-lucide="volume-2" class="w-3.5 h-3.5"></i>
+          <span id="restSoundToggleLabel">צליל פעיל</span>
+        </button>
+        <button id="restVoiceToggleBtn" type="button" class="py-1.5 px-2 rounded-xl border text-[11px] font-bold flex items-center justify-center gap-1 transition bg-sky-50 border-sky-300 text-sky-700">
+          <i data-lucide="mic" class="w-3.5 h-3.5"></i>
+          <span id="restVoiceToggleLabel">חיווי קולי פעיל</span>
+        </button>
+      </div>
       <div class="flex gap-2 pt-1">
         <button id="restStopBtn" class="flex-1 py-2.5 rounded-xl bg-rose-500/20 text-rose-700 font-bold text-xs">עצור</button>
         <button id="restCloseBtn" class="flex-1 py-2.5 rounded-xl bg-slate-100 text-slate-700 font-bold text-xs">סגור</button>
       </div>
+    </div>
+  </div>
+
+  <!-- Plate Calculator Modal -->
+  <div id="plateCalcModal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-sm rounded-3xl cyber-card border border-indigo-200 p-5 space-y-4 shadow-2xl">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <div class="w-9 h-9 rounded-xl bg-indigo-50 border border-indigo-200 text-indigo-600 flex items-center justify-center">
+            <i data-lucide="disc" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h3 class="text-base font-black text-slate-900">מחשבון צלחות למוט</h3>
+            <p class="text-[11px] text-slate-500">חישוב מדויק לכל צד של המוט</p>
+          </div>
+        </div>
+        <button id="plateCalcCloseBtn" type="button" class="p-1.5 rounded-xl bg-slate-100 text-slate-600" aria-label="סגור">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <div class="space-y-2">
+        <label class="text-xs font-bold text-slate-700 block">משקל יעד כולל (ק״ג)</label>
+        <div class="flex items-center gap-1.5">
+          <button type="button" data-plate-delta="-5" class="plate-delta px-2.5 py-2 rounded-xl bg-slate-100 border border-slate-200 text-xs font-black text-slate-700">-5</button>
+          <button type="button" data-plate-delta="-2.5" class="plate-delta px-2 py-2 rounded-xl bg-slate-100 border border-slate-200 text-[11px] font-black text-slate-700">-2.5</button>
+          <input id="plateTargetInput" type="number" step="0.5" min="0" value="60" class="flex-1 min-w-0 text-center text-xl font-black tabular-nums rounded-xl border border-indigo-300 bg-white py-1.5 text-slate-900 focus:outline-none focus:border-indigo-500" />
+          <button type="button" data-plate-delta="2.5" class="plate-delta px-2 py-2 rounded-xl bg-indigo-50 border border-indigo-200 text-[11px] font-black text-indigo-700">+2.5</button>
+          <button type="button" data-plate-delta="5" class="plate-delta px-2.5 py-2 rounded-xl bg-indigo-50 border border-indigo-200 text-xs font-black text-indigo-700">+5</button>
+        </div>
+      </div>
+
+      <div class="space-y-1.5">
+        <label class="text-xs font-bold text-slate-700 block">משקל המוט</label>
+        <div class="grid grid-cols-4 gap-1.5" id="plateBarSelectGroup">
+          <button type="button" data-bar="20" class="plate-bar-btn py-1.5 rounded-xl border text-[11px] font-black bg-indigo-600 text-white border-indigo-600">20 ק״ג</button>
+          <button type="button" data-bar="15" class="plate-bar-btn py-1.5 rounded-xl border text-[11px] font-bold bg-slate-50 text-slate-700 border-slate-200">15 ק״ג</button>
+          <button type="button" data-bar="10" class="plate-bar-btn py-1.5 rounded-xl border text-[11px] font-bold bg-slate-50 text-slate-700 border-slate-200">10 EZ</button>
+          <button type="button" data-bar="0" class="plate-bar-btn py-1.5 rounded-xl border text-[11px] font-bold bg-slate-50 text-slate-700 border-slate-200">ללא מוט</button>
+        </div>
+      </div>
+
+      <div id="plateCalcResult" class="rounded-2xl bg-slate-50 border border-slate-200 p-3.5 space-y-2.5 min-h-[100px] flex flex-col justify-center"></div>
     </div>
   </div>
 
@@ -1685,6 +1709,7 @@
       treadmillHistory: [],
       bodyMetrics: [],
       goalMode: "cut",
+      timerPrefs: { sound: true, voice: true },
       appleHealth: { shortcutName: "DAVID PRO", duration: 60 },
       dailyHealth: { steps: 0, sleep: 0, water: 0, meals: [] }
     };
@@ -2118,6 +2143,9 @@
     }
 
     function renderWorkoutTab() {
+      if (typeof renderWarmupCooldown === "function") renderWarmupCooldown();
+      if (typeof updateRecoveryAlertBanner === "function") updateRecoveryAlertBanner();
+      if (typeof renderGearCarousel === "function") renderGearCarousel();
       renderDaySelector();
       const dayObj = WORKOUT_PLAN.find(d => d.day === state.activeDay);
       document.getElementById("dayBadge").textContent = `יום ${dayObj.day} מתוך 5`;
@@ -2715,18 +2743,64 @@
     let restInterval = null;
     let restSecondsLeft = 90;
 
+    function getTimerPrefs() {
+      if (!state.timerPrefs) state.timerPrefs = { sound: true, voice: true };
+      return state.timerPrefs;
+    }
+
     function playBeep() {
+      const prefs = getTimerPrefs();
+      if (!prefs.sound) return;
       try {
         const ctx = new (window.AudioContext || window.webkitAudioContext)();
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.frequency.value = 880;
-        gain.gain.setValueAtTime(0.15, ctx.currentTime);
-        osc.start();
-        osc.stop(ctx.currentTime + 0.25);
+        const notes = [880, 1175, 1320];
+        notes.forEach((freq, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "triangle";
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          const t = ctx.currentTime + idx * 0.14;
+          osc.frequency.setValueAtTime(freq, t);
+          gain.gain.setValueAtTime(0.001, t);
+          gain.gain.linearRampToValueAtTime(0.18, t + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.001, t + 0.22);
+          osc.start(t);
+          osc.stop(t + 0.24);
+        });
       } catch (e) {}
+    }
+
+    function speakRestDone() {
+      const prefs = getTimerPrefs();
+      if (!prefs.voice || !("speechSynthesis" in window)) return;
+      try {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance("זמן המנוחה הסתיים, בהצלחה בסט הבא!");
+        utter.lang = "he-IL";
+        utter.rate = 1.05;
+        window.speechSynthesis.speak(utter);
+      } catch (e) {}
+    }
+
+    function updateTimerPrefsUI() {
+      const prefs = getTimerPrefs();
+      const sBtn = document.getElementById("restSoundToggleBtn");
+      const sLbl = document.getElementById("restSoundToggleLabel");
+      const vBtn = document.getElementById("restVoiceToggleBtn");
+      const vLbl = document.getElementById("restVoiceToggleLabel");
+      if (sBtn && sLbl) {
+        sBtn.className = prefs.sound
+          ? "py-1.5 px-2 rounded-xl border text-[11px] font-bold flex items-center justify-center gap-1 transition bg-emerald-50 border-emerald-300 text-emerald-700"
+          : "py-1.5 px-2 rounded-xl border text-[11px] font-bold flex items-center justify-center gap-1 transition bg-slate-50 border-slate-200 text-slate-400";
+        sLbl.textContent = prefs.sound ? "צליל פעיל" : "צליל כבוי";
+      }
+      if (vBtn && vLbl) {
+        vBtn.className = prefs.voice
+          ? "py-1.5 px-2 rounded-xl border text-[11px] font-bold flex items-center justify-center gap-1 transition bg-sky-50 border-sky-300 text-sky-700"
+          : "py-1.5 px-2 rounded-xl border text-[11px] font-bold flex items-center justify-center gap-1 transition bg-slate-50 border-slate-200 text-slate-400";
+        vLbl.textContent = prefs.voice ? "חיווי קולי פעיל" : "קול כבוי";
+      }
     }
 
     function updateTimerUI() {
@@ -2754,6 +2828,7 @@
           clearInterval(restInterval);
           restInterval = null;
           playBeep();
+          speakRestDone();
           try { if (navigator.vibrate) navigator.vibrate([200, 100, 200]); } catch (e) {}
           showToast("המנוחה הסתיימה — קדימה לסט הבא!");
         }
@@ -2873,6 +2948,7 @@
     // 9. PROGRESS & CHARTS TAB
     // ==========================================
     function renderProgressTab() {
+      if (typeof renderWeeklyVolumeCard === "function") renderWeeklyVolumeCard();
       document.getElementById("statTotalWorkouts").textContent = state.history.length;
       const totalVol = state.history.reduce((sum, h) => sum + (h.volume || 0), 0);
       document.getElementById("statTotalVolume").textContent = totalVol.toLocaleString("he-IL");
@@ -3082,6 +3158,7 @@
     }
 
     function renderHomeTab() {
+      if (typeof renderGearCarousel === "function") renderGearCarousel();
       const daysGrid = document.getElementById("homeDaysGrid");
       const doneDays = new Set(state.history.map(h => h.day));
       daysGrid.innerHTML = WORKOUT_PLAN.map(d => {
@@ -4269,6 +4346,803 @@
       }, "image/png");
     });
 
+    // ==========================================
+    // CONTEXTUAL GEAR CAROUSEL (12 ITEMS)
+    // ==========================================
+    const GEAR_CATALOG = [
+      {
+        id: "baseus_eh10",
+        url: "https://s.click.aliexpress.com/e/_c4ND9jm9",
+        sponsored: true,
+        badge: "🔥 הכי נמכר · ANC 45dB",
+        price: "כ-₪153",
+        title: "אוזניות Baseus EH10 NC",
+        desc: "ביטול רעשים היברידי שמשתיק את חדר הכושר ועד 80 שעות סוללה.",
+        icon: "headphones",
+        bg: "from-slate-900 via-violet-950 to-indigo-900",
+        border: "border-violet-400/30",
+        iconColor: "text-violet-400/15",
+        badgeClass: "bg-violet-500/35 border-violet-300/40 text-violet-100",
+        priceClass: "text-amber-300",
+        descClass: "text-violet-100/90",
+        ctaClass: "bg-amber-400 text-slate-950",
+        tags: ["all", "cardio", "male", "female"]
+      },
+      {
+        id: "polvcdg_x9",
+        url: "https://s.click.aliexpress.com/e/_c44bhtov",
+        sponsored: true,
+        badge: "💧 עמיד IPX8 · MP3 מובנה",
+        price: "כ-₪92",
+        title: "אוזניות POLVCDG X9",
+        desc: "הולכת עצם קלילה לריצה, אימוני כוח ושחייה בלי לאטום את האוזן.",
+        icon: "waves",
+        bg: "from-cyan-950 via-teal-900 to-sky-900",
+        border: "border-cyan-400/30",
+        iconColor: "text-cyan-300/15",
+        badgeClass: "bg-cyan-400/25 border-cyan-200/40 text-cyan-100",
+        priceClass: "text-cyan-200",
+        descClass: "text-cyan-50/90",
+        ctaClass: "bg-cyan-300 text-slate-950",
+        tags: ["all", "cardio"]
+      },
+      {
+        id: "booty_bands",
+        url: "https://s.click.aliexpress.com/e/_c4dDJyno",
+        sponsored: true,
+        badge: "🍑 מומלץ לישבן ורגליים",
+        price: "החל מ-$1",
+        title: "גומיות בד לישבן וירכיים",
+        desc: "התנגדות יציבה שלא מתגלגלת בחימום, סקוואט ותרגילי ישבן.",
+        icon: "infinity",
+        bg: "from-fuchsia-950 via-pink-900 to-rose-900",
+        border: "border-pink-400/35",
+        iconColor: "text-pink-300/20",
+        badgeClass: "bg-pink-400/25 border-pink-200/40 text-pink-100",
+        priceClass: "text-pink-200",
+        descClass: "text-pink-50/90",
+        ctaClass: "bg-pink-300 text-slate-950",
+        tags: ["female", "legs", "glutes"]
+      },
+      {
+        id: "squat_pad",
+        url: "https://s.click.aliexpress.com/e/_c4sRw8sK",
+        sponsored: true,
+        badge: "🛡️ נוחות למוט כבד",
+        price: "כ-₪17–₪39",
+        title: "כרית ספוג לסקוואט והיפ-טרסט",
+        desc: "ריפוד עבה שמגן על האגן והכתפיים בזמן היפ-טרסט וסקוואטים.",
+        icon: "shield",
+        bg: "from-rose-950 via-purple-950 to-slate-900",
+        border: "border-rose-400/30",
+        iconColor: "text-rose-300/15",
+        badgeClass: "bg-rose-400/25 border-rose-200/40 text-rose-100",
+        priceClass: "text-rose-200",
+        descClass: "text-rose-50/90",
+        ctaClass: "bg-rose-300 text-slate-950",
+        tags: ["female", "legs", "glutes"]
+      },
+      {
+        id: "lifting_straps",
+        url: "https://s.click.aliexpress.com/e/_c4Fsi5BU",
+        sponsored: true,
+        badge: "🏋️ אחיזה לשיאים אישיים",
+        price: "כ-₪23–₪52",
+        title: "רצועות אחיזה למוט (Straps)",
+        desc: "מונעות החלקה בדדליפט, חתירות ומתח כדי להרים יותר משקל.",
+        icon: "anchor",
+        bg: "from-slate-900 via-zinc-900 to-slate-950",
+        border: "border-amber-400/35",
+        iconColor: "text-amber-300/15",
+        badgeClass: "bg-amber-400/25 border-amber-200/40 text-amber-100",
+        priceClass: "text-amber-300",
+        descClass: "text-slate-200",
+        ctaClass: "bg-amber-400 text-slate-950",
+        tags: ["male", "back", "pull"]
+      },
+      {
+        id: "wrist_wraps",
+        url: "https://s.click.aliexpress.com/e/_c4ekZH6a",
+        sponsored: true,
+        badge: "💪 תמיכה בלחיצות",
+        price: "החל מ-$1.19",
+        title: "רצועות לשורש כף היד",
+        desc: "יציבות וביטחון בלחיצות חזה, כתפיים ותרגילי ידיים כבדים.",
+        icon: "grip-horizontal",
+        bg: "from-blue-950 via-indigo-950 to-slate-900",
+        border: "border-blue-400/30",
+        iconColor: "text-blue-300/15",
+        badgeClass: "bg-blue-400/25 border-blue-200/40 text-blue-100",
+        priceClass: "text-blue-200",
+        descClass: "text-blue-50/90",
+        ctaClass: "bg-blue-300 text-slate-950",
+        tags: ["male", "chest", "shoulders", "arms"]
+      },
+      {
+        id: "massage_gun",
+        url: "https://s.click.aliexpress.com/e/_c2x9UIWO",
+        sponsored: true,
+        badge: "⚡ התאוששות ממוקדת",
+        price: "מגוון דגמים",
+        title: "אקדח עיסוי מיני נטען",
+        desc: "מושלם לשחרור שרירים תפוסים אחרי אימונים אינטנסיביים.",
+        icon: "zap",
+        bg: "from-emerald-950 via-teal-950 to-slate-900",
+        border: "border-emerald-400/30",
+        iconColor: "text-emerald-300/15",
+        badgeClass: "bg-emerald-400/25 border-emerald-200/40 text-emerald-100",
+        priceClass: "text-emerald-300",
+        descClass: "text-emerald-50/90",
+        ctaClass: "bg-emerald-300 text-slate-950",
+        tags: ["recovery", "legs", "back"]
+      },
+      {
+        id: "magnetic_bag",
+        url: "https://s.click.aliexpress.com/e/_c3RuDpDR",
+        sponsored: true,
+        badge: "🧲 גאדג׳ט חכם למכון",
+        price: "כ-₪35",
+        title: "תיק מגנטי לבקבוק וציוד",
+        desc: "נצמד ישירות למכשירי הכושר ושומר על טלפון, מפתחות ובקבוק.",
+        icon: "magnet",
+        bg: "from-slate-900 via-sky-950 to-blue-900",
+        border: "border-sky-400/30",
+        iconColor: "text-sky-300/15",
+        badgeClass: "bg-sky-400/25 border-sky-200/40 text-sky-100",
+        priceClass: "text-sky-200",
+        descClass: "text-sky-50/90",
+        ctaClass: "bg-sky-300 text-slate-950",
+        tags: ["all"]
+      },
+      {
+        id: "gloves",
+        url: "https://s.click.aliexpress.com/e/_c3ru8DjF",
+        sponsored: true,
+        badge: "🧤 הגנה לידיים",
+        price: "כ-₪13",
+        title: "כפפות אימון מונעות החלקה",
+        desc: "אחיזה בטוחה ושמירה על כפות הידיים באימוני משקולות.",
+        icon: "hand",
+        bg: "from-emerald-950 via-green-900 to-teal-900",
+        border: "border-emerald-400/30",
+        iconColor: "text-emerald-300/15",
+        badgeClass: "bg-emerald-400/25 border-emerald-200/40 text-emerald-100",
+        priceClass: "text-emerald-200",
+        descClass: "text-emerald-50/90",
+        ctaClass: "bg-emerald-300 text-slate-950",
+        tags: ["all", "back", "chest"]
+      },
+      {
+        id: "shirt",
+        url: "https://s.click.aliexpress.com/e/_c3bZNwqH",
+        sponsored: true,
+        badge: "👕 ביגוד אימון נושם",
+        price: "כ-₪30",
+        title: "חולצת אימון מכופתרת",
+        desc: "גזרה אתלטית נוחה ומראה נקי לאימון או ליום שאחרי.",
+        icon: "shirt",
+        bg: "from-slate-800 via-slate-900 to-sky-950",
+        border: "border-slate-400/30",
+        iconColor: "text-slate-300/15",
+        badgeClass: "bg-white/15 border-white/25 text-white",
+        priceClass: "text-amber-300",
+        descClass: "text-slate-200",
+        ctaClass: "bg-white text-slate-900",
+        tags: ["male"]
+      },
+      {
+        id: "bottle",
+        url: "https://s.click.aliexpress.com/e/_c45CA6QN",
+        sponsored: true,
+        badge: "💧 הידרציה לאימון",
+        price: "כ-₪23",
+        title: "בקבוק מים לאימון",
+        desc: "נפח נוח, סגירה אטומה ועמיד לשימוש יומיומי במכון.",
+        icon: "cup-soda",
+        bg: "from-sky-950 via-blue-900 to-cyan-900",
+        border: "border-sky-300/30",
+        iconColor: "text-sky-200/15",
+        badgeClass: "bg-sky-400/25 border-sky-200/40 text-sky-100",
+        priceClass: "text-sky-200",
+        descClass: "text-sky-50/90",
+        ctaClass: "bg-sky-300 text-slate-950",
+        tags: ["all", "cardio"]
+      },
+      {
+        id: "foam_roller",
+        url: "https://s.click.aliexpress.com/e/_c4Nbuh77",
+        sponsored: true,
+        badge: "🧘 התאוששות מהירה",
+        price: "כ-₪36",
+        title: "גלגלת עיסוי לשרירים",
+        desc: "משחררת מתחים ומפחיתה כאבי שרירים אחרי אימון רגליים וגב.",
+        icon: "activity",
+        bg: "from-rose-950 via-red-900 to-orange-950",
+        border: "border-rose-400/30",
+        iconColor: "text-rose-300/15",
+        badgeClass: "bg-rose-400/25 border-rose-200/40 text-rose-100",
+        priceClass: "text-rose-200",
+        descClass: "text-rose-50/90",
+        ctaClass: "bg-rose-300 text-rose-950",
+        tags: ["recovery", "legs", "back"]
+      }
+    ];
+
+    function detectWorkoutContextTags() {
+      const gender = state.gender === "female" ? "female" : "male";
+      const plan = typeof getActivePlan === "function" ? getActivePlan() : [];
+      const dayObj = plan.find(d => d.day === state.activeDay) || plan[0];
+      const title = dayObj ? String(dayObj.title || "") : "";
+      const tags = [gender];
+      let badgeLabel = gender === "female" ? "מותאם לנשים" : "מותאם לגברים";
+      if (/רגליים|ישבן|ירך/.test(title)) { tags.push("legs", "glutes", "recovery"); badgeLabel = "מותאם ליום רגליים"; }
+      else if (/גב/.test(title)) { tags.push("back", "pull", "recovery"); badgeLabel = "מותאם לאימון גב"; }
+      else if (/חזה|כתפיים/.test(title)) { tags.push("chest", "shoulders"); badgeLabel = "מותאם לפלג עליון"; }
+      else if (/ידיים/.test(title)) { tags.push("arms"); badgeLabel = "מותאם לאימון ידיים"; }
+      else if (/אירובי|פול באדי/.test(title)) { tags.push("cardio"); badgeLabel = "מותאם לאירובי וכוח"; }
+      return { tags, badgeLabel, title };
+    }
+
+    let activeGearFilter = "all";
+    const GEAR_CATEGORY_MAP = {
+      baseus_eh10: "audio",
+      polvcdg_x9: "audio",
+      lifting_straps: "strength",
+      wrist_wraps: "strength",
+      gloves: "strength",
+      booty_bands: "female",
+      squat_pad: "female",
+      massage_gun: "recovery",
+      foam_roller: "recovery",
+      magnetic_bag: "essentials",
+      shirt: "essentials",
+      bottle: "essentials"
+    };
+
+    function renderGearCarousel() {
+      const track = document.getElementById("gearCarouselTrack");
+      if (!track) return;
+      const ctx = detectWorkoutContextTags();
+      const badgeEl = document.getElementById("gearContextBadge");
+      const subEl = document.getElementById("gearContextSubtitle");
+      if (badgeEl) badgeEl.textContent = ctx.badgeLabel;
+      if (subEl && ctx.title) subEl.textContent = `מדורג עבור ${ctx.title} · החלק לצפייה בכל הציוד`;
+
+      const filtered = GEAR_CATALOG.filter(item => {
+        if (activeGearFilter === "all") return true;
+        return GEAR_CATEGORY_MAP[item.id] === activeGearFilter;
+      });
+
+      const scored = filtered.map((item, idx) => {
+        let score = 0;
+        item.tags.forEach(t => {
+          if (ctx.tags.includes(t)) score += (t === "male" || t === "female") ? 2 : 5;
+          if (t === "all") score += 1;
+        });
+        return { item, score, idx };
+      }).sort((a, b) => (b.score - a.score) || (a.idx - b.idx));
+
+      track.innerHTML = scored.map(({ item }) => {
+        const rel = item.sponsored ? "noopener noreferrer sponsored" : "noopener noreferrer";
+        const thumbHtml = item.image
+          ? `<img src="${item.image}" alt="${item.title}" class="w-16 h-16 rounded-xl object-cover border border-white/25 bg-white shrink-0 shadow-md" />`
+          : "";
+        return `
+          <a href="${item.url}" target="_blank" rel="${rel}" class="snap-start shrink-0 w-[86%] relative overflow-hidden rounded-2xl bg-gradient-to-br ${item.bg} border ${item.border} p-4 text-white shadow-lg flex flex-col justify-between gap-3 active:scale-[0.99] transition">
+            <i data-lucide="${item.icon}" class="absolute -left-3 -bottom-3 w-24 h-24 ${item.iconColor} pointer-events-none"></i>
+            <div class="flex items-center justify-between gap-2 relative z-10">
+              <span class="px-2.5 py-0.5 rounded-full border text-[11px] font-black ${item.badgeClass}">${item.badge}</span>
+              <span class="text-sm font-black tabular-nums ${item.priceClass}">${item.price}</span>
+            </div>
+            <div class="relative z-10 flex items-center gap-3">
+              <div class="space-y-1 min-w-0 flex-1">
+                <div class="text-base font-black leading-snug">${item.title}</div>
+                <div class="text-xs leading-relaxed ${item.descClass}">${item.desc}</div>
+              </div>
+              ${thumbHtml}
+            </div>
+            <div class="relative z-10">
+              <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-black ${item.ctaClass}">צפה במוצר <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i></span>
+            </div>
+          </a>`;
+      }).join("");
+      track.scrollLeft = 0;
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function updateRecoveryAlertBanner() {
+      const banner = document.getElementById("recoveryAlertBanner");
+      const textEl = document.getElementById("recoveryAlertText");
+      const switchBtn = document.getElementById("switchFreshestDayBtn");
+      if (!banner || !textEl || !switchBtn) return;
+
+      const plan = typeof getActivePlan === "function" ? getActivePlan() : [];
+      const curDay = plan.find(d => d.day === state.activeDay);
+      if (!curDay || !state.history || state.history.length === 0) {
+        banner.classList.add("hidden");
+        return;
+      }
+
+      const now = Date.now();
+      const windowMs = 30 * 60 * 60 * 1000;
+      const lastByDay = {};
+      state.history.forEach(entry => {
+        if (!entry.timestamp) return;
+        const prev = lastByDay[entry.day] || 0;
+        if (entry.timestamp > prev) lastByDay[entry.day] = entry.timestamp;
+      });
+
+      const lastCur = lastByDay[curDay.day] || 0;
+      const ageCur = now - lastCur;
+      if (!lastCur || ageCur > windowMs || ageCur < 0) {
+        banner.classList.add("hidden");
+        return;
+      }
+
+      const hoursAgo = Math.max(1, Math.round(ageCur / 3600000));
+      // Pick the freshest (oldest-trained or never-trained) alternative day
+      let bestDay = null;
+      let bestTs = Infinity;
+      plan.forEach(d => {
+        if (d.day === curDay.day) return;
+        const ts = lastByDay[d.day] || 0;
+        if (ts < bestTs) { bestTs = ts; bestDay = d; }
+      });
+
+      textEl.textContent = `אימנת את "${curDay.title}" לפני כ-${hoursAgo} שעות.${bestDay ? ` מומלץ לעבור ליום ${bestDay.day}: ${bestDay.title}.` : ""}`;
+      if (bestDay) {
+        switchBtn.classList.remove("hidden");
+        switchBtn.onclick = () => {
+          state.activeDay = bestDay.day;
+          saveState();
+          renderWorkoutTab();
+          showToast(`הוחלף ליום ${bestDay.day}: ${bestDay.title}`);
+        };
+      } else {
+        switchBtn.classList.add("hidden");
+      }
+      banner.classList.remove("hidden");
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function updateOnlineStatusUI() {
+      const pill = document.getElementById("offlineStatusPill");
+      const dot = document.getElementById("onlinePulseDot");
+      if (!pill || !dot) return;
+      const online = navigator.onLine;
+      pill.classList.toggle("hidden", online);
+      dot.classList.toggle("hidden", !online);
+    }
+
+    // ==========================================
+    // PLATE CALCULATOR
+    // ==========================================
+    let selectedBarWeight = 20;
+    const PLATE_SIZES = [
+      { w: 25, bg: "bg-rose-600 text-white border-rose-700", h: "h-12" },
+      { w: 20, bg: "bg-blue-600 text-white border-blue-700", h: "h-11" },
+      { w: 15, bg: "bg-amber-400 text-slate-950 border-amber-500", h: "h-10" },
+      { w: 10, bg: "bg-emerald-600 text-white border-emerald-700", h: "h-9" },
+      { w: 5, bg: "bg-white text-slate-900 border-slate-400", h: "h-8" },
+      { w: 2.5, bg: "bg-slate-800 text-white border-slate-950", h: "h-7" },
+      { w: 1.25, bg: "bg-slate-300 text-slate-900 border-slate-400", h: "h-6" }
+    ];
+
+    function renderPlateCalc() {
+      const input = document.getElementById("plateTargetInput");
+      const out = document.getElementById("plateCalcResult");
+      if (!input || !out) return;
+      const target = Math.max(0, parseFloat(input.value) || 0);
+      if (target < selectedBarWeight) {
+        out.innerHTML = `<div class="text-xs font-bold text-rose-600 text-center">משקל היעד קטן ממשקל המוט (${selectedBarWeight} ק״ג).</div>`;
+        return;
+      }
+      const perSideTarget = (target - selectedBarWeight) / 2;
+      let rem = Math.round(perSideTarget * 100) / 100;
+      const chosen = [];
+      for (const p of PLATE_SIZES) {
+        while (rem + 0.001 >= p.w) {
+          chosen.push(p);
+          rem = Math.round((rem - p.w) * 100) / 100;
+        }
+      }
+      if (chosen.length === 0) {
+        out.innerHTML = `<div class="text-center space-y-1">
+          <div class="text-sm font-black text-slate-800">מוט ריק בלבד (${selectedBarWeight} ק״ג)</div>
+          <div class="text-[11px] text-slate-500">אין צורך בצלחות בצדדים</div>
+        </div>`;
+        return;
+      }
+      const visual = chosen.map(p => `<div class="${p.bg} ${p.h} min-w-[26px] px-1 rounded-md border flex items-center justify-center text-[10px] font-black tabular-nums shadow-sm">${p.w}</div>`).join("");
+      const summaryMap = {};
+      chosen.forEach(p => { summaryMap[p.w] = (summaryMap[p.w] || 0) + 1; });
+      const summaryText = Object.entries(summaryMap).map(([w, c]) => `${c} × ${w} ק״ג`).join(" · ");
+      const remNote = rem > 0.01 ? `<div class="text-[10px] font-bold text-amber-600 text-center">יתרה שלא ניתן להרכיב במדויק: ${rem} ק״ג לכל צד</div>` : "";
+      out.innerHTML = `
+        <div class="text-xs font-black text-indigo-700 text-center">בכל צד של המוט (${perSideTarget.toFixed(perSideTarget % 1 ? 2 : 0)} ק״ג לצד):</div>
+        <div class="flex items-center justify-center gap-1 flex-wrap" dir="ltr">
+          <div class="h-2.5 w-8 bg-slate-400 rounded-l-full"></div>
+          ${visual}
+          <div class="h-2.5 w-3 bg-slate-500 rounded-r-sm"></div>
+        </div>
+        <div class="text-[11px] font-bold text-slate-700 text-center">${summaryText}</div>
+        ${remNote}`;
+    }
+
+    // ==========================================
+    // WEEKLY VOLUME LOAD COMPARISON
+    // ==========================================
+    function renderWeeklyVolumeCard() {
+      const curEl = document.getElementById("weeklyVolCurrent");
+      if (!curEl) return;
+      const now = Date.now();
+      const weekMs = 7 * 24 * 60 * 60 * 1000;
+      let curVol = 0, prevVol = 0, curCount = 0;
+      (state.history || []).forEach(entry => {
+        const ts = entry.timestamp || 0;
+        if (!ts) return;
+        const age = now - ts;
+        const vol = Number(entry.volume) || 0;
+        if (age >= 0 && age <= weekMs) { curVol += vol; curCount++; }
+        else if (age > weekMs && age <= weekMs * 2) { prevVol += vol; }
+      });
+      curEl.textContent = `${Math.round(curVol).toLocaleString("he-IL")} ק״ג`;
+      const prevEl = document.getElementById("weeklyVolPrev");
+      if (prevEl) prevEl.textContent = `${Math.round(prevVol).toLocaleString("he-IL")} ק״ג`;
+      const cntEl = document.getElementById("weeklyWorkoutsCount");
+      if (cntEl) cntEl.textContent = curCount;
+
+      const deltaBadge = document.getElementById("weeklyVolumeDeltaBadge");
+      const insight = document.getElementById("weeklyVolInsight");
+      if (prevVol > 0) {
+        const pct = Math.round(((curVol - prevVol) / prevVol) * 100);
+        if (deltaBadge) {
+          deltaBadge.textContent = `${pct > 0 ? "+" : ""}${pct}%`;
+          deltaBadge.className = pct > 0
+            ? "text-[11px] font-black px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 tabular-nums"
+            : pct < 0
+              ? "text-[11px] font-black px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200 tabular-nums"
+              : "text-[11px] font-black px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 border border-slate-200 tabular-nums";
+        }
+        if (insight) {
+          insight.textContent = pct >= 2
+            ? "מעולה! אתה בעלייה הדרגתית בנפח העבודה השבועי (Progressive Overload)."
+            : pct < -10
+              ? "שבוע קל יותר מהקודם, מתאים להתאוששות (Deload) או הזדמנות לדחוף קדימה."
+              : "נפח עבודה יציב ומבוקר ביחס לשבוע שעבר.";
+        }
+      } else {
+        if (deltaBadge) {
+          deltaBadge.textContent = curVol > 0 ? "שבוע ראשון" : "0%";
+          deltaBadge.className = "text-[11px] font-black px-2 py-0.5 rounded-full bg-sky-50 text-sky-700 border border-sky-200 tabular-nums";
+        }
+        if (insight) {
+          insight.textContent = curVol > 0
+            ? "השבוע הראשון נרשם! בשבוע הבא תוצג כאן השוואת אחוזי שיפור אוטומטית."
+            : "שמור אימונים כדי לעקוב אחרי עומס העבודה השבועי שלך.";
+        }
+      }
+      // Show contextual recovery strip inside muscle heatmap if any muscle is recovering
+      const recStrip = document.getElementById("heatmapRecoveryGear");
+      if (recStrip) {
+        const hasRecent = (state.history || []).some(e => e.timestamp && (now - e.timestamp) < 48 * 3600 * 1000);
+        recStrip.classList.toggle("hidden", !hasRecent);
+      }
+    }
+
+    // ==========================================
+    // TARGETED WARMUP & COOLDOWN
+    // ==========================================
+    const WARMUP_SETS = {
+      legs: {
+        warmup: ["סיבובי אגן וירך (10 לכל צד)", "סקוואט משקל גוף איטי (12 חזרות)", "לאנג׳ים בהליכה או במקום (8 לכל רגל)"],
+        cooldown: ["מתיחת המסטרינגס וגב תחתון (45 שנ׳)", "מתיחת ישבן בתנוחת יונה (45 שנ׳ לכל צד)", "מתיחת ארבע ראשי בעמידה (30 שנ׳ לכל צד)"]
+      },
+      back: {
+        warmup: ["סיבובי כתפיים והשכמות (15 חזרות)", "Cat-Cow לשחרור עמוד השדרה (10 חזרות)", "משיכה קלה בסט חימום ראשון (12 חזרות)"],
+        cooldown: ["מתיחת רחב גבי במתח או כנגד עמוד (45 שנ׳)", "תנוחת ילד (Child's Pose) להרפיית גב (45 שנ׳)", "סיבוב גו עדין בשכיבה (30 שנ׳ לכל צד)"]
+      },
+      push: {
+        warmup: ["סיבובי כתפיים גדולים לפנים ולאחור (15)", "פתיחות חזה דינמיות (12 חזרות)", "שכיבות סמיכה קלות או סט חימום קל (10)"],
+        cooldown: ["מתיחת חזה במשקוף (45 שנ׳ לכל צד)", "מתיחת טרייספס מעל הראש (30 שנ׳ לכל צד)", "מתיחת כתף קדמית/אחורית (30 שנ׳ לכל צד)"]
+      },
+      general: {
+        warmup: ["דקה הליכה מהירה או קפיצות קלות", "סיבובי מפרקים: כתפיים, אגן וברכיים", "סט חימום קל לתרגיל הראשון (12 חזרות)"],
+        cooldown: ["נשימות עמוקות להורדת דופק (60 שנ׳)", "מתיחת גב וחזה פתוח (45 שנ׳)", "מתיחת ירכיים ושוקיים (30 שנ׳ לכל צד)"]
+      }
+    };
+
+    let warmupTimerInterval = null;
+    let warmupSecondsLeft = 180;
+
+    function getWarmupBucket(dayTitle) {
+      const t = String(dayTitle || "");
+      if (/רגליים|ישבן|ירך/.test(t)) return "legs";
+      if (/גב/.test(t)) return "back";
+      if (/חזה|כתפיים|ידיים/.test(t)) return "push";
+      return "general";
+    }
+
+    function renderWarmupCooldown() {
+      const wList = document.getElementById("warmupList");
+      const cList = document.getElementById("cooldownList");
+      if (!wList || !cList) return;
+      const plan = typeof getActivePlan === "function" ? getActivePlan() : [];
+      const dayObj = plan.find(d => d.day === state.activeDay) || plan[0];
+      const bucket = WARMUP_SETS[getWarmupBucket(dayObj ? dayObj.title : "")];
+      const renderItems = (arr, prefix) => arr.map((txt, idx) => `
+        <label class="flex items-center gap-2 p-2 rounded-xl bg-slate-50 border border-slate-200 cursor-pointer select-none">
+          <input type="checkbox" class="warmup-chk accent-emerald-600 w-4 h-4 shrink-0" data-wkey="${state.activeDay}_${prefix}_${idx}" />
+          <span class="text-slate-700 font-medium">${txt}</span>
+        </label>`).join("");
+      wList.innerHTML = renderItems(bucket.warmup, "w");
+      cList.innerHTML = renderItems(bucket.cooldown, "c");
+      const prog = document.getElementById("warmupProgressLabel");
+      if (prog && dayObj) prog.textContent = `מותאם ל${dayObj.title} · 3 חימום + 3 מתיחות`;
+    }
+
+    function initNewFeatureListeners() {
+      // Rest sound/voice toggles
+      const sBtn = document.getElementById("restSoundToggleBtn");
+      const vBtn = document.getElementById("restVoiceToggleBtn");
+      if (sBtn) sBtn.addEventListener("click", () => {
+        const p = getTimerPrefs(); p.sound = !p.sound; saveState(); updateTimerPrefsUI();
+        if (p.sound) playBeep();
+      });
+      if (vBtn) vBtn.addEventListener("click", () => {
+        const p = getTimerPrefs(); p.voice = !p.voice; saveState(); updateTimerPrefsUI();
+        if (p.voice) speakRestDone();
+      });
+      updateTimerPrefsUI();
+
+      // Gear category filter pills
+      document.querySelectorAll(".gear-filter-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          activeGearFilter = btn.dataset.gearCat || "all";
+          document.querySelectorAll(".gear-filter-btn").forEach(b => {
+            const active = b === btn;
+            b.className = active
+              ? "gear-filter-btn shrink-0 px-2.5 py-1 rounded-full text-[11px] font-black border bg-sky-600 text-white border-sky-600 transition"
+              : "gear-filter-btn shrink-0 px-2.5 py-1 rounded-full text-[11px] font-bold border bg-sky-50 text-slate-700 border-sky-200 transition";
+          });
+          renderGearCarousel();
+        });
+      });
+
+      // Live online / offline indicator
+      window.addEventListener("online", updateOnlineStatusUI);
+      window.addEventListener("offline", updateOnlineStatusUI);
+      updateOnlineStatusUI();
+
+      // Plate Calculator modal
+      const openPlate = document.getElementById("openPlateCalcBtn");
+      const closePlate = document.getElementById("plateCalcCloseBtn");
+      const plateModal = document.getElementById("plateCalcModal");
+      const plateInput = document.getElementById("plateTargetInput");
+      if (openPlate && plateModal) openPlate.addEventListener("click", () => {
+        plateModal.classList.remove("hidden");
+        renderPlateCalc();
+        if (window.lucide) lucide.createIcons();
+      });
+      if (closePlate && plateModal) closePlate.addEventListener("click", () => plateModal.classList.add("hidden"));
+      if (plateModal) plateModal.addEventListener("click", (e) => { if (e.target === plateModal) plateModal.classList.add("hidden"); });
+      if (plateInput) plateInput.addEventListener("input", renderPlateCalc);
+      document.querySelectorAll(".plate-delta").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const d = parseFloat(btn.dataset.plateDelta) || 0;
+          plateInput.value = Math.max(0, Math.round(((parseFloat(plateInput.value) || 0) + d) * 100) / 100);
+          renderPlateCalc();
+        });
+      });
+      document.querySelectorAll(".plate-bar-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          selectedBarWeight = parseFloat(btn.dataset.bar) || 0;
+          document.querySelectorAll(".plate-bar-btn").forEach(b => {
+            const active = b === btn;
+            b.className = active
+              ? "plate-bar-btn py-1.5 rounded-xl border text-[11px] font-black bg-indigo-600 text-white border-indigo-600"
+              : "plate-bar-btn py-1.5 rounded-xl border text-[11px] font-bold bg-slate-50 text-slate-700 border-slate-200";
+          });
+          renderPlateCalc();
+        });
+      });
+
+      // Warmup accordion & 3-min timer
+      const wToggle = document.getElementById("warmupToggleBtn");
+      const wChev = document.getElementById("warmupChevronBtn");
+      const wBody = document.getElementById("warmupCooldownBody");
+      const wIcon = document.getElementById("warmupChevronIcon");
+      const toggleWarmup = () => {
+        if (!wBody) return;
+        const hidden = wBody.classList.toggle("hidden");
+        if (wIcon) wIcon.style.transform = hidden ? "rotate(0deg)" : "rotate(180deg)";
+      };
+      if (wToggle) wToggle.addEventListener("click", toggleWarmup);
+      if (wChev) wChev.addEventListener("click", toggleWarmup);
+
+      const wTimerBtn = document.getElementById("warmupTimerBtn");
+      if (wTimerBtn) wTimerBtn.addEventListener("click", () => {
+        if (warmupTimerInterval) {
+          clearInterval(warmupTimerInterval);
+          warmupTimerInterval = null;
+          warmupSecondsLeft = 180;
+          wTimerBtn.textContent = "3:00 חימום";
+          wTimerBtn.classList.remove("bg-emerald-600");
+          wTimerBtn.classList.add("bg-orange-500");
+          return;
+        }
+        wTimerBtn.classList.remove("bg-orange-500");
+        wTimerBtn.classList.add("bg-emerald-600");
+        const tick = () => {
+          const m = Math.floor(warmupSecondsLeft / 60);
+          const s = String(warmupSecondsLeft % 60).padStart(2, "0");
+          wTimerBtn.textContent = `${m}:${s}`;
+        };
+        tick();
+        warmupTimerInterval = setInterval(() => {
+          warmupSecondsLeft--;
+          if (warmupSecondsLeft <= 0) {
+            clearInterval(warmupTimerInterval);
+            warmupTimerInterval = null;
+            warmupSecondsLeft = 180;
+            wTimerBtn.textContent = "3:00 חימום";
+            wTimerBtn.classList.remove("bg-emerald-600");
+            wTimerBtn.classList.add("bg-orange-500");
+            playBeep();
+            showToast("החימום הסתיים! אפשר להתחיל באימון 🔥");
+          } else {
+            tick();
+          }
+        }, 1000);
+      });
+    }
+
+    // ==========================================
+    // LIVE GOOGLE SHEETS CSV SYNC FOR GEAR
+    // ==========================================
+    const GEAR_SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTz2z54cdXmfgunMWM2fPZU7HTDOQ1FZ6vbmBd5IqlJRwPAtYsSKELKasrxrkKjfuL0r1f7PGDSEXA1/pub?gid=0&single=true&output=csv";
+    const GEAR_CACHE_KEY = "david_pro_gear_cache_v1";
+
+    const DEFAULT_GEAR_THEMES = {
+      audio: {
+        icon: "headphones", bg: "from-slate-900 via-violet-950 to-indigo-900", border: "border-violet-400/30",
+        iconColor: "text-violet-400/15", badgeClass: "bg-violet-500/35 border-violet-300/40 text-violet-100",
+        priceClass: "text-amber-300", descClass: "text-violet-100/90", ctaClass: "bg-amber-400 text-slate-950"
+      },
+      female: {
+        icon: "sparkles", bg: "from-fuchsia-950 via-pink-900 to-rose-900", border: "border-pink-400/35",
+        iconColor: "text-pink-300/20", badgeClass: "bg-pink-400/25 border-pink-200/40 text-pink-100",
+        priceClass: "text-pink-200", descClass: "text-pink-50/90", ctaClass: "bg-pink-300 text-slate-950"
+      },
+      strength: {
+        icon: "dumbbell", bg: "from-slate-900 via-zinc-900 to-slate-950", border: "border-amber-400/35",
+        iconColor: "text-amber-300/15", badgeClass: "bg-amber-400/25 border-amber-200/40 text-amber-100",
+        priceClass: "text-amber-300", descClass: "text-slate-200", ctaClass: "bg-amber-400 text-slate-950"
+      },
+      recovery: {
+        icon: "activity", bg: "from-emerald-950 via-teal-950 to-slate-900", border: "border-emerald-400/30",
+        iconColor: "text-emerald-300/15", badgeClass: "bg-emerald-400/25 border-emerald-200/40 text-emerald-100",
+        priceClass: "text-emerald-300", descClass: "text-emerald-50/90", ctaClass: "bg-emerald-300 text-slate-950"
+      },
+      essentials: {
+        icon: "shopping-bag", bg: "from-sky-950 via-blue-900 to-cyan-900", border: "border-sky-300/30",
+        iconColor: "text-sky-200/15", badgeClass: "bg-sky-400/25 border-sky-200/40 text-sky-100",
+        priceClass: "text-sky-200", descClass: "text-sky-50/90", ctaClass: "bg-sky-300 text-slate-950"
+      }
+    };
+
+    function parseCsvRows(csvText) {
+      const rows = [];
+      let row = [];
+      let field = "";
+      let inQuotes = false;
+      for (let i = 0; i < csvText.length; i++) {
+        const ch = csvText[i];
+        const next = csvText[i + 1];
+        if (inQuotes) {
+          if (ch === '"' && next === '"') { field += '"'; i++; }
+          else if (ch === '"') { inQuotes = false; }
+          else { field += ch; }
+        } else {
+          if (ch === '"') { inQuotes = true; }
+          else if (ch === ",") { row.push(field); field = ""; }
+          else if (ch === "\r" && next === "\n") { row.push(field); rows.push(row); row = []; field = ""; i++; }
+          else if (ch === "\n" || ch === "\r") { row.push(field); rows.push(row); row = []; field = ""; }
+          else { field += ch; }
+        }
+      }
+      if (field.length > 0 || row.length > 0) { row.push(field); rows.push(row); }
+      return rows;
+    }
+
+    function applyGearRows(rawRows) {
+      if (!Array.isArray(rawRows) || rawRows.length < 2) return false;
+      const headers = rawRows[0].map(h => String(h || "").trim().toLowerCase());
+      const idx = name => headers.indexOf(name);
+      const idCol = idx("id"), titleCol = idx("title"), catCol = idx("category"), priceCol = idx("price"),
+            badgeCol = idx("badge"), descCol = idx("desc"), urlCol = idx("url"), imgCol = idx("image"), tagsCol = idx("tags");
+      if (titleCol < 0 || urlCol < 0) return false;
+
+      const existingById = {};
+      GEAR_CATALOG.forEach(item => { existingById[item.id] = item; });
+
+      const merged = [];
+      for (let r = 1; r < rawRows.length; r++) {
+        const cols = rawRows[r];
+        const title = String(cols[titleCol] || "").trim();
+        const url = String(cols[urlCol] || "").trim();
+        if (!title || !url || !/^https?:\/\//i.test(url)) continue;
+
+        const id = String((idCol >= 0 ? cols[idCol] : "") || `sheet_item_${r}`).trim();
+        const catRaw = String((catCol >= 0 ? cols[catCol] : "") || "essentials").trim().toLowerCase();
+        const cat = DEFAULT_GEAR_THEMES[catRaw] ? catRaw : "essentials";
+        const base = existingById[id] || DEFAULT_GEAR_THEMES[cat];
+        const tagsStr = String((tagsCol >= 0 ? cols[tagsCol] : "") || "all");
+        const tags = tagsStr.split(",").map(t => t.trim().toLowerCase()).filter(Boolean);
+        const image = imgCol >= 0 ? String(cols[imgCol] || "").trim() : "";
+
+        GEAR_CATEGORY_MAP[id] = cat;
+        merged.push({
+          id,
+          url,
+          sponsored: /s\.click\.aliexpress\.com/i.test(url),
+          badge: String((badgeCol >= 0 ? cols[badgeCol] : "") || base.badge || "⭐ מומלץ").trim(),
+          price: String((priceCol >= 0 ? cols[priceCol] : "") || base.price || "").trim(),
+          title,
+          desc: String((descCol >= 0 ? cols[descCol] : "") || base.desc || "").trim(),
+          image: /^https?:\/\//i.test(image) || image.startsWith("data:image/") ? image : "",
+          icon: base.icon || "shopping-bag",
+          bg: base.bg,
+          border: base.border,
+          iconColor: base.iconColor,
+          badgeClass: base.badgeClass,
+          priceClass: base.priceClass,
+          descClass: base.descClass,
+          ctaClass: base.ctaClass,
+          tags: tags.length ? tags : ["all"]
+        });
+      }
+      if (!merged.length) return false;
+      GEAR_CATALOG.length = 0;
+      merged.forEach(m => GEAR_CATALOG.push(m));
+
+      // Keep Muscle Heatmap quick recovery links synced too
+      const mg = merged.find(x => x.id === "massage_gun");
+      const fr = merged.find(x => x.id === "foam_roller");
+      const recLinks = document.querySelectorAll("#heatmapRecoveryGear a");
+      if (recLinks[0] && mg) recLinks[0].href = mg.url;
+      if (recLinks[1] && fr) recLinks[1].href = fr.url;
+      return true;
+    }
+
+    async function syncGearFromGoogleSheet() {
+      const statusEl = document.getElementById("gearSyncStatus");
+      // 1. Load cached sheet copy immediately for snappy startup / offline support
+      try {
+        const cached = localStorage.getItem(GEAR_CACHE_KEY);
+        if (cached) {
+          const rows = parseCsvRows(cached);
+          if (applyGearRows(rows)) renderGearCarousel();
+        }
+      } catch (e) {}
+
+      // 2. Fetch fresh CSV from Google Sheets
+      try {
+        const sep = GEAR_SHEET_CSV_URL.includes("?") ? "&" : "?";
+        const res = await fetch(`${GEAR_SHEET_CSV_URL}${sep}_ts=${Date.now()}`, { cache: "no-store" });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const csvText = await res.text();
+        const rows = parseCsvRows(csvText);
+        if (applyGearRows(rows)) {
+          try { localStorage.setItem(GEAR_CACHE_KEY, csvText); } catch (e) {}
+          renderGearCarousel();
+          if (statusEl) statusEl.textContent = "מסונכרן חי מ-Google Sheets ✓";
+        }
+      } catch (e) {
+        if (statusEl) statusEl.textContent = "מוצגת רשימה שמורה";
+      }
+    }
+
     function updateLiveClock() {
       const timeEl = document.getElementById("liveClockTime");
       const dateEl = document.getElementById("liveClockDate");
@@ -4295,6 +5169,10 @@
     loadState();
     applyUserProfilePlan();
     applyTheme();
+    initNewFeatureListeners();
+    renderGearCarousel();
+    syncGearFromGoogleSheet();
+    renderWeeklyVolumeCard();
     renderHomeTab();
     renderWorkoutTab();
     if (!state.onboarded) {
